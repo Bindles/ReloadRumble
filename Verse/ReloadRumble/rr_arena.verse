@@ -7,7 +7,7 @@ using { /Verse.org/Simulation }
 #  RELOAD RUMBLE - SHATTER YARD  (arena builder)
 #
 #  This device builds the whole course when the match starts. Place it at
-#  the center of a Blank island (0, 0, 0), pick the five prop assets, play.
+#  the center of the island (0, 0, 0), pick the five prop assets, play.
 #
 #  ONE TABLE, ONE PLAN
 #  The `Placements` table below has one row for each prop: part, X, Y, yaw
@@ -23,7 +23,7 @@ using { /Verse.org/Simulation }
 #  Layout, in cm, 0,0 is the device:
 #   - Octagon wall ring: wall midpoints 2587 cm out, so the inside is about
 #     51 m across. The props at the side ends overlap, so the ring is closed.
-#   - Center platform at +120 cm, 10.5 m across.
+#   - Center platform at +120 cm, 12.1 m across.
 #   - 3 ramps at 700 cm, 3 spawn decks at 1900 cm, 120 degrees apart.
 #   - 9 cover props on a 1250 cm ring, 6 more near the wall.
 #   - 3 towers at 1650 cm, 8 rim panels at 2400 cm, inside the wall.

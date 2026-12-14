@@ -1,6 +1,8 @@
 # Arena plan and publish checklist
 
-Arena file: `assets/arena_layout.svg` (open it in a browser or an image viewer).
+> **Historical / fallback note.** This page keeps the older 60 m hand-placed arena plan. The live map is **Shatter Yard** in `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`; its course is built from the `Placements` table in `rr_arena.verse`. Use the live design in [docs/LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md) and [docs/MAP_COURSE.md](MAP_COURSE.md) first. Use the 60 m recipe below only if you choose to build a hand-placed arena instead of the live course.
+
+Arena file: [assets/arena_layout.svg](../assets/arena_layout.svg) (open it in a browser or an image viewer).
 
 Top-down plan. Blue = spawn A, orange = spawn B, magenta = spawn C.
 Center high ground is 2.5 m up and reachable from all three lanes.
@@ -14,7 +16,7 @@ Positions below are in meters from the arena center. X is right. Y is toward the
 - All three lanes are the same length. No player gets a shorter run to the middle.
 - The arena is closed. No fall deaths, no ring-out.
 
-## Build recipe
+## Build recipe (fallback)
 
 Floor and walls are 60 m x 60 m. Use the grid snap at 1 m.
 
@@ -118,20 +120,26 @@ Play 10 matches. Then tune one thing at a time.
 - No chat or voice features that need extra moderation.
 - Do not use the word "Reload" alone as the island name if it looks like the official mode. `RELOAD RUMBLE` is distinct; keep the subtitle `1v1v1 arena`.
 
-## Launch checklist
+## Launch checklist (live map)
 
-- [ ] Verse builds with no errors
-- [ ] 6 spawners wired and placed
-- [ ] 5 granters in tier order
-- [ ] Item Remover set to All
-- [ ] 2 HUD devices wired, different layers
-- [ ] Timer at 480 seconds and started by Verse
-- [ ] End Game device wired
-- [ ] 3 teams of 1, max 3 players
-- [ ] Respawn 3 seconds, spawn limit infinite
-- [ ] Building and fall damage off
+- [x] Verse builds with no diagnostics (`BuildAll` returned `[]`)
+- [x] Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 internal `@editable` warning (not a map error)
+- [x] Session booted: `RR ARENA: 73/73 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.`; no wiring warnings
+- [x] 6 spawners wired and placed (`Spawn_1` .. `Spawn_6`, Enabled During Phase = Gameplay Only)
+- [x] 5 granters in tier order with the live item definitions
+- [x] Item Remover set to All Items
+- [x] 2 HUD devices wired, layers 1 (board, top right) and 2 (event, center)
+- [x] Timer duration 480 (actor `duration` property) and started by Verse
+- [x] End Game device wired (defaults; Activating Team = Any)
+- [x] 3 teams of 1, max 3 players
+- [x] Respawn 3 seconds, no spawn cap, 2 second spawn immunity
+- [x] Building, harvesting, environment destruction and fall damage off
+- [x] Arena floor grid (13 x 13 tiles, top Z = 8) and template mall/range removed
+- [ ] Live 3-player match: kills, respawn, loadout swap, HUD, events, match end
 - [ ] 10 test matches done
 - [ ] Overtime and draw tested
 - [ ] Catch-up tested with a late join
 - [ ] Private code test done
 - [ ] Thumbnail and description done
+
+For the live workflow and commands, read [HANDOFF.md](../HANDOFF.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and [TASKS.md](../TASKS.md).

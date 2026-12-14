@@ -97,10 +97,10 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
 | Card | Owner | Owns (write) | Status |
 | --- | --- | --- | --- |
 | 0 Wiring | Buffy | the live UEFN project only | done |
-| 1 Spec | spec agent | `docs/LEVEL_DESIGN_SPEC.md` | open |
-| 2 Docs | docs agent | `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md` | open |
-| 3 Handoff | handoff agent | `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js` | open |
-| 4 Integration | Buffy | `TASKS.md`, git history | open |
+| 1 Spec | spec agent | `docs/LEVEL_DESIGN_SPEC.md` | done |
+| 2 Docs | docs agent | `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md` | done |
+| 3 Handoff | handoff agent | `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js` | done |
+| 4 Integration | Buffy | `TASKS.md`, git history | done |
 
 ## Card 0 - Wiring (Buffy) - DONE
 
@@ -167,11 +167,14 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
 - If blocked: report the blocker; do not invent a decision.
 - Report: files changed; commands run with exit codes; what you did not verify.
 
-## Card 4 - Integration (Buffy)
+## Card 4 - Integration (Buffy) - DONE
 
 - Owns (may write): `TASKS.md`, the git history.
 - Job: verify each card's claims against the tree; fix seams; run the final checks; commit.
 - Acceptance: the spec, docs, handoff and MCP tool agree on the project name, path, counts and commands; `git status` is clean after the final commit.
+- Seams fixed in integration and audit: `docs/BUILD_IN_UEFN.md` PPID path typo (`/CR_Legacy/Playsets/PlaysetProps/`); `session start` command wording in README, `docs/BUILD_IN_UEFN.md` and `docs/MAP_COURSE.md`; spec HUD display times matched to `reload_rumble.verse`; platform footprint corrected to 12.1 m in spec, MAP_COURSE and the `rr_arena.verse` header comment; `CONTRIBUTING.md` ownership row; `tools/uefn_mcp.js` rejects unknown session verbs and prints the latest run by default (`--all` for history).
+- Final checks: 12 spec headings in order; part counts sum to 73; all Markdown links resolve; MCP tool bundles; `info` shows `ReloadRumble_Built`; `validate` 2 valid, 0 invalid, 1 known warning; `verse` shows the clean latest run; repo and live Verse files match; `git status` clean after commit.
+- Not verified: a live 3-player match (kills, respawn, loadout swap, HUD, events, match end). State this limit in the docs and handoff.
 
 ## Rules for every card
 

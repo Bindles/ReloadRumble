@@ -1,188 +1,267 @@
-# Build RELOAD RUMBLE in UEFN
+# Build and run RELOAD RUMBLE in UEFN
 
-You asked for a new map for this game, not a change to your other project. Two ways to get it:
+The live project is already built and wired. Use the live path first. The manual UEFN steps are kept as a fallback.
 
-- **With a model folder (what I did).** UEFN can only make a project in its own window. So I took the file layout from a project UEFN made for you, copied it, and put this game's Verse file in it. The script is `tools/new_project.sh`. Open the new folder from the UEFN project browser.
-- **By hand.** Better if you want UEFN to fully register the project on your account. Use the steps below: Island Templates -> Blank -> `ReloadRumble`.
+## Live project (primary path)
 
-Time: about 20 minutes. The course builds itself; you place 6 spawn pads and wire 16 devices.
-You need: UEFN (43.00 or newer), and 3 Fortnite accounts to test the full match.
+| Item | Value |
+| --- | --- |
+| Project | `ReloadRumble_Built` |
+| Project path | `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built` |
+| Content root | `fd151410-25c8-423e-8388-58c1fba598bf` |
+| Map | `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built` |
+| GameFeatureData | `/fd151410-25c8-423e-8388-58c1fba598bf/GameFeatureData` |
+| Template | UEFN FirstIsland |
+| MCP base | `http://127.0.0.1:8000/mcp` |
 
-Device menu names can move between UEFN versions. The names below match UEFN 44.00.
+Current state: Verse builds with no diagnostics (`BuildAll` returned `[]`). Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 warning (below). The session ran and logged `RR ARENA: 73/73 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. A live 3-player match is not verified yet.
 
-## 1. Create the project
+### Sync, build and test with the MCP tool
 
-You must make the project in the UEFN window. There is no command to make a new project from the command line.
+The repo `Verse/ReloadRumble/*.verse` files are the source of truth. The Bun client [tools/uefn_mcp.js](../tools/uefn_mcp.js) (see [HANDOFF.md](../HANDOFF.md)) copies them to the live project and drives the editor over MCP (`MCP_URL`, default `http://127.0.0.1:8000/mcp`):
 
-1. Open UEFN. If the News window shows, click **Let's get started!**.
-2. In the Project Browser, click **Island Templates** -> **Blank**.
-3. At the bottom of the window, name it `ReloadRumble`. Use only letters, numbers and `_`. No spaces.
-4. Click **Create**. A new map opens. Press **Ctrl+S** and save the map as `RR_ShatterYard`. The project stays `ReloadRumble`.
+```sh
+bun tools/uefn_mcp.js info       # live project, content root and map
+bun tools/uefn_mcp.js write      # copy repo Verse files into the live project
+bun tools/uefn_mcp.js build      # BuildAll + diagnostics
+bun tools/uefn_mcp.js validate   # validate GameFeatureData and map
+bun tools/uefn_mcp.js session start   # start a session
+bun tools/uefn_mcp.js verse           # read the latest-run Verse output (--all for history)
+```
 
-If the project shows only a **Sync** button and no **Open** button, click **Sync** and wait. Then open the folder it made.
+Other commands (`devices`, `setprops`, `place`) and their arguments are documented in [HANDOFF.md](../HANDOFF.md). Do not create or delete the live UEFN project. RapidHub is off limits.
 
-## 2. Add the Verse device
+### The known validation warning
 
-1. In the menu bar, go to **Verse > Verse Explorer**.
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The session proves the values apply (73/73 props, game starts, no wiring warnings). Do not remove the `@editable` overrides or "fix" the map to clear it.
+
+## Live wiring summary
+
+The live map already has these actors (details and option values in the tables below):
+
+- `RR_Arena` at (0, 0, 0), with the 5 PPID prop assets and Z tuning from [docs/MAP_COURSE.md](MAP_COURSE.md).
+- `RR_Game` at (0, 0, -500), wired to all 7 device fields.
+- `Spawn_1` .. `Spawn_6` at Z = 10 on the 3 decks.
+- `Granter_T1` .. `Granter_T5`, `LoadoutRemover`, `HUD_Board`, `HUD_Event`, `MatchTimer`, `EndGame` at Z = -500.
+- `IslandSettings0` with the island settings below.
+- `YardFloor_ix_iy` x169 floor tiles (`SM_FORT_Floors_Generic_BasicTile_C`, 512 cm spacing, top at Z = 8). The FirstIsland template mall, shooting range and template devices were removed.
+
+## Manual UEFN path (fallback)
+
+Use this only if you rebuild the map from scratch or want to register a new project by hand. Time: about 20 minutes. You need UEFN 44.00 and 3 Fortnite accounts for a full match test.
+
+### 1. Create the project (fallback only)
+
+1. Open UEFN from the Epic Games Launcher.
+2. In the Project Browser, click **Island Templates** -> **FirstIsland** (the live project uses FirstIsland). Name it `ReloadRumble_Built`. Use only letters, numbers and `_`. No spaces.
+3. Click **Create**. Save the map. The live map is named `ReloadRumble_Built`.
+4. Clear the template mall and shooting range inside the arena footprint, or use the live project instead.
+
+The legacy helper `tools/new_project.sh` copies a UEFN project folder layout. It is not the primary path and is kept only as history.
+
+### 2. Add the Verse devices
+
+1. In UEFN, go to **Verse > Verse Explorer**.
 2. Right-click the project name -> **Add new Verse file to project**.
-3. In the Create Verse Script window, pick the **Verse Device** template.
-4. Set **Device Name** to `reload_rumble_device`. Click **Create**.
-5. Double-click the new file in Verse Explorer. It opens in VS Code. Select all, delete, and paste the full contents of `Verse/ReloadRumble/reload_rumble.verse`.
-6. Save, then go to **Verse > Build Verse Code**. Wait for "Build succeeded".
-7. Add a second Verse device named `rr_arena_device` and paste `Verse/ReloadRumble/rr_arena.verse`. This is the course builder. Build Verse Code again.
+3. Pick the **Verse Device** template. Set **Device Name** to `reload_rumble_device`. Click **Create**.
+4. Paste `Verse/ReloadRumble/reload_rumble.verse` into the file. Save.
+5. Add a second Verse device named `rr_arena_device` and paste `Verse/ReloadRumble/rr_arena.verse`. Save.
+6. Go to **Verse > Build Verse Code** and wait for a clean build.
 
-If you see errors, check for pasted tabs or missing lines. The file uses 4 spaces for indentation.
+On start, the Output Log shows `RELOAD RUMBLE started. First to 15 eliminations.` and `RR ARENA: 73/73 props placed. Course ready.`
 
-On start, the Output Log shows `RELOAD RUMBLE started`. Use that line to confirm the device is live.
+### 3. Place the devices
 
-## 3. Place the devices
+Drag each device from the Content Drawer (`Fortnite > Devices`) into the level. Put the logic devices under the floor (the live map puts them at Z = -500). The 6 spawners go on the decks.
 
-Drag each device from the Content Drawer (`Fortnite > Devices`) into the level.
-Hide the logic devices under the floor. The 6 spawners are the exception: they go on the floor in the 3 spawn zones.
-
-### Player Spawners - 6
+#### Player Spawners - 6
 
 | Device | Name | Settings |
 | --- | --- | --- |
-| Player Spawner | `Spawn_1` ... `Spawn_6` | Enabled During Phase = Gameplay. Leave the rest at default. |
+| Player Spawner | `Spawn_1` ... `Spawn_6` | Enabled During Phase = Gameplay Only. Leave the rest at default. |
 
-Place 2 pads on each of the 3 decks. The coordinates are in `docs/MAP_COURSE.md` and `assets/map_course.svg`.
+Place 2 pads on each of the 3 decks at Z = 10. Coordinates are in [docs/MAP_COURSE.md](MAP_COURSE.md) and [assets/map_course.svg](../assets/map_course.svg). Each pad creates a paired `FortPlayerStartCreative` actor.
 
-### Item Granters - 5
+#### Item Granters - 5
 
-Each granter holds **one** weapon. Keep the order. This is the weapon ladder.
+Each granter holds **one** weapon in its Pickup Item List. Keep the order. This is the weapon ladder.
 
-| Device | Name | Item |
+| Device | Name | Item (live item definition) |
 | --- | --- | --- |
-| Item Granter | `Granter_T1` | Common Pistol |
-| Item Granter | `Granter_T2` | Uncommon SMG |
-| Item Granter | `Granter_T3` | Rare Tactical Shotgun |
-| Item Granter | `Granter_T4` | Epic Assault Rifle |
-| Item Granter | `Granter_T5` | Legendary Pump Shotgun |
+| Item Granter | `Granter_T1` | `WID_Pistol_SemiAuto_Athena_C_Ore_T02` (Common Pistol) |
+| Item Granter | `Granter_T2` | `WID_SMG_Compact_Athena_UC` (Uncommon SMG) |
+| Item Granter | `Granter_T3` | `WID_Shotgun_SemiAuto_Athena_R_Ore_T03` (Rare Tactical Shotgun) |
+| Item Granter | `Granter_T4` | `WID_Assault_Auto_Athena_VR_Ore_T03` (Epic Assault Rifle) |
+| Item Granter | `Granter_T5` | `WID_Shotgun_Heavy_Athena_SR` (Legendary Pump Shotgun) |
 
-Settings: Number to Grant = 1. Grant on Cycle = No. Grant While Offline = No.
+Live options on each granter: `ItemCount = 1`, `GrantOnCycle = False`, `GrantWhileOffline = False`, `bEquipGrantedItem = True`. `OnGrantAction` stays at the default `Clear Inventory`; `GrantCondition` stays at the default `Always`.
 
-### Item Remover - 1
+#### Item Remover - 1
 
 | Device | Name | Settings |
 | --- | --- | --- |
-| Item Remover | `LoadoutRemover` | Affected Items = **All** |
+| Item Remover | `LoadoutRemover` | `AffectedItems = All Items` (the picker label is ALL OBJECTS). Leave the rest at default. |
 
 This clears the old gun before the reload grant. Without it, players collect duplicate guns.
 
-### HUD Messages - 2
+#### HUD Messages - 2
 
 Both devices are global. They use different layers, so both stay on screen.
 
 | Device | Name | Settings |
 | --- | --- | --- |
-| HUD Message | `HUD_Board` | Message Recipient = **All**. Show for Duration = Timed. Display Time = 3. Placement = Custom. Screen Anchor = **Top Right**. Layer = **1**. |
-| HUD Message | `HUD_Event` | Message Recipient = **All**. Show for Duration = Timed. Display Time = 3. Placement = Custom. Screen Anchor = **Center**. Layer = **2**. Play Sound = a short stinger (optional). |
+| HUD Message | `HUD_Board` | Recipient = All (default). Show for Duration = Timed. Display Time = 3.0. Placement = Custom. Screen Anchor = Top Right. Layer = 1. Play Sound = None. |
+| HUD Message | `HUD_Event` | Recipient = All (default). Show for Duration = Timed. Display Time = 3.0. Placement = Custom. Screen Anchor = Center. Layer = 2. Play Sound = Message - Important (default). |
 
-Verse sets the display time on every call. **The two layers must be different.** Only one message per layer is visible at a time. Layer 0 is the front layer. The board uses 1 and the banner uses 2.
+Verse sets the display time on every call. **The two layers must be different.** Only one message per layer is visible at a time. The board uses 1 and the banner uses 2.
 
-### Timer - 1
+#### Timer - 1
 
-| Option | Value |
+| Option | Live value |
 | --- | --- |
-| Duration | 480.0 (must match `MatchLengthSeconds`) |
-| Auto Start | No (Verse starts it) |
-| Count Down | Yes |
-| Display Time In | Minutes and Seconds |
+| Duration (`duration` actor property) | 480 |
+| Timer Name | `MATCH TIME` |
 | Timer Running Text | `MATCH TIME` |
-| Visible During Game | Yes |
+| Auto Start (`StartAtGameStart`) | No |
+| Can Interact | No |
+| Count Down | Yes (`CountDownDirection = Count Down`) |
+| Display Time In | Minutes and Seconds |
+| Show on HUD | Yes |
 
-### End Game - 1
+Note: the Timer's classic `Duration` option only offers presets (5 minutes, 10 minutes, ...; there is no 480 s preset in UEFN 44). The live map stores 480 on the actor's `duration` property. If it is reset to a preset, set `duration` back to 480. Verse's `MatchLengthSeconds = 480` is the actual match clock; the Timer is the visible clock.
+
+#### End Game - 1
 
 | Device | Name | Settings |
 | --- | --- | --- |
-| End Game | `EndGame` | Activating Team = **No** |
+| End Game | `EndGame` | Defaults: What To End = End Game, Winning Team = Winning Team, Activating Team = Any, Post Game Type = Classic, Enabled at Game Start = True. |
 
-## 4. Place and wire the Verse device
+There is no `No` value for Activating Team in UEFN 44. `Any` is correct because Verse calls `EndGameDevice.Activate(Player)`.
 
-1. Compile the Verse code, if you have not already.
-2. In the Content Drawer, open the **CreativeDevices** folder. Find `reload_rumble_device` and drag it into the level. Hide it under the floor.
-3. Select it. In the **Details** panel, fill these fields:
+### 4. Place and wire the Verse devices
+
+1. Build the Verse code (step 2).
+2. Drag `rr_arena_device` into the level at **0, 0, 0** and rename it `RR_Arena`. Set its prop assets and tuning (see [docs/MAP_COURSE.md](MAP_COURSE.md)).
+3. Drag `reload_rumble_device` into the level at **0, 0, -500** and rename it `RR_Game`. In the **Details** panel, fill these fields:
 
 | Field | Value |
 | --- | --- |
-| Spawners | Add 6 elements: `Spawn_1` ... `Spawn_6` |
-| LoadoutGranters | Add 5 elements, in order: `Granter_T1` ... `Granter_T5` |
+| Spawners | 6 elements: `Spawn_1` ... `Spawn_6` |
+| LoadoutGranters | 5 elements, in order: `Granter_T1` ... `Granter_T5` |
 | LoadoutRemover | `LoadoutRemover` |
 | BoardHud | `HUD_Board` |
 | EventHud | `HUD_Event` |
-| MatchTimer | Timer device |
+| MatchTimer | `MatchTimer` |
 | EndGameDevice | `EndGame` |
 
-For an array field, click **+** to add each element, then pick the device.
+For an array field, click **+** for each element, then pick the device.
 
-## 5. Island Settings
+### 5. Island Settings
 
-Select **IslandSettings** in the Outliner and use these values.
+Select **IslandSettings0** in the Outliner. Live values:
 
-### Game
+#### Mode.Structure
 
 | Option | Value |
 | --- | --- |
 | Max Players | 3 |
-| Teams | 3 teams, team size 1 |
-| Auto Start | On |
-| Game Start Countdown | 3 seconds |
-| Force Start at Max Players | On |
-| Force Start Delay | 30 seconds |
-| Join In Progress | On |
+| Teams | 3 (`(TeamType=TeamIndex,TeamIndex=3)`) |
+| Team Size | Solos (1) |
+| Total Rounds | 1 |
 
 3 teams of 1 means no two players can be teammates. All three are enemies.
 
-### Spawning
+#### Mode.GameStart
+
+| Option | Value |
+| --- | --- |
+| Auto Start | 30.0 seconds |
+| Game Start Countdown | 3.0 seconds |
+| Force Start at Max Players | On |
+| Force Start Delay | 30 seconds |
+| Game Start Sound | Off (default) |
+
+#### Mode.MatchmakingSettings
+
+| Option | Value |
+| --- | --- |
+| Join in Progress Behavior | Spawn Immediately |
+
+#### Mode.Spawning
 
 | Option | Value |
 | --- | --- |
 | Spawn Location | Spawn Pads |
 | Spawn Pad Selection | Random |
-| Respawn Type | Individual |
-| Respawn Time | 3 seconds |
-| Only Allow Respawn If Spawn Pads Found | On |
-| Spawn Limit | Infinite |
-| Spawn Immunity Time | 2 seconds |
+| Respawn Type | Individual (`RespawnWaveType = None`) |
+| Respawn Time | 3.0 seconds |
+| Spawn Immunity Time | 2.0 seconds |
 | Override Spawn Immunity Time | On |
+| Only Allow Respawn if Spawn Pads Found | On |
+| Spawn Limit | blank (no cap / infinite) |
 
-### Eliminations
+#### Mode.Eliminations
 
 | Option | Value |
 | --- | --- |
 | Down But Not Out | Off |
-| Eliminated Player's Items | Delete |
-| Allow Item Drop | Off |
+| Eliminated Player's Items | Delete (`DropAllItemsOverride = ForceDestroy`) |
+| Other elimination options | default |
 
-### Rules and scoring
+#### Player.Inventory
 
 | Option | Value |
 | --- | --- |
-| Allow Building | Off |
-| Harvesting | Off |
-| Environment Destruction | Off |
-| Fall Damage | Off |
+| Allow Item Drop | Off |
+
+#### Mode.Scoring
+
+| Option | Value |
+| --- | --- |
 | Show Individual Scores | Off |
+
+#### Player.BuildMode and World.Harvesting
+
+| Option | Value |
+| --- | --- |
+| Allow Building | None (off) |
+| Building Can Destroy Environment | Off |
+| Harvest Rate Multiplier | 0.0 |
+| Disable Harvest Slot | On |
+| Fall Damage | Off (default) |
 
 If your build does not show one of these options, skip it. None of them break the Verse code.
 
-## 6. Build the course
+### 6. Build the course
 
-The course is code. You do not place arena props. One table in `rr_arena.verse` holds every placement.
+The course is code. One table in `rr_arena.verse` holds every placement. The live prop picks are playset prop item definitions under `/CR_Legacy/Playsets/PlaysetProps/`:
 
-1. Drag `rr_arena_device` from the CreativeDevices folder into the level at **0, 0, 0**. It is the arena center.
-2. Select it. In the Details panel, set the 5 prop assets: `WallAsset`, `PlateAsset`, `RampAsset`, `CoverAsset`, `TowerAsset`.
-3. You do not set the X/Y layout. The `Placements` table in `rr_arena.verse` holds all 73 props. The Details panel sets the Z height of each part group.
-4. Place the 6 Player Spawners at the coordinates in `docs/MAP_COURSE.md`.
-5. Click **Launch Session**. The Output Log shows `RR ARENA: 73/73 props placed. Course ready.`
+| Field | Live asset (PPID) | Source prop | Size (cm) |
+| --- | --- | --- | --- |
+| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | `CP_Atlantis_QuarterWall_A_06` | 607 x 53 x 488 |
+| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | `CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 |
+| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | `CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558 x 558 x 352 |
 
-Full layout, the placement table and the tuning fields: `docs/MAP_COURSE.md`.
-Top-down plan: `assets/map_course.svg`.
+Live tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -32`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All eight `Build*` switches are true. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
 
-If you would rather build the arena by hand, `docs/ARENA_AND_PUBLISH.md` has the older 60 m plan.
+The arena floor in the live map is a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` actors (`YardFloor_ix_iy`) at 512 cm spacing, Z = 0, top Z = 8, covering the arena. `GridPlane1` .. `GridPlane4` stay under it. The template mall, range and template devices were removed.
 
-## 7. Playtest
+Click **Launch Session**. The Output Log shows:
+
+```
+RR ARENA: 73/73 props placed. Course ready.
+RR ARENA: table: 32 wall, 8 rim, 9 platform, 3 deck.
+RR ARENA: table: 3 ramp, 9 cover, 6 edge, 3 tower.
+RELOAD RUMBLE started. First to 15 eliminations.
+```
+
+Full layout, counts, the placement table and tuning: [docs/MAP_COURSE.md](MAP_COURSE.md). Top-down plan: [assets/map_course.svg](../assets/map_course.svg). Spec: [docs/LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md).
+
+If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_AND_PUBLISH.md) keeps the older 60 m plan as a fallback.
+
+### 7. Playtest
 
 1. Click **Launch Session**.
 2. Check the first spawn: the board shows `SCORE <name> 0 TO 15` in the top right, the banner shows `FIRST TO 15 EVERY KILL RELOADS YOU`, and the player holds a pistol.
@@ -194,36 +273,40 @@ If you would rather build the arena by hand, `docs/ARENA_AND_PUBLISH.md` has the
    - At 3 kills: the banner shows tier 2, `SMG`, and the player holds an SMG.
    - Kill the player who last killed you: the banner shows `REVENGE ...`.
    - Get 3 kills in a row without dying: `... IS ON FIRE 3 IN A ROW` shows after the kill banner.
-4. Set `MatchLengthSeconds` to 60 and the Timer Duration to 60 to test the end:
+4. Set `MatchLengthSeconds` to 60 and the Timer duration to 60 to test the end:
    - Unique leader: winner screen, then game end after 3.5 seconds.
    - Tie: `OVERTIME`, next kill wins. If nobody scores for 2 minutes, the match ends as a draw.
-5. Set both values back to 480.
+5. Set `MatchLengthSeconds` and the Timer duration back to 480.
 6. Catch-up test: play until one player has 9 kills, then join with a new account. The new player should hold the tier 2 SMG, see the catch-up banner, and show 0 on the board. Their score must not change.
 7. Event test: set `FirstEventSeconds` to 10 and `EventGapSeconds` to 25, then launch. After 10 seconds the banner shows `YARD EVENT INCOMING`; three seconds later the event starts (`GOLDEN GUN ...` or `DOUBLE RELOAD ...`).
    - Golden Gun: every player holds the top gun for 20 seconds, then gets their tier gun back.
    - Double Reload: a kill adds 2 to the score.
-   Set both values back to 90 and 75.
+   Set `FirstEventSeconds` back to 45 and `EventGapSeconds` back to 75.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
-| Player has no gun | `Spawners` or `LoadoutGranters` is empty or out of order. Check the arrays in the Details panel. |
-| HUD is blank | Check both HUD devices are wired, Message Recipient = All, and `HUD_Board` and `HUD_Event` have different Layers. |
+| Player has no gun | `Spawners` or `LoadoutGranters` is empty or out of order. Check the arrays in the Details panel. On each granter, check the Pickup Item List holds the right weapon and `bEquipGrantedItem = True`. |
+| HUD is blank | Check both HUD devices are wired, Recipient = All, and `HUD_Board` and `HUD_Event` have different Layers (1 and 2). |
 | Board and banner replace each other | Both devices are on the same Layer. Set the board to 1 and the banner to 2. |
-| Kills do not count | The spawn event did not fire. Check that the 6 spawners are enabled and placed. |
-| Players stay eliminated | Respawn Time must be set. Check Spawn Limit = Infinite and Only Allow Respawn If Spawn Pads Found = On. Verse also force-spawns after 6 seconds as a fallback. |
-| Two guns after a kill | `LoadoutRemover` missing, or Affected Items is not All. |
+| Kills do not count | The spawn event did not fire. Check that the 6 spawners are enabled (Enabled During Phase = Gameplay Only) and placed. |
+| Players stay eliminated | Respawn Time must be 3.0. Check Only Allow Respawn if Spawn Pads Found = On. Verse also force-spawns after 6 seconds as a fallback. |
+| Two guns after a kill | `LoadoutRemover` missing, or `AffectedItems` is not All Items. |
 | Match does not end | `EndGameDevice` is not wired, or `MatchLengthSeconds` is very large. The Timer device is only the visible clock. |
 | Match ends at once | `MatchLengthSeconds` is 0 or very small. |
 | Tier never reaches 5 | `Tier5Kills` must be below `EliminationsToWin`. |
 | Names show as "Anonymous" | The name is a message value in Verse. It shows correctly in the HUD. Logs always show Anonymous; that is normal. |
+| Validation shows `Override not permitted by the Verse access specifier (Internal)` | Known UEFN 44.00 bug for internal `@editable` fields. It did not stop the live session. Leave the overrides in place. |
 
-## Notes
+## Notes and known limits
 
 - The Verse device draws all logic. You can change the rules in its Details panel without editing code.
-- To make the match shorter for events, change `EliminationsToWin` to 10 and `Tier5Kills` to 8. Also change the Timer duration.
-- The Timer device is the visible match clock. The Verse clock uses the same length. Keep them equal.
-- Add a short stinger to `HUD_Event` (Play Sound) for free kill and win audio. Do not use a long clip; it plays on every banner.
+- To make the match shorter for events, change `EliminationsToWin` to 10 and `Tier5Kills` to 8. Also change the Timer duration and `MatchLengthSeconds`.
+- The Timer device is the visible match clock. The Verse clock (`MatchLengthSeconds`) uses the same length. Keep them equal.
+- `HUD_Event` already plays the default `Message - Important` stinger. Keep it short; it plays on every banner.
 - Catch-up: a player more than `CatchUpKills` behind the leader spawns with the gun for `CatchUpKills` behind. A short banner shows on spawn. The score does not change. Set `CatchUpKills` to 0 to turn it off.
 - Catch-up tuning: use 4 to 6 for a fair boost. A small gap gives the top guns. The floor follows the current leader.
+- Live wall props are 607 cm wide on 700 cm rows, leaving about 93 cm seams along the wall sides; check them visually/gameplay in UEFN. Corners overlap.
+- The full 3-player match (kills, respawn, loadout swap, HUD, events, match end) is still an open playtest item.
+- Other agents: read [HANDOFF.md](../HANDOFF.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and [TASKS.md](../TASKS.md) before editing. Do not edit RapidHub. Do not create or delete the live project.
