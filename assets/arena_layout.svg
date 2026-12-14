@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1120" viewBox="0 0 1000 1120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1e"/>
+      <stop offset="1" stop-color="#111a30"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151f38"/>
+      <stop offset="1" stop-color="#0e1527"/>
+    </linearGradient>
+    <pattern id="grid" width="73.33" height="73.33" patternUnits="userSpaceOnUse">
+      <path d="M 73.33 0 L 0 0 0 73.33" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 800; letter-spacing: 2px; }
+      .label { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600; }
+      .small { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 500; }
+      .dim   { fill: #8fa3c8; }
+    </style>
+  </defs>
+
+  <!-- page background -->
+  <rect width="1000" height="1120" fill="url(#bg)"/>
+
+  <!-- title -->
+  <text x="60" y="46" class="title" font-size="28" fill="#eaf2ff">RELOAD RUMBLE &#8212; 1v1v1 ARENA</text>
+  <text x="60" y="68" class="small" font-size="13" fill="#5f7ba8">60 m x 60 m &#183; 3 lanes &#183; center high ground &#183; 6 spawn pads</text>
+
+  <!-- arena floor -->
+  <rect x="60" y="80" width="880" height="880" rx="6" fill="url(#floor)"/>
+  <rect x="60" y="80" width="880" height="880" rx="6" fill="url(#grid)"/>
+
+  <!-- perimeter walls -->
+  <rect x="60" y="80" width="880" height="880" rx="6" fill="none" stroke="#2b3d63" stroke-width="14"/>
+  <rect x="60" y="80" width="880" height="880" rx="6" fill="none" stroke="#4f7dff" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- lanes -->
+  <g stroke="#3f5a8f" stroke-width="2" stroke-dasharray="10 12" opacity="0.55">
+    <line x1="500" y1="520" x2="500" y2="168"/>
+    <line x1="500" y1="520" x2="804" y2="696"/>
+    <line x1="500" y1="520" x2="196" y2="696"/>
+  </g>
+
+  <!-- center platform -->
+  <rect x="412" y="432" width="176" height="176" rx="4" fill="#1b2a48" stroke="#5b8cff" stroke-width="3"/>
+  <rect x="412" y="432" width="176" height="176" rx="4" fill="none" stroke="#9dbcff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="500" y="518" text-anchor="middle" class="label" font-size="14" fill="#9dbcff">CENTER</text>
+  <text x="500" y="538" text-anchor="middle" class="small" font-size="11" fill="#6f8fc7">12 m x 12 m &#183; +2.5 m</text>
+
+  <!-- ramps (top, bottom-right, bottom-left) -->
+  <g fill="#243659" stroke="#5b8cff" stroke-width="2">
+    <rect x="470" y="329" width="60" height="103" rx="3"/>
+    <rect x="470" y="329" width="60" height="103" rx="3" transform="rotate(120 500 520)"/>
+    <rect x="470" y="329" width="60" height="103" rx="3" transform="rotate(240 500 520)"/>
+  </g>
+
+  <!-- crate cover -->
+  <g fill="#2a3b5f" stroke="#7d9bd6" stroke-width="1.5">
+    <rect x="690" y="402" width="30" height="30" rx="2"/>
+    <rect x="280" y="402" width="30" height="30" rx="2"/>
+    <rect x="676" y="652" width="30" height="30" rx="2"/>
+    <rect x="294" y="652" width="30" height="30" rx="2"/>
+    <rect x="485" y="256" width="30" height="30" rx="2"/>
+    <rect x="382" y="549" width="30" height="30" rx="2"/>
+    <rect x="588" y="549" width="30" height="30" rx="2"/>
+    <rect x="485" y="769" width="30" height="30" rx="2"/>
+    <rect x="764" y="505" width="30" height="30" rx="2"/>
+  </g>
+
+  <!-- half walls -->
+  <g fill="#3a4f77" stroke="#8fb0e8" stroke-width="1.5">
+    <rect x="617" y="338" width="59" height="12" rx="2"/>
+    <rect x="324" y="338" width="59" height="12" rx="2"/>
+    <rect x="729" y="564" width="12" height="59" rx="2"/>
+    <rect x="259" y="564" width="12" height="59" rx="2"/>
+    <rect x="544" y="807" width="59" height="12" rx="2"/>
+    <rect x="397" y="807" width="59" height="12" rx="2"/>
+  </g>
+
+  <!-- spawn zones -->
+  <g>
+    <circle cx="500" cy="168" r="58" fill="#22d3ee" fill-opacity="0.08" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="804" cy="696" r="58" fill="#fb923c" fill-opacity="0.08" stroke="#fb923c" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="196" cy="696" r="58" fill="#e879f9" fill-opacity="0.08" stroke="#e879f9" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+
+  <!-- spawn pads: 2 per zone -->
+  <g filter="url(#glow)">
+    <circle cx="470" cy="168" r="9" fill="#22d3ee"/>
+    <circle cx="530" cy="168" r="9" fill="#22d3ee"/>
+    <circle cx="793" cy="667" r="9" fill="#fb923c"/>
+    <circle cx="823" cy="725" r="9" fill="#fb923c"/>
+    <circle cx="177" cy="725" r="9" fill="#e879f9"/>
+    <circle cx="207" cy="667" r="9" fill="#e879f9"/>
+  </g>
+
+  <text x="500" y="116" text-anchor="middle" class="label" font-size="13" fill="#22d3ee">SPAWN A</text>
+  <text x="806" y="770" text-anchor="middle" class="label" font-size="13" fill="#fb923c">SPAWN B</text>
+  <text x="196" y="770" text-anchor="middle" class="label" font-size="13" fill="#e879f9">SPAWN C</text>
+
+  <!-- dimensions -->
+  <text x="500" y="990" text-anchor="middle" class="small" font-size="12" fill="#6f8fc7">60 m</text>
+  <text x="28" y="524" text-anchor="middle" class="small" font-size="12" fill="#6f8fc7" transform="rotate(-90 28 524)">60 m</text>
+
+  <!-- legend -->
+  <g transform="translate(60 1010)">
+    <rect x="0" y="0" width="880" height="76" rx="6" fill="#0f1729" stroke="#22335a" stroke-width="1"/>
+    <text x="20" y="26" class="label" font-size="13" fill="#cfe0ff">LEGEND</text>
+
+    <circle cx="26" cy="50" r="7" fill="#22d3ee"/>
+    <text x="42" y="54" class="small" font-size="12" fill="#9db4d8">spawn pad (x6)</text>
+
+    <rect x="180" y="43" width="18" height="14" fill="#2a3b5f" stroke="#7d9bd6"/>
+    <text x="206" y="54" class="small" font-size="12" fill="#9db4d8">crate cover (x9)</text>
+
+    <rect x="345" y="45" width="24" height="9" fill="#3a4f77" stroke="#8fb0e8"/>
+    <text x="377" y="54" class="small" font-size="12" fill="#9db4d8">half wall (x6)</text>
+
+    <rect x="500" y="42" width="22" height="15" fill="#243659" stroke="#5b8cff"/>
+    <text x="530" y="54" class="small" font-size="12" fill="#9db4d8">ramp (x3)</text>
+
+    <rect x="635" y="41" width="22" height="17" fill="#1b2a48" stroke="#5b8cff"/>
+    <text x="665" y="54" class="small" font-size="12" fill="#9db4d8">center high ground</text>
+
+    <text x="20" y="68" class="small" font-size="11" fill="#5f7ba8">Keep every sightline under 25 m. Break them with cover so a spawn never sees another spawn.</text>
+  </g>
+</svg>

@@ -1,0 +1,184 @@
+# ReloadRumble - task board
+
+This board is the contract for the work. Every card has one owner and one file set. Two cards never write the same file.
+
+## Live project (checked 2026-12-14)
+
+| Item | Value |
+| --- | --- |
+| Project | `ReloadRumble_Built` |
+| Project path | `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built` |
+| Content root | `fd151410-25c8-423e-8388-58c1fba598bf` |
+| Map | `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built` |
+| GameFeatureData | `/fd151410-25c8-423e-8388-58c1fba598bf/GameFeatureData` |
+| Template | UEFN FirstIsland |
+| MCP base | `http://127.0.0.1:8000/mcp` |
+| Verse build | `BuildAll` returned `[]` |
+| Validation | GameFeatureData and map: 2 valid, 0 invalid, 1 warning (UEFN 44.00 bug, see below) |
+| Session | Ran; 4 lines: `RR ARENA: 73/73 props placed. Course ready.`, the two table counts, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
+
+The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
+
+### Validation warning (known, not a failure)
+
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported 44.00 editor bug, not a map error. The live session proves the values apply: the arena builds 73/73 and the game starts with no wiring warnings. Do not remove the `@editable` overrides.
+
+## Live wiring facts (from the UEFN project, after card 0)
+
+### Actors in the map
+
+- `RR_Arena` (`rr_arena_device`) at (0, 0, 0). Builds the course on match start.
+- `RR_Game` (`reload_rumble_device`) at (0, 0, -500).
+- `Spawn_1` .. `Spawn_6` (Player Spawners) at Z = 10. Pads: (-150, 1900), (150, 1900), (-1570, -1080), (-1720, -820), (1720, -820), (1570, -1080). Each has a paired `FortPlayerStartCreative` actor. Option `EnabledDuringPhase = Gameplay Only`.
+- `Granter_T1` .. `Granter_T5` (Item Granters), `LoadoutRemover` (Item Remover), `HUD_Board` and `HUD_Event` (HUD Message), `MatchTimer` (Timer), `EndGame` (End Game). All logic devices sit at Z = -500 (under the floor).
+- `IslandSettings0` holds the island settings below.
+- `YardFloor_ix_iy` x169: a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` floor tiles, 512 cm apart, centres from -3072 to 3072 on X and Y, Z = 0. Top surface is Z = 8. Covers the full arena and more.
+- `GridPlane1` .. `GridPlane4` kept under the floor.
+- The FirstIsland template mall, shooting range, target dummies, billboards, lights, template spawn pad, template Item Granter, template HUD Controller, template Score Manager, template Audio Player, template Verse device and Barrier were removed (82 actors). Only the grid planes, settings, the 6 paired player starts and the objects above remain.
+
+### RR_Arena fields (set on the live device)
+
+All five assets are playset prop item definitions under `/CR_Legacy/Playsets/PlaysetProps/`:
+
+| Field | Asset (PPID) | Source prop | Size (cm, X x Y x Z) |
+| --- | --- | --- | --- |
+| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | `CP_Atlantis_QuarterWall_A_06` | 607 x 53 x 488 |
+| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | `CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 |
+| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | `CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558 x 558 x 352 |
+
+Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -32`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All eight `Build*` switches are true. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
+
+With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, cover and tower bases at Z = 0, deck plate top at Z = 10 (pads are at Z = 10), center platform top at Z = 128, ramp top at Z = 128, and the platform is 120 cm above the floor.
+
+### RR_Game wiring
+
+- `Spawners` = `Spawn_1` .. `Spawn_6` (6 refs, in order).
+- `LoadoutGranters` = `Granter_T1` .. `Granter_T5` (5 refs, in order).
+- `LoadoutRemover` = `LoadoutRemover`.
+- `BoardHud` = `HUD_Board`; `EventHud` = `HUD_Event`.
+- `MatchTimer` = `MatchTimer`; `EndGameDevice` = `EndGame`.
+- Rule fields are the Verse defaults: `EliminationsToWin = 15`, `MatchLengthSeconds = 480`, `SpawnProtectionSeconds = 2`, `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`, `CatchUpKills = 6`, `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`, `GoldenGunSeconds = 20`, `DoubleReloadSeconds = 30`.
+
+### Loadout devices
+
+| Device | Item definition | Options set |
+| --- | --- | --- |
+| `Granter_T1` | `WID_Pistol_SemiAuto_Athena_C_Ore_T02` (Common Pistol) | `ItemCount = 1`, `GrantOnCycle = False`, `GrantWhileOffline = False`, `bEquipGrantedItem = True` |
+| `Granter_T2` | `WID_SMG_Compact_Athena_UC` (Uncommon SMG) | same |
+| `Granter_T3` | `WID_Shotgun_SemiAuto_Athena_R_Ore_T03` (Rare Tactical Shotgun) | same |
+| `Granter_T4` | `WID_Assault_Auto_Athena_VR_Ore_T03` (Epic Assault Rifle) | same |
+| `Granter_T5` | `WID_Shotgun_Heavy_Athena_SR` (Legendary Pump Shotgun) | same |
+
+- `LoadoutRemover`: `AffectedItems = All Items`, other options default.
+- `HUD_Board`: `Placement = Custom`, `ScreenAnchor = Top Right`, `Layer = 1`, `DisplayTime = 3.0`, `ShowForDuration = Timed`, `PlaySound = None`. Recipient = All (default).
+- `HUD_Event`: `Placement = Custom`, `ScreenAnchor = Center`, `Layer = 2`, `DisplayTime = 3.0`, `ShowForDuration = Timed`, `PlaySound = Message - Important` (default).
+- `MatchTimer`: `duration = 480`, `TimerName = MATCH TIME`, `TimerRunningText = MATCH TIME`, `StartAtGameStart = False`, `CanInteract = No`, `CountDownDirection = Count Down`, `DisplayTimeIn = Minutes:Seconds`, `ShowOnHUD = True`. The Timer's classic `Duration` option only offers presets (no 480 s), so 480 is set on the actor's `duration` property. If it is reset to a preset, set it back to 480.
+- `EndGame`: defaults (`WhatToEnd = EndGame`, `WinningTeam = Winning Team`, `ActivatingTeam = Any`, `PostGameType = Classic`, `EnabledAtGameStart = True`). There is no `No` value for Activating Team in UEFN 44; Any is correct because Verse calls `Activate(Player)`.
+
+### Island settings (IslandSettings0)
+
+| Category | Options |
+| --- | --- |
+| `Mode.Structure` | `MaxPlayers = 3`, `Teams = (TeamType=TeamIndex,TeamIndex=3)` (3 teams), `TeamSize = Solos`, `TotalRounds = 1` |
+| `Mode.GameStart` | `AutoStart = 30.0`, `GameStartCountdown = 3.0`, `bForceStartAtMaxPlayers = True`, `ForceStartDelay = 30`, Game Start Sound off |
+| `Mode.MatchmakingSettings` | `JoinInProgressBehavior = SpawnImmediately` |
+| `Mode.Spawning` | `SpawnLocation = SpawnPads`, `SpawnPadSelection = Random`, `RespawnWaveType = None` (Individual), `RespawnTime = 3.0`, `SpawnImmunityTime = 2.0`, `bOverrideSpawnImmunityTime = True`, `bOnlyAllowRespawnIfSpawnPadsFound = True`, `SpawnLimit` blank (no cap) |
+| `Mode.Eliminations` | `DownButNotOut = Off`, `DropAllItemsOverride = ForceDestroy` (Delete), other options default |
+| `Player.Inventory` | `bAllowItemDrop = False` |
+| `Mode.Scoring` | `bShowIndividualScores = False` |
+| `Player.BuildMode` | `AllowBuilding = None`, `bShouldDestroyOnPlacement = False` |
+| `World.Harvesting` | `HarvestRateMutliplier = 0.0`; `Player.Equipment` `bDisableHarvestSlot = True` |
+| `Player.Locomotion` | Fall Damage off (default) |
+
+## Card table
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 0 Wiring | Buffy | the live UEFN project only | done |
+| 1 Spec | spec agent | `docs/LEVEL_DESIGN_SPEC.md` | open |
+| 2 Docs | docs agent | `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md` | open |
+| 3 Handoff | handoff agent | `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js` | open |
+| 4 Integration | Buffy | `TASKS.md`, git history | open |
+
+## Card 0 - Wiring (Buffy) - DONE
+
+- Acceptance met: `GetVerseOutput` at 22:53 UTC shows `RR ARENA: 73/73 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No `no spawners wired`, no `wire 5 Item Granters` line.
+- Map validation: 2 checked, 2 valid, 0 invalid, 1 warning (the UEFN 44.00 internal `@editable` warning above).
+- Not verified: a live 3-player match (kills, respawn, loadout swap, HUD, events, match end). State this limit in the docs and handoff.
+
+## Card 1 - Level design spec (spec agent)
+
+- Owns (may write): `docs/LEVEL_DESIGN_SPEC.md`
+- Reads (never writes): `TASKS.md`, `README.md`, `docs/MAP_COURSE.md`, `docs/BUILD_IN_UEFN.md`, `assets/map_course.svg`, `Verse/ReloadRumble/rr_arena.verse`, `Verse/ReloadRumble/reload_rumble.verse`
+- Deliverable: one detailed spec for Shatter Yard with these 12 sections, in this order:
+  1. Overview and pillars
+  2. Mode rules
+  3. Map geometry and dimensions
+  4. Placements table and counts
+  5. Spawn pads and decks
+  6. Prop assets and art direction
+  7. Device manifest and wiring
+  8. Island settings
+  9. HUD and feedback
+  10. Acceptance tests and log lines
+  11. Known limits and risks
+  12. Handoff links
+- Must use these exact counts: 73 rows, 32 wall, 8 rim, 9 platform, 3 deck, 3 ramp, 9 cover, 6 edge, 3 tower.
+- Must use the six spawn coordinates and the 3 deck centres from `docs/MAP_COURSE.md`.
+- Must quote the live facts from this board (prop PPIDs, tuning values, device names/options, item definitions, island settings, floor grid, template cleanup, the 44.00 validation warning, the timer duration note, and the not-verified 3-player match limit). Do not invent a different layout, count, weapon tier or rule.
+- Acceptance: a shell check finds the 12 headings in order; the eight part counts sum to 73; `git status --porcelain` shows only `docs/LEVEL_DESIGN_SPEC.md` changed.
+- Do not touch: `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md`, `TASKS.md`, `HANDOFF.md`, `CONTRIBUTING.md`, `tools/`, `skills/`, `Verse/`, `assets/`.
+- Work alone: you cannot spawn subagents.
+- If blocked: report the blocker; do not invent a decision.
+- Report: files changed; commands run with exit codes; what you did not verify.
+
+## Card 2 - Docs refresh (docs agent)
+
+- Owns (may write): `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md`
+- Reads (never writes): `TASKS.md`, `docs/LEVEL_DESIGN_SPEC.md` (may be written at the same time by card 1; link to it, do not depend on its final text), `Verse/ReloadRumble/rr_arena.verse`, `Verse/ReloadRumble/reload_rumble.verse`, `assets/map_course.svg`
+- Deliverable: the four docs match the live project and the repo system:
+  - Project `ReloadRumble_Built` at the path in the table above; map `ReloadRumble_Built`; made from the UEFN FirstIsland template.
+  - Verse is compiled and validated: 2 valid, 0 invalid, 1 known UEFN 44.00 warning (explain it, do not call the map invalid). The session ran and printed `RR ARENA: 73/73 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings.
+  - The repo `Verse/` files are the source of truth. `tools/uefn_mcp.js` syncs them to the live project. Card 3 owns that file; link to it, do not write it.
+  - Update `docs/MAP_COURSE.md` to the live facts: actual prop PPIDs and sizes, the Z tuning, the floor grid and top Z = 8, the template cleanup, the island settings, and the device wiring. Keep the placement table, counts, six spawn coordinates and three deck centres unchanged.
+  - Update `docs/BUILD_IN_UEFN.md` to put the live-project path and `tools/uefn_mcp.js` first. Keep the manual UEFN path as a fallback. Update the device settings tables to the live values on this board (for example the Timer duration 480 note, End Game defaults, item definitions, island settings).
+  - Update `docs/ARENA_AND_PUBLISH.md` so the old manual 60 m plan is clearly a fallback/historical note and does not conflict with the live Shatter Yard spec.
+  - Do not say the code is uncompiled, that the build cannot be run, or that a new Blank project is the primary path.
+  - Keep all real facts, counts and safety rules. Do not invent wiring results beyond this board.
+- Acceptance: `grep -R "not compiled"` and `grep -R "cannot run that build"` find nothing in the four files; the project name and path appear; every Markdown link to a repo file resolves.
+- Do not touch: `docs/LEVEL_DESIGN_SPEC.md`, `TASKS.md`, `HANDOFF.md`, `CONTRIBUTING.md`, `tools/`, `skills/`, `Verse/`, `assets/`.
+- Work alone: you cannot spawn subagents.
+- If blocked: report the blocker; do not invent a decision.
+- Report: files changed; commands run with exit codes; what you did not verify.
+
+## Card 3 - Handoff and MCP tool (handoff agent)
+
+- Owns (may write): `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js`
+- Reads (never writes): `TASKS.md`, `README.md`, `docs/`, `skills/parallel-delivery/SKILL.md`, the `/tmp/mcp_*.js` helper scripts, and the live MCP.
+- Deliverable:
+  - `HANDOFF.md`: current state, live project path and content root, map path, MCP base, the commands, the live wiring facts, the open cards, the safety rules (no RapidHub, do not create/delete the live project, repo Verse is source of truth), and the known limits (44.00 warning, timer duration property, wall seams, no 3-player match test yet).
+  - `CONTRIBUTING.md`: the parallel-delivery card rules, file ownership, one wave at a time, the no-RapidHub rule, the source-of-truth rule, the commit and verify rules.
+  - `tools/uefn_mcp.js`: a Bun MCP client with commands `info`, `devices`, `write`, `build`, `validate`, `session`, `verse`, `setprops` and `place`. It reads `UEFN_PROJECT_ROOT` or the default path from the board, finds the content root with `GetInfo`, and reads the MCP base from `MCP_URL` (default `http://127.0.0.1:8000/mcp`). It must not print secrets. It must speak MCP JSON-RPC over HTTP: initialize, read `Mcp-Session-Id`, send `notifications/initialized`, then `tools/call` with `{toolset_name, tool_name, arguments}` (top-level `call_tool`). Key tools: `ValkyrieEditor.ValkyrieProject.GetInfo`, `SolarisEditor.VerseSourceEditorSubsystem.BuildAll` and `GetLastBuildDiagnostics`, `EditorToolset.AssetToolset.ValidateAssets`, `ValkyrieFortniteToolset.SessionToolset.StartSession/GetSessionStatus/GetVerseOutput/StopSession`, `CreativeDeviceTools.CreativeDeviceSubsystem.ListDeviceAssets/ListClassicDeviceOptions/SetClassicDeviceOption`, `EditorToolset.LevelToolset.AddToSceneFromAsset`, `EditorToolset.ObjectToolset.GetProperties/SetProperties`, `editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python`. `write` copies the repo `Verse/ReloadRumble/*.verse` into the live project. `setprops` sets a property JSON on an object refPath. `place` places an asset at X Y Z Yaw with a name.
+- Acceptance: `bun tools/uefn_mcp.js info` prints `ReloadRumble_Built` and `fd151410-25c8-423e-8388-58c1fba598bf`; `bun build tools/uefn_mcp.js --target=node --outfile /tmp/uefn_mcp_check.js` exits 0; the links in `HANDOFF.md` and `CONTRIBUTING.md` resolve.
+- Do not touch: `README.md`, `docs/`, `TASKS.md`, `Verse/`, `skills/`, `assets/`, the live UEFN project (do not call SetProperties/SetClassicDeviceOption/AddToSceneFromAsset/StartSession on the live project; read-only `info`, `devices` is fine; `write` only if you dry-run to a temp copy — do not overwrite the live Verse files).
+- Work alone: you cannot spawn subagents.
+- If blocked: report the blocker; do not invent a decision.
+- Report: files changed; commands run with exit codes; what you did not verify.
+
+## Card 4 - Integration (Buffy)
+
+- Owns (may write): `TASKS.md`, the git history.
+- Job: verify each card's claims against the tree; fix seams; run the final checks; commit.
+- Acceptance: the spec, docs, handoff and MCP tool agree on the project name, path, counts and commands; `git status` is clean after the final commit.
+
+## Rules for every card
+
+- One owner per path. Do not write outside `Owns`.
+- Read the board first. The board is the contract.
+- Do not run the full build or the session inside a docs card.
+- Do not edit RapidHub.
+- Do not create or delete the live UEFN project.
+- If a fact is not in the board or the repo, report it; do not guess.
+- Other agents will read the repo. Leave it clean and current.

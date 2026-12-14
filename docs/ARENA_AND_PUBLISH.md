@@ -1,0 +1,137 @@
+# Arena plan and publish checklist
+
+Arena file: `assets/arena_layout.svg` (open it in a browser or an image viewer).
+
+Top-down plan. Blue = spawn A, orange = spawn B, magenta = spawn C.
+Center high ground is 2.5 m up and reachable from all three lanes.
+Positions below are in meters from the arena center. X is right. Y is toward the bottom of the diagram.
+
+## Design rules
+
+- Every fight is close. Keep sightlines under 25 m.
+- No spawn can see another spawn. Cover sits between them.
+- The center platform is strong but exposed. Three ramps means three attack paths.
+- All three lanes are the same length. No player gets a shorter run to the middle.
+- The arena is closed. No fall deaths, no ring-out.
+
+## Build recipe
+
+Floor and walls are 60 m x 60 m. Use the grid snap at 1 m.
+
+### 1. Floor
+
+- 60 m x 60 m floor at Z = 0.
+- Use a modular floor from the **Factory**, **Industrial**, or **Neon** galleries.
+- Keep the surface dark. Bright trim only on the edges.
+
+### 2. Outer wall
+
+- 4 walls, 6 m high, 0.5 m thick, around the edge.
+- Add a bright 0.2 m trim strip at the bottom of each wall in the lane color.
+- Add a roof? No. Open sky keeps it bright and cheap to render.
+
+### 3. Center platform
+
+- 12 m x 12 m square at the center, top at 2.5 m.
+- 3 ramps, 4 m wide, 7 m long. That is about a 20 degree slope for the 2.5 m rise. One ramp points to each spawn.
+- Keep the top of the platform open. The ramps are the cover.
+- Optional: a 1 m lip around the platform so players can crouch behind it.
+
+### 4. Cover
+
+Place these at the exact spots in the SVG. All are 1 player tall (about 2 m) unless noted.
+
+| Type | Size | Positions (X, Y in meters, center = 0,0) |
+| --- | --- | --- |
+| Crate | 2 x 2 x 2 | (14, -7), (-14, -7), (13, 10), (-13, 10), (0, -17), (-7, 3), (7, 3), (0, 18), (19, 0) |
+| Half wall | 4 x 0.8 x 1.2 | (10, -12) facing north, (-10, -12) facing north, (16, 5) facing west, (-16, 5) facing east, (5, 20) facing north, (-5, 20) facing north |
+
+Do not add more cover. Nine crates and six half walls already break every long sightline.
+
+### 5. Spawn pads
+
+Place 6 Player Spawners, 2 per zone:
+
+| Zone | Center (X, Y) | Pad 1 | Pad 2 |
+| --- | --- | --- | --- |
+| A | (0, -24) | (-2, -24) | (2, -24) |
+| B | (20.8, 12) | (20, 10) | (22, 14) |
+| C | (-20.8, 12) | (-22, 14) | (-20, 10) |
+
+Face each pad toward the center. Spawn pads must sit on the floor, not inside cover.
+
+### 6. Art and light
+
+- Three accent colors: cyan (A), orange (B), magenta (C). Use them only on spawn trim and lane lights.
+- One strong key light plus a soft sky light. Night setting with neon trim reads best.
+- Add light fog at 0.02 to 0.04 density for depth.
+- Signage at each spawn: `KILL = RELOAD`, `FIRST TO 15`, `NEW GUN EVERY 3 KILLS`, `CATCH UP IF BEHIND`.
+- Optional: 3 bouncer pads at the ramp entrances for a fast entry. Test them for fairness first.
+
+### 7. Memory check
+
+- Use modular set pieces, not hundreds of single props.
+- Keep the arena under 20k actors. A 60 m box with 15 cover pieces is far under that.
+- Test on the lowest target device you plan to support (mobile, Switch).
+
+## Balance pass
+
+Play 10 matches. Then tune one thing at a time.
+
+| Problem | Fix |
+| --- | --- |
+| Matches end too fast | Raise `EliminationsToWin` to 20, or slow the ladder |
+| Matches drag | Lower `EliminationsToWin` to 12 and `Tier5Kills` to 9 |
+| One player snowballs | Keep the tier 5 shotgun; it needs close range. Or move `Tier5Kills` to 14 |
+| Late joiners get stomped | Lower `CatchUpKills` to give more help, or set it to 0 to turn catch-up off |
+| Spawn camping | Add 1 more spawn pad per zone, and keep `SpawnProtectionSeconds` at 2.0 |
+| Center is too strong | Add a half wall at the top of each ramp |
+
+## Publish checklist
+
+### Before you publish
+
+1. Playtest with 3 real players. Play at least 10 matches.
+2. Test a player leaving mid-match and a player joining mid-match.
+3. Test the timer, overtime, the draw, and the winner screen.
+4. Set the island name to `RELOAD RUMBLE: 1v1v1`.
+5. Set Max Players to 3 and teams to 3 x 1.
+6. Write the description:
+   `3 players. One arena. Every kill reloads your health, shield and gun. Climb 5 weapon tiers. First to 15 eliminations wins. 8 minutes. No building. Pure aim.`
+7. Add tags: `1v1v1`, `FFA`, `arena`, `reload`, `aim`, `pvp`.
+8. Make a thumbnail: 3 characters in a triangle, neon rim light, big `1v1v1`. No fake gameplay UI.
+9. Set the age rating and region settings in Creator Portal.
+10. Publish as **Private** first, play one match with the private code, then switch to Public.
+
+### Creator Portal steps
+
+1. Open **Creator Portal** -> **Projects** -> your project.
+2. Select the island -> **Publish**.
+3. Fill in title, description, tags, and thumbnail.
+4. Set the maximum players to 3.
+5. Submit for moderation. Wait for approval before you share the code.
+
+### Moderation notes
+
+- Use original art, names, and audio. Do not use copyrighted music or logos.
+- No links, ads, or real-money offers in the island.
+- No chat or voice features that need extra moderation.
+- Do not use the word "Reload" alone as the island name if it looks like the official mode. `RELOAD RUMBLE` is distinct; keep the subtitle `1v1v1 arena`.
+
+## Launch checklist
+
+- [ ] Verse builds with no errors
+- [ ] 6 spawners wired and placed
+- [ ] 5 granters in tier order
+- [ ] Item Remover set to All
+- [ ] 2 HUD devices wired, different layers
+- [ ] Timer at 480 seconds and started by Verse
+- [ ] End Game device wired
+- [ ] 3 teams of 1, max 3 players
+- [ ] Respawn 3 seconds, spawn limit infinite
+- [ ] Building and fall damage off
+- [ ] 10 test matches done
+- [ ] Overtime and draw tested
+- [ ] Catch-up tested with a late join
+- [ ] Private code test done
+- [ ] Thumbnail and description done
