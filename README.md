@@ -17,17 +17,19 @@ The map is **Shatter Yard**: a 51 m octagon yard cut into 3 equal lanes. The dev
 | MCP base | `http://127.0.0.1:8000/mcp` |
 | Verse build | `BuildAll` returned no diagnostics |
 | Validation | 2 checked, 2 valid, 0 invalid, 1 known warning (see below) |
-| Session | Ran; log shows `RR ARENA: 73/73 props placed. Course ready.`, the two table counts and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
+| Session | Ran; log shows `RR ARENA: 74/74 props placed. Course ready.`, the two table counts and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
 
 The repo `Verse/` files are the source of truth. [tools/uefn_mcp.js](tools/uefn_mcp.js) syncs them to the live project; see [HANDOFF.md](HANDOFF.md) for the commands. [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md) is the full design spec for Shatter Yard.
 
-**Not yet verified:** a live 3-player match (kills, respawn, loadout swap, HUD, events, match end). The boot and wiring checks above passed.
+**Verified live (solo session):** the player spawns on a deck facing the arena center, with full health and shield. A 2.2 s forward input walks 10 m onto the floor. The `YARD EVENT INCOMING`, `DOUBLE RELOAD` and `GOLDEN GUN` banners fire, the weapon icon changes during Golden Gun, the `ONE MINUTE LEFT` and `30 SECONDS LEFT` warnings show, the match ends with `TIME UP DRAW`, and the player can walk up a ramp from the floor (Z 85) onto the center platform (Z 205). A straight walk from the north deck climbs the north ramp (Z 112.8 → 205.2).
+
+**Not yet verified:** a live 3-player match (kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw, late join). The boot, HUD, event, clock, draw and ramp checks above passed.
 
 The older `ReloadRumble` folder is the first attempt and is not the live project. `ReloadRumble_old` is kept as history. RapidHub is off limits.
 
 ### Known validation warning (not a map error)
 
-UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug. The live session proves the values apply: the arena builds 73/73 and the game starts with no wiring warnings. Do not remove the `@editable` overrides.
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug. The live session proves the values apply: the arena builds 74/74 and the game starts with no wiring warnings. Do not remove the `@editable` overrides.
 
 ## The mode
 
@@ -56,25 +58,24 @@ UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)
 
 ## The map
 
-- 51 m octagon yard with a 4 m wall ring.
+- 51 m octagon yard with a 4 m container wall ring.
 - One spawn deck per player, 120 degrees apart.
-- A raised center platform with 3 ramps.
-- 9 cover props on a ring, 6 more near the wall, and 3 towers that block the view down each lane.
-- 8 rim panels on the corners at 2400 cm, inside the wall. They give the low route real corner cover.
-- One table in `rr_arena.verse` holds all 73 placements. The builder loops over the table.
+- A raised center platform with 4 ramps, one on each edge.
+- 9 cover containers on a ring, 6 more near the wall, and 3 towers that block the view down each lane.
+- One table in `rr_arena.verse` holds all 74 placements. The builder loops over the table.
 - The arena floor is a 13 x 13 grid of `YardFloor_ix_iy` floor tiles (`SM_FORT_Floors_Generic_BasicTile_C`), 512 cm apart, top at Z = 8. The FirstIsland template mall, shooting range and template devices were removed so the arena is clear.
 
 Live prop picks (playset prop item definitions under `/CR_Legacy/Playsets/PlaysetProps/`):
 
 | Field | Prop asset (PPID) | Size (cm, X x Y x Z) |
 | --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | 607 x 53 x 488 |
-| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 |
-| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 |
-| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 |
-| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | 558 x 558 x 352 |
+| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 |
+| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | 512 x 512 x 208 |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-`rr_arena_device` places the 73 props from the `Placements` table at match start. Layout, the placement table, props, Z tuning, devices and island settings: [docs/MAP_COURSE.md](docs/MAP_COURSE.md). Plan: [assets/map_course.svg](assets/map_course.svg). Full design spec: [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md).
+`rr_arena_device` places the 74 props from the `Placements` table at match start. Layout, the placement table, props, Z tuning, devices and island settings: [docs/MAP_COURSE.md](docs/MAP_COURSE.md). Plan: [assets/map_course.svg](assets/map_course.svg). Full design spec: [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md).
 
 ## What is in this folder
 
@@ -137,6 +138,6 @@ Keep the tier values below `EliminationsToWin`.
 - The live project is compiled and validated. `BuildAll` returns no diagnostics; validation is 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 internal `@editable` warning (above) that does not stop the session.
 - The repo `Verse/` files are the source of truth. Sync them to the live project with `tools/uefn_mcp.js` before building.
 - A UEFN map file (`.umap`) can only be made in the editor. The live map exists; the course is code.
-- The live session booted with the arena at 73/73 and no wiring warnings. A full 3-player match has not been run yet.
-- Known limits: the 607 cm wall props sit on 700 cm rows, leaving about 93 cm seams along the wall sides that still need a visual/gameplay check in UEFN; the Timer's classic duration option only offers presets, so 480 is stored on the actor `duration` property; see [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md) and [TASKS.md](TASKS.md) for the full list.
+- The live session booted with the arena at 74/74 and no wiring warnings. A full 3-player match has not been run yet.
+- Known limits: the north deck lines up with the north ramp; the south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. The wall ring is sealed by overlapping containers. The Timer's classic duration option only offers presets, so 480 is stored on the actor `duration` property. See [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md) and [TASKS.md](TASKS.md) for the full list.
 - Rules for other agents: [CONTRIBUTING.md](CONTRIBUTING.md). Do not touch RapidHub. Do not create or delete the live UEFN project.

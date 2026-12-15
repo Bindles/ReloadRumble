@@ -124,8 +124,10 @@ Play 10 matches. Then tune one thing at a time.
 
 - [x] Verse builds with no diagnostics (`BuildAll` returned `[]`)
 - [x] Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 internal `@editable` warning (not a map error)
-- [x] Session booted: `RR ARENA: 73/73 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.`; no wiring warnings
-- [x] 6 spawners wired and placed (`Spawn_1` .. `Spawn_6`, Enabled During Phase = Gameplay Only)
+- [x] Session booted: `RR ARENA: 74/74 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.`; no wiring warnings
+- [x] 6 spawners wired and placed (`Spawn_1` .. `Spawn_6`, Enabled During Phase = Always)
+- [x] Spawn facing: pads at `radial - 160` degrees (the paired start actor is a child and follows at `radial - 10`), so the player spawns at `radial`, facing the arena center (measured yaw 154.5 on pad 5, 274.5 on pad 1)
+- [x] Spawn loadout: full health and shield on spawn
 - [x] 5 granters in tier order with the live item definitions
 - [x] Item Remover set to All Items
 - [x] 2 HUD devices wired, layers 1 (board, top right) and 2 (event, center)
@@ -135,9 +137,13 @@ Play 10 matches. Then tune one thing at a time.
 - [x] Respawn 3 seconds, no spawn cap, 2 second spawn immunity
 - [x] Building, harvesting, environment destruction and fall damage off
 - [x] Arena floor grid (13 x 13 tiles, top Z = 8) and template mall/range removed
-- [ ] Live 3-player match: kills, respawn, loadout swap, HUD, events, match end
+- [x] Solid center platform and 4 ramps; a live walk climbed from Z 85 to Z 205 on the platform, and a straight walk from the north deck climbed the north ramp (Z 112.8 → 205.2)
+- [x] Events: `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` (weapon icon changed), `EVENT OVER`
+- [x] Clock warnings: `ONE MINUTE LEFT`, `30 SECONDS LEFT`, `10 SECONDS LEFT`
+- [x] Draw: `TIME UP DRAW`, match ended and the session returned to `CanStart`
+- [ ] Live 3-player match: kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw, late join
 - [ ] 10 test matches done
-- [ ] Overtime and draw tested
+- [ ] Overtime and win-vs-draw tested
 - [ ] Catch-up tested with a late join
 - [ ] Private code test done
 - [ ] Thumbnail and description done

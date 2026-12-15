@@ -2,7 +2,7 @@
 
 This board is the contract for the work. Every card has one owner and one file set. Two cards never write the same file.
 
-## Live project (checked 2026-12-14)
+## Live project (checked 2026-12-15)
 
 | Item | Value |
 | --- | --- |
@@ -15,21 +15,22 @@ This board is the contract for the work. Every card has one owner and one file s
 | MCP base | `http://127.0.0.1:8000/mcp` |
 | Verse build | `BuildAll` returned `[]` |
 | Validation | GameFeatureData and map: 2 valid, 0 invalid, 1 warning (UEFN 44.00 bug, see below) |
-| Session | Ran; 4 lines: `RR ARENA: 73/73 props placed. Course ready.`, the two table counts, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
+| Session | Ran; 4 lines: `RR ARENA: 74/74 props placed. Course ready.`, the two table counts, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
 
 ### Validation warning (known, not a failure)
 
-UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported 44.00 editor bug, not a map error. The live session proves the values apply: the arena builds 73/73 and the game starts with no wiring warnings. Do not remove the `@editable` overrides.
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported 44.00 editor bug, not a map error. The live session proves the values apply: the arena builds 74/74 and the game starts with no wiring warnings. Do not remove the `@editable` overrides.
 
-## Live wiring facts (from the UEFN project, after card 0)
+## Live wiring facts (from the UEFN project, after the polish pass)
 
 ### Actors in the map
 
 - `RR_Arena` (`rr_arena_device`) at (0, 0, 0). Builds the course on match start.
 - `RR_Game` (`reload_rumble_device`) at (0, 0, -500).
-- `Spawn_1` .. `Spawn_6` (Player Spawners) at Z = 10. Pads: (-150, 1900), (150, 1900), (-1570, -1080), (-1720, -820), (1720, -820), (1570, -1080). Each has a paired `FortPlayerStartCreative` actor. Option `EnabledDuringPhase = Gameplay Only`.
+- `Spawn_1` .. `Spawn_6` (Player Spawners) at Z = 10. Pads: (-150, 1900), (150, 1900), (-1570, -1080), (-1720, -820), (1720, -820), (1570, -1080). Each has a paired `FortPlayerStartCreative` actor. Option `EnabledDuringPhase = Always` on all six, so a spawn works in every phase.
+- Spawn facing: each pad is set to `radial-to-center - 160` degrees. The paired `FortPlayerStartCreative` is a child of the pad and follows at `radial - 10` (relative yaw 150); the player spawns at `radial` (start yaw + 10), facing the arena center. Do not rotate the start actor separately. Measured live: pad 5 spawn yaw 154.5, pad 1 spawn yaw 274.5.
 - `Granter_T1` .. `Granter_T5` (Item Granters), `LoadoutRemover` (Item Remover), `HUD_Board` and `HUD_Event` (HUD Message), `MatchTimer` (Timer), `EndGame` (End Game). All logic devices sit at Z = -500 (under the floor).
 - `IslandSettings0` holds the island settings below.
 - `YardFloor_ix_iy` x169: a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` floor tiles, 512 cm apart, centres from -3072 to 3072 on X and Y, Z = 0. Top surface is Z = 8. Covers the full arena and more.
@@ -42,15 +43,15 @@ All five assets are playset prop item definitions under `/CR_Legacy/Playsets/Pla
 
 | Field | Asset (PPID) | Source prop | Size (cm, X x Y x Z) |
 | --- | --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | `CP_Atlantis_QuarterWall_A_06` | 607 x 53 x 488 |
-| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | `CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 |
-| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | `CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 |
-| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 |
-| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558 x 558 x 352 |
+| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | `Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 |
+| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | `SM_FloorBigRampSplit_02` | 512 x 512 x 208 |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -32`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All eight `Build*` switches are true. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
+Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All seven `Build*` switches are true (`BuildWalls`, `BuildCenter`, `BuildRamps`, `BuildSpawnDecks`, `BuildCover`, `BuildEdgeCover`, `BuildTowers`). Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
 
-With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, cover and tower bases at Z = 0, deck plate top at Z = 10 (pads are at Z = 10), center platform top at Z = 128, ramp top at Z = 128, and the platform is 120 cm above the floor.
+With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at Z = 0 (top 293.4), cover and tower bases at Z = 0, deck plate top at Z = 10 (pads are at Z = 10), center platform top at Z = 128, ramp top at Z = 128, and the platform is 120 cm above the floor.
 
 ### RR_Game wiring
 
@@ -101,10 +102,11 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
 | 2 Docs | docs agent | `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md` | done |
 | 3 Handoff | handoff agent | `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js` | done |
 | 4 Integration | Buffy | `TASKS.md`, git history | done |
+| 5 Polish pass | Buffy | `Verse/ReloadRumble/*.verse`, the live UEFN project, all docs, `assets/map_course.svg` | done |
 
 ## Card 0 - Wiring (Buffy) - DONE
 
-- Acceptance met: `GetVerseOutput` at 22:53 UTC shows `RR ARENA: 73/73 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No `no spawners wired`, no `wire 5 Item Granters` line.
+- Acceptance met: `GetVerseOutput` shows `RR ARENA: 74/74 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No `no spawners wired`, no `wire 5 Item Granters` line.
 - Map validation: 2 checked, 2 valid, 0 invalid, 1 warning (the UEFN 44.00 internal `@editable` warning above).
 - Not verified: a live 3-player match (kills, respawn, loadout swap, HUD, events, match end). State this limit in the docs and handoff.
 
@@ -125,10 +127,10 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
   10. Acceptance tests and log lines
   11. Known limits and risks
   12. Handoff links
-- Must use these exact counts: 73 rows, 32 wall, 8 rim, 9 platform, 3 deck, 3 ramp, 9 cover, 6 edge, 3 tower.
+- Must use these exact counts: 74 rows, 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower.
 - Must use the six spawn coordinates and the 3 deck centres from `docs/MAP_COURSE.md`.
 - Must quote the live facts from this board (prop PPIDs, tuning values, device names/options, item definitions, island settings, floor grid, template cleanup, the 44.00 validation warning, the timer duration note, and the not-verified 3-player match limit). Do not invent a different layout, count, weapon tier or rule.
-- Acceptance: a shell check finds the 12 headings in order; the eight part counts sum to 73; `git status --porcelain` shows only `docs/LEVEL_DESIGN_SPEC.md` changed.
+- Acceptance: a shell check finds the 12 headings in order; the eight part counts sum to 74; `git status --porcelain` shows only `docs/LEVEL_DESIGN_SPEC.md` changed.
 - Do not touch: `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md`, `TASKS.md`, `HANDOFF.md`, `CONTRIBUTING.md`, `tools/`, `skills/`, `Verse/`, `assets/`.
 - Work alone: you cannot spawn subagents.
 - If blocked: report the blocker; do not invent a decision.
@@ -140,7 +142,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
 - Reads (never writes): `TASKS.md`, `docs/LEVEL_DESIGN_SPEC.md` (may be written at the same time by card 1; link to it, do not depend on its final text), `Verse/ReloadRumble/rr_arena.verse`, `Verse/ReloadRumble/reload_rumble.verse`, `assets/map_course.svg`
 - Deliverable: the four docs match the live project and the repo system:
   - Project `ReloadRumble_Built` at the path in the table above; map `ReloadRumble_Built`; made from the UEFN FirstIsland template.
-  - Verse is compiled and validated: 2 valid, 0 invalid, 1 known UEFN 44.00 warning (explain it, do not call the map invalid). The session ran and printed `RR ARENA: 73/73 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings.
+  - Verse is compiled and validated: 2 valid, 0 invalid, 1 known UEFN 44.00 warning (explain it, do not call the map invalid). The session ran and printed `RR ARENA: 74/74 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings.
   - The repo `Verse/` files are the source of truth. `tools/uefn_mcp.js` syncs them to the live project. Card 3 owns that file; link to it, do not write it.
   - Update `docs/MAP_COURSE.md` to the live facts: actual prop PPIDs and sizes, the Z tuning, the floor grid and top Z = 8, the template cleanup, the island settings, and the device wiring. Keep the placement table, counts, six spawn coordinates and three deck centres unchanged.
   - Update `docs/BUILD_IN_UEFN.md` to put the live-project path and `tools/uefn_mcp.js` first. Keep the manual UEFN path as a fallback. Update the device settings tables to the live values on this board (for example the Timer duration 480 note, End Game defaults, item definitions, island settings).
@@ -158,7 +160,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
 - Owns (may write): `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js`
 - Reads (never writes): `TASKS.md`, `README.md`, `docs/`, `skills/parallel-delivery/SKILL.md`, the `/tmp/mcp_*.js` helper scripts, and the live MCP.
 - Deliverable:
-  - `HANDOFF.md`: current state, live project path and content root, map path, MCP base, the commands, the live wiring facts, the open cards, the safety rules (no RapidHub, do not create/delete the live project, repo Verse is source of truth), and the known limits (44.00 warning, timer duration property, wall seams, no 3-player match test yet).
+  - `HANDOFF.md`: current state, live project path and content root, map path, MCP base, the commands, the live wiring facts, the open cards, the safety rules (no RapidHub, do not create/delete the live project, repo Verse is source of truth), and the known limits (44.00 warning, timer duration property, spawn-pad/ramp angle, no 3-player match test yet).
   - `CONTRIBUTING.md`: the parallel-delivery card rules, file ownership, one wave at a time, the no-RapidHub rule, the source-of-truth rule, the commit and verify rules.
   - `tools/uefn_mcp.js`: a Bun MCP client with commands `info`, `devices`, `write`, `build`, `validate`, `session`, `verse`, `setprops` and `place`. It reads `UEFN_PROJECT_ROOT` or the default path from the board, finds the content root with `GetInfo`, and reads the MCP base from `MCP_URL` (default `http://127.0.0.1:8000/mcp`). It must not print secrets. It must speak MCP JSON-RPC over HTTP: initialize, read `Mcp-Session-Id`, send `notifications/initialized`, then `tools/call` with `{toolset_name, tool_name, arguments}` (top-level `call_tool`). Key tools: `ValkyrieEditor.ValkyrieProject.GetInfo`, `SolarisEditor.VerseSourceEditorSubsystem.BuildAll` and `GetLastBuildDiagnostics`, `EditorToolset.AssetToolset.ValidateAssets`, `ValkyrieFortniteToolset.SessionToolset.StartSession/GetSessionStatus/GetVerseOutput/StopSession`, `CreativeDeviceTools.CreativeDeviceSubsystem.ListDeviceAssets/ListClassicDeviceOptions/SetClassicDeviceOption`, `EditorToolset.LevelToolset.AddToSceneFromAsset`, `EditorToolset.ObjectToolset.GetProperties/SetProperties`, `editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python`. `write` copies the repo `Verse/ReloadRumble/*.verse` into the live project. `setprops` sets a property JSON on an object refPath. `place` places an asset at X Y Z Yaw with a name.
 - Acceptance: `bun tools/uefn_mcp.js info` prints `ReloadRumble_Built` and `fd151410-25c8-423e-8388-58c1fba598bf`; `bun build tools/uefn_mcp.js --target=node --outfile /tmp/uefn_mcp_check.js` exits 0; the links in `HANDOFF.md` and `CONTRIBUTING.md` resolve.
@@ -173,8 +175,19 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases sit at Z = 4, co
 - Job: verify each card's claims against the tree; fix seams; run the final checks; commit.
 - Acceptance: the spec, docs, handoff and MCP tool agree on the project name, path, counts and commands; `git status` is clean after the final commit.
 - Seams fixed in integration and audit: `docs/BUILD_IN_UEFN.md` PPID path typo (`/CR_Legacy/Playsets/PlaysetProps/`); `session start` command wording in README, `docs/BUILD_IN_UEFN.md` and `docs/MAP_COURSE.md`; spec HUD display times matched to `reload_rumble.verse`; platform footprint corrected to 12.1 m in spec, MAP_COURSE and the `rr_arena.verse` header comment; `CONTRIBUTING.md` ownership row; `tools/uefn_mcp.js` rejects unknown session verbs and prints the latest run by default (`--all` for history).
-- Final checks: 12 spec headings in order; part counts sum to 73; all Markdown links resolve; MCP tool bundles; `info` shows `ReloadRumble_Built`; `validate` 2 valid, 0 invalid, 1 known warning; `verse` shows the clean latest run; repo and live Verse files match; `git status` clean after commit.
+- Final checks: 12 spec headings in order; part counts sum to 74; all Markdown links resolve; MCP tool bundles; `info` shows `ReloadRumble_Built`; `validate` 2 valid, 0 invalid, 1 known warning; `verse` shows the clean latest run; repo and live Verse files match; `git status` clean after commit.
 - Not verified: a live 3-player match (kills, respawn, loadout swap, HUD, events, match end). State this limit in the docs and handoff.
+
+## Card 5 - Polish pass (Buffy) - DONE
+
+- Owns (may write): `Verse/ReloadRumble/*.verse`, the live UEFN project, all docs, `assets/map_course.svg`, the git history.
+- Job: make the arena fully playable and fun to test. Rebuild the course with solid, aligned props; fix spawn facing; fix gameplay edge cases; verify live; update the docs and the artifact; audit; commit.
+- What changed:
+  - `rr_arena.verse`: 74-row table. 40 shipping containers form a sealed 8-side wall ring (5 per side, R = 2587, spacing 520, tangent yaw). 3 x 3 solid barn-roof metal floor plates at +120 cm. 4 ramps at the platform edges, `RampCenterZ = -72`, top at Z = 128. 3 decks, 9 cover containers, 6 edge cover containers, 3 oil-rig towers. `RimWall` and `BuildRimCover` removed.
+  - `reload_rumble.verse`: late-join `SetupFighter`, `RefreshLoadouts` uses `EffectiveScore`, `CheckLastStanding` no longer requires a positive top score, event start/end logs, full health and shield on spawn.
+  - Live: `PlateAsset` swapped to `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` (solid top). All six spawners set to `EnabledDuringPhase = Always`. Each pad set to `radial - 160` degrees; the paired `FortPlayerStartCreative` is a child and follows at `radial - 10` (relative yaw 150). The pad packages were saved as external actor packages.
+- Live checks passed: spawn on a deck facing center (pad 5 yaw 154.5, pad 1 yaw 274.5), full health and shield, 10 m walk, `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` (weapon icon changed), `ONE MINUTE LEFT`, `30 SECONDS LEFT`, `TIME UP DRAW`, match ended `CanStart`, ramp climb from Z 85 to Z 205 on the platform, and a straight walk from the north deck up the north ramp (Z 112.8 → 205.2).
+- Not verified: a live 3-player match (kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, late join). No second client is available.
 
 ## Rules for every card
 

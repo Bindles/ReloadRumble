@@ -24,7 +24,7 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 #  Extra callouts
 #  - REVENGE when you kill the player who last killed you.
 #  - Kill streak banner at 3 or more kills in a row (you do not die between).
-#  - Banners at 30 seconds and 10 seconds left.
+#  - Banners at 60, 30 and 10 seconds left.
 #  - Player-left banner. If only one player is left, that player wins.
 #  - The board shows the goal. The win banner shows the best streak.
 #
@@ -38,7 +38,7 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 #  - BoardHud        : HUD Message, global scoreboard, top right.
 #  - EventHud        : HUD Message, global banner, center.
 #  - MatchTimer      : Timer device, countdown, 480 seconds.
-#  - EndGameDevice   : End Game device, Activating Team = No.
+#  - EndGameDevice   : End Game device, Activating Team = Any.
 # ==========================================================================
 
 # ------------------------------- HUD text ---------------------------------
@@ -219,6 +219,9 @@ reload_rumble_device := class(creative_device):
         else if (set Scores[Player] = 0):
             if (set Streaks[Player] = 0) {}
             RefreshBoard()
+        # A late player can already have a character. Give them the right gun.
+        if (Player.GetFortCharacter[]):
+            SetupFighter(Player)
         if (MatchRunning?):
             EventHud.Show(JoinedText(Player), ?DisplayTime := 3.0)
 
@@ -232,7 +235,7 @@ reload_rumble_device := class(creative_device):
     CheckLastStanding() : void =
         if (PlayersJoined >= 2):
             Players := GetPlayspace().GetPlayers()
-            if (Players.Length = 1, Winner := Players[0], GetTopScore() > 0):
+            if (Players.Length = 1, Winner := Players[0]):
                 EndMatch(Winner)
 
     # ---------------------------- spawning ---------------------------
@@ -248,6 +251,8 @@ reload_rumble_device := class(creative_device):
         if (GunScore > OwnScore, not EventTier?):
             EventHud.Show(CatchUpText(Agent, TierIndexForScore(GunScore) + 1), ?DisplayTime := 3.0)
         if (Character := Agent.GetFortCharacter[]):
+            Character.SetHealth(Character.GetMaxHealth())
+            Character.SetShield(Character.GetMaxShield())
             Character.SetVulnerability(false)
             if (OldSub := ElimSubs[Agent]):
                 OldSub.Cancel()
@@ -329,23 +334,28 @@ reload_rumble_device := class(creative_device):
             set EventTier = option{4}
             EventHud.Show(GoldenText, ?DisplayTime := 4.0)
             RefreshLoadouts()
+            Print("RELOAD RUMBLE: event GOLDEN GUN for {GoldenGunSeconds}s.")
             Sleep(GoldenGunSeconds)
             set EventTier = false
             if (MatchRunning?):
                 EventHud.Show(EventOverText, ?DisplayTime := 3.0)
                 RefreshLoadouts()
+                Print("RELOAD RUMBLE: event over.")
         else:
             set KillValue = 2
             EventHud.Show(DoubleText, ?DisplayTime := 4.0)
+            Print("RELOAD RUMBLE: event DOUBLE RELOAD for {DoubleReloadSeconds}s.")
             Sleep(DoubleReloadSeconds)
             set KillValue = 1
             if (MatchRunning?):
                 EventHud.Show(EventOverText, ?DisplayTime := 3.0)
+                Print("RELOAD RUMBLE: event over.")
 
     # Give every live player the gun for the current event or tier.
+    # EffectiveScore keeps the catch-up gun after an event ends.
     RefreshLoadouts() : void =
         for (Player : GetPlayspace().GetPlayers()):
-            ApplyLoadout(Player, GetScore(Player))
+            ApplyLoadout(Player, EffectiveScore(GetScore(Player)))
 
     # Tier 5 during Golden Gun, otherwise the normal ladder tier.
     LoadoutTierFor(Score:int)<transacts> : int =

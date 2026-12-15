@@ -20,7 +20,7 @@ The whole plan is one table in [Verse/ReloadRumble/rr_arena.verse](../Verse/Relo
 | Arena device | `RR_Arena` at (0, 0, 0) |
 | Game device | `RR_Game` at (0, 0, -500) |
 | Floor | 13 x 13 `YardFloor_ix_iy` tiles, 512 cm apart, top at Z = 8 |
-| Session log | `RR ARENA: 73/73 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings |
+| Session log | `RR ARENA: 74/74 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings |
 
 The FirstIsland template mall, shooting range, target dummies, billboards, lights, template spawn pad, template Item Granter, template HUD Controller, template Score Manager, template Audio Player, template Verse device and Barrier were removed (82 actors). `GridPlane1` .. `GridPlane4` stay under the new floor. The 6 paired `FortPlayerStartCreative` actors at the spawn pads stay.
 
@@ -30,16 +30,15 @@ A 51 m octagon yard, cut into 3 equal lanes. One spawn deck per player, 120 degr
 
 | Part | Count | Where | Size |
 | --- | --- | --- | --- |
-| Wall ring | 8 sides x 4 props | 2587 cm from the center, at 0, 45, ... 315 degrees | Side 2143 cm, 4 m high |
+| Wall ring | 8 sides x 5 containers | 2587 cm from the center, at 0, 45, ... 315 degrees | Side 2143 cm, 2.93 m tall |
 | Center platform | 9 plates | Center, Z = +120 cm | 12.1 m across |
-| Ramps | 3 | 700 cm out, at 30, 150 and 270 degrees | To the platform lip |
+| Ramps | 4 | One on each platform edge, at 0, 90, 180 and 270 degrees | To the platform lip |
 | Spawn decks | 3 plates | 1900 cm out, at 90, 210 and 330 degrees | One per player |
-| Cover | 9 props | 1250 cm out, every 40 degrees | Crate size |
-| Edge cover | 6 props | 2100 cm out, at the gaps between decks | Crate size |
+| Cover | 9 containers | 1250 cm out, with the 4 ramp mouths open | Container size |
+| Edge cover | 6 containers | 2100 cm out, at the gaps between decks | Container size |
 | Towers | 3 | 1650 cm out, at 30, 150 and 270 degrees | Tall cover |
-| Rim cover | 8 props | 2400 cm out, on the corners, inside the wall | Wall props, corner cover |
 
-Those counts are the rows in the `Placements` table. The table has 73 rows in total.
+Those counts are the rows in the `Placements` table. The table has 74 rows in total.
 
 Why this shape:
 
@@ -49,36 +48,36 @@ Why this shape:
 - The deck-to-deck line is open, about 33 m. Spawn protection covers the first 2 s, so a deck is not a free kill. The way to break a player who holds that line is the low route, under it.
 - Cover is on a ring, not in the middle, so the platform stays open and the ring stays busy.
 - Edge cover gives a second, tighter ring near the wall, so a player who is pushed back still has a place to fight.
-- The 8 rim panels sit 2400 cm out, inside the wall. Without them the band between the cover ring and the wall is a wide dead space. With them it is the low route: a place to flank, with corner cover and pockets.
+- The container wall is a sealed ring. The 5 containers per side overlap at every joint, so there are no seams to slip through and no rim panels to add.
 
 ### The placement table
 
 The builder reads one table, `Placements`, in [Verse/ReloadRumble/rr_arena.verse](../Verse/ReloadRumble/rr_arena.verse). One row is one prop:
 
 ```verse
-placement{Part := arena_part.Wall, X := 2587.0, Y := -1072.0, Yaw := 90.0}
+placement{Part := arena_part.Wall, X := 2587.0, Y := -1040.0, Yaw := 90.0}
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `Part` | `Wall`, `RimWall`, `PlatformPlate`, `Deck`, `Ramp`, `Cover`, `EdgeCover` or `Tower`. It picks the asset, the Z height and the on/off switch. |
+| `Part` | `Wall`, `PlatformPlate`, `Deck`, `Ramp`, `Cover`, `EdgeCover` or `Tower`. It picks the asset, the Z height and the on/off switch. |
 | `X`, `Y` | Position in cm from the device |
 | `Yaw` | Facing in degrees, counter-clockwise, with 0 on +X |
-| `Pitch` | Tilt in degrees. 0 for every row except a flat ramp prop |
+| `Pitch` | Tilt in degrees. 0 for every row. |
 
-The table has 73 rows: 32 wall, 8 rim, 9 platform, 3 deck, 3 ramp, 9 cover, 6 edge and 3 tower. The builder loops over the rows and spawns one prop for each row. The file keeps no second list of X/Y positions. The Z height of each part group is a field in the Details panel.
+The table has 74 rows: 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge and 3 tower. The builder loops over the rows and spawns one prop for each row. The file keeps no second list of X/Y positions. The Z height of each part group is a field in the Details panel.
 
 To change the course, change the table. To move a prop, change its row. To add or remove a prop, add or remove a row. At match start the log quotes the table:
 
 ```
-RR ARENA: 73/73 props placed. Course ready.
-RR ARENA: table: 32 wall, 8 rim, 9 platform, 3 deck.
-RR ARENA: table: 3 ramp, 9 cover, 6 edge, 3 tower.
+RR ARENA: 74/74 props placed. Course ready.
+RR ARENA: table: 40 wall, 9 platform, 4 ramp.
+RR ARENA: table: 3 deck, 9 cover, 6 edge, 3 tower.
 ```
 
 If those numbers do not match this page or the plan picture, check the table first.
 
-The table sets the spacing: 700 cm between wall props and 350 cm between platform plates. It does not set the size of a prop. The live wall prop is 607 cm wide, so the 700 cm rows leave about 93 cm seams along the wall sides. The corners overlap. Check the seams in UEFN; if they are too open, add wall rows or use a wider wall prop.
+The table sets the spacing: 520 cm between wall containers and 350 cm between platform plates. It does not set the size of a prop. The live container is 595.5 cm long, so the 520 cm rows overlap by about 75.5 cm at every joint. The ring is sealed. The platform plates are 512 cm wide on 350 cm centers, so they overlap by 162 cm and form a solid 12.1 m deck.
 
 ## Live prop assets
 
@@ -86,13 +85,15 @@ All five are playset prop item definitions under `/CR_Legacy/Playsets/PlaysetPro
 
 | Field | Asset (PPID) | Source prop | Size (cm, X x Y x Z) | Used by |
 | --- | --- | --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | `CP_Atlantis_QuarterWall_A_06` | 607 x 53 x 488 | 32 wall rows + 8 rim rows |
-| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | `CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 | 9 platform plates + 3 decks |
-| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | `CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 | 3 ramp rows |
-| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 | 9 cover rows + 6 edge rows |
-| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558 x 558 x 352 | 3 tower rows |
+| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 | 40 wall rows |
+| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | `Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 | 9 platform plates + 3 decks |
+| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | `SM_FloorBigRampSplit_02` | 512 x 512 x 208 | 4 ramp rows |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 | 9 cover rows + 6 edge rows |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 | 3 tower rows |
 
 Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`. The builder does not change the size of a prop.
+
+The plate is a solid barn roof metal floor, not the open catwalk frame. The catwalk asset has no solid top and cannot be walked on; do not swap it back. The plate pivot is on its local -Y edge, so the mesh spans local Y 0..512 and the centered rows use Y = center - 256.
 
 ## Z tuning (live values)
 
@@ -101,12 +102,12 @@ The `Placements` table sets X, Y, yaw and pitch. These fields set the assets, th
 | Field | Live value | Verse default | Use it to |
 | --- | --- | --- | --- |
 | `WallYawOffset` | 0 | 0 | Add 90 if your wall prop is wide along its local Y axis |
-| `WallCenterZ` | 0 | 200 | Z of the wall prop pivot. 0 because the live wall pivots at its base |
+| `WallCenterZ` | 0 | 0 | Z of the wall container base. 0 sits it on the floor |
 | `PlatformCenterZ` | 120 | 120 | Raise or lower the center platform |
-| `RampCenterZ` | -32 | 60 | Align the stairs wedge top with the platform lip |
-| `CoverCenterZ` | 0 | 50 | Z of the cover prop pivot. 0 because the container pivots at its base |
-| `DeckCenterZ` | 2 | 10 | Z of the spawn deck plates |
-| `TowerCenterZ` | 0 | 200 | Z of the tower props. 0 because the tower pivots at its base |
+| `RampCenterZ` | -72 | -72 | Align the ramp high edge with the platform lip |
+| `CoverCenterZ` | 0 | 0 | Z of the cover container base |
+| `DeckCenterZ` | 2 | 2 | Z of the spawn deck plates |
+| `TowerCenterZ` | 0 | 0 | Z of the tower base |
 | `BuildWalls` | true | true | Turn the wall ring off |
 | `BuildCenter` | true | true | Turn the platform off |
 | `BuildRamps` | true | true | Turn the ramps off |
@@ -114,11 +115,10 @@ The `Placements` table sets X, Y, yaw and pitch. These fields set the assets, th
 | `BuildCover` | true | true | Turn the ring of cover off |
 | `BuildEdgeCover` | true | true | Turn the edge cover off |
 | `BuildTowers` | true | true | Turn the towers off |
-| `BuildRimCover` | true | true | Turn the rim panels off |
 
 With the floor top at Z = 8 and `RR_Arena` at Z = 0:
 
-- Wall bases sit at Z = 4 (4 cm into the floor).
+- Wall container bases sit at Z = 0 (8 cm into the floor); the tops are at Z = 293.4.
 - Cover and tower bases sit at Z = 0 (8 cm into the floor).
 - Deck plate top is Z = 10; the 6 spawn pads are at Z = 10.
 - Center platform top is Z = 128; the ramp top is Z = 128.
@@ -134,7 +134,7 @@ The live arena floor is a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` a
 
 ## Spawn pads and decks
 
-Place 6 Player Spawners, 2 per deck, at Z = 10. Live names: `Spawn_1` .. `Spawn_6`. Live option: `EnabledDuringPhase = Gameplay Only`. Each pad has a paired `FortPlayerStartCreative` actor.
+Place 6 Player Spawners, 2 per deck, at Z = 10. Live names: `Spawn_1` .. `Spawn_6`. Live option: `EnabledDuringPhase = Always`. Each pad has a paired `FortPlayerStartCreative` actor.
 
 | Deck | Pad 1 (X, Y) | Pad 2 (X, Y) |
 | --- | --- | --- |
@@ -142,7 +142,9 @@ Place 6 Player Spawners, 2 per deck, at Z = 10. Live names: `Spawn_1` .. `Spawn_
 | South west, 210 degrees | -1570, -1080 | -1720, -820 |
 | North west, 330 degrees | 1720, -820 | 1570, -1080 |
 
-The 3 decks are at (0, 1900), (-1645, -950) and (1645, -950). Put a pad on each side of a deck. Turn each pad so the player looks at the center of the yard.
+The 3 decks are at (0, 1900), (-1645, -950) and (1645, -950). Put a pad on each side of a deck.
+
+Spawn facing: set each pad to `radial-to-center - 160` degrees. The paired `FortPlayerStartCreative` is a child of the pad and follows at `radial - 10` (relative yaw 150); the player spawns at `radial` (start yaw + 10), facing the center. Do not rotate the start actor separately. Measured live: pad 5 spawns at yaw 154.5, pad 1 at yaw 274.5. The pads are external actor packages; save them with `unreal.EditorLoadingAndSavingUtils.save_packages(pkgs, False)`, because `save_current_level()` alone does not save their transforms.
 
 ## Devices and wiring
 
@@ -197,9 +199,9 @@ Every player has the same three routes. The 120 degree symmetry is exact, so no 
 
 | Route | Height | How to use it |
 | --- | --- | --- |
-| High | +120 cm | Center platform. Best view, open from 3 sides. Take a ramp, get a kill, drop off. |
-| Mid | Ground | Cover ring at 1250 cm. Two crates flank each lane mouth. Trade shots and move. |
-| Low | Ground | Outer band between cover and wall. Edge cover at 2100 and rim panels at 2400 make it the flank route. |
+| High | +120 cm | Center platform. Best view, open from 4 sides. Take a ramp, get a kill, drop off. |
+| Mid | Ground | Cover ring at 1250 cm. Two containers flank each lane mouth. Trade shots and move. |
+| Low | Ground | Outer band between cover and wall. Edge cover at 2100 cm makes it the flank route. |
 
 ## Make the map
 
@@ -210,7 +212,7 @@ The live map already exists. To change the course:
 1. Edit the `Placements` table in [Verse/ReloadRumble/rr_arena.verse](../Verse/ReloadRumble/rr_arena.verse), or the `RR_Arena` fields in the live project.
 2. Sync the repo Verse files to the live project with `bun tools/uefn_mcp.js write` (see [tools/uefn_mcp.js](../tools/uefn_mcp.js) and [HANDOFF.md](../HANDOFF.md)).
 3. Build with `bun tools/uefn_mcp.js build`, validate with `bun tools/uefn_mcp.js validate`, then start a session with `bun tools/uefn_mcp.js session start` and read the latest-run log with `bun tools/uefn_mcp.js verse` (add `--all` for full history).
-4. The log must show `RR ARENA: 73/73 props placed. Course ready.` and the two table lines.
+4. The log must show `RR ARENA: 74/74 props placed. Course ready.` and the two table lines.
 
 ### Manual fallback (about 10 minutes)
 
@@ -223,26 +225,26 @@ The live map already exists. To change the course:
 
 | Field | Live pick | Note |
 | --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | 32 copies for the octagon and 8 for the rim cover |
-| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | Center platform and the 3 spawn decks |
-| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | 3 copies |
+| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 40 copies for the sealed octagon |
+| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | Center platform and the 3 spawn decks; solid top |
+| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | 4 copies |
 | `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 15 copies |
 | `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | 3 copies, sightline blockers |
 
-7. Set the Z tuning from the table above (`WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -32`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`).
+7. Set the Z tuning from the table above (`WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`).
 8. Build the floor: 13 x 13 `SM_FORT_Floors_Generic_BasicTile_C` tiles at 512 cm spacing, Z = 0, top Z = 8. Remove the template mall and shooting range inside the arena.
-9. Place **6 Player Spawners** on the 3 decks at the coordinates above, Z = 10, Enabled During Phase = Gameplay Only.
+9. Place **6 Player Spawners** on the 3 decks at the coordinates above, Z = 10, Enabled During Phase = Always. Set each pad to `radial - 160` degrees. The paired start actor is a child and follows at `radial - 10`; do not rotate it separately.
 10. Set the island settings from the table above.
-11. Click **Launch Session**. The Output Log shows `RR ARENA: 73/73 props placed. Course ready.` and two lines that count the table rows. The yard is now around you. (The count changes if you change the table or turn a part off.)
+11. Click **Launch Session**. The Output Log shows `RR ARENA: 74/74 props placed. Course ready.` and two lines that count the table rows. The yard is now around you. (The count changes if you change the table or turn a part off.)
 
 ## Check the course in UEFN (5 minutes)
 
 1. Launch with 1 player and the island settings above.
-2. Stand on each spawn deck. All 3 decks must show the same view: center platform ahead, one ramp mouth on each side.
+2. Stand on each spawn deck. All 3 decks must show the same view: center platform ahead, a ramp mouth within a few steps.
 3. Walk each lane to the center. You must pass one tower and a pair of cover props.
 4. Walk up a ramp. The ramp top must meet the platform lip with no gap to jump. If it does not, change `RampCenterZ` by 20 and test again.
-5. Walk the full wall ring, inside. Check the seams between the 607 cm wall props (about 93 cm on the 700 cm rows). The corners overlap. If a seam is too open, add wall rows or use a wider wall prop.
-6. Walk the outer band from one spawn deck to the next. The rim panels must not block the path.
+5. Walk the full wall ring, inside. The containers overlap; there must be no gap a player can slip through.
+6. Walk the outer band from one spawn deck to the next. The edge cover must not block the path.
 7. Look from the center down each lane. The tower must hide the wall behind it.
 8. Use the ruler in the editor on the wall ring. The distance from the device to a wall midpoint must be about 2587 cm.
 
@@ -250,12 +252,13 @@ The live map already exists. To change the course:
 
 - The props appear when the match starts, not in the editor. This is normal: Verse adds them at runtime.
 - The log counts only props that spawned. If a prop asset is missing or the island is over budget, the log prints a warning for each failure.
-- The props count toward the island prop budget. The table has 73 props, which is small.
-- The table is the plan. If the log says `72/73`, one prop failed to spawn: read the warning above it.
+- The props count toward the island prop budget. The table has 74 props, which is small.
+- The table is the plan. If the log says `73/74`, one prop failed to spawn: read the warning above it.
 - The builder runs one time in a match. A second run does nothing, so a restarted match does not double the yard.
 - If you move the device, the whole course moves with it. The device position is the arena center.
 - The `rr_arena_device` prints the number of props it placed, so you can check the build in the log.
-- UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` for internal `@editable` fields with values. This is a known editor bug; the live session still builds 73/73 and starts with no wiring warnings. Do not remove the overrides.
+- UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` for internal `@editable` fields with values. This is a known editor bug; the live session still builds 74/74 and starts with no wiring warnings. Do not remove the overrides.
 - The Timer's classic duration option has no 480 s preset. The live map stores 480 on the actor `duration` property; keep `MatchLengthSeconds` and the Timer duration equal.
-- A live 3-player match (kills, respawn, loadout swap, HUD, events, match end) is still an open playtest item.
+- The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp.
+- A live 3-player match (kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, late join) is still an open playtest item.
 - Other agents: read [HANDOFF.md](../HANDOFF.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and [TASKS.md](../TASKS.md) before editing. Do not edit RapidHub. Do not create or delete the live project.

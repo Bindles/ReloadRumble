@@ -4,7 +4,7 @@ ReloadRumble is a 3-player free-for-all UEFN mode. The map is **Shatter Yard**: 
 
 The task board is [TASKS.md](TASKS.md). It is the contract for ownership and status. Read it before you change anything. Working rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## State at a glance (checked 2026-12-14)
+## State at a glance (checked 2026-12-15)
 
 | Item | Value |
 | --- | --- |
@@ -17,7 +17,7 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | MCP base | `http://127.0.0.1:8000/mcp` |
 | Verse build | `BuildAll` returned `[]`, diagnostics empty |
 | Validation | 2 checked, 2 valid, 0 invalid, 1 known warning (see Known limits) |
-| Session | `RR ARENA: 73/73 props placed. Course ready.`, two table count lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
+| Session | `RR ARENA: 74/74 props placed. Course ready.`, two table count lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
 | Arena floor | 169 `YardFloor_ix_iy` tiles, 13 x 13 grid, top surface Z = 8 |
 | Template cleanup | Mall, shooting range, target dummies, billboards, lights, template devices and template spawn pad removed (82 actors) |
 
@@ -35,7 +35,7 @@ The old `ReloadRumble` folder is the first attempt and fails local validation. `
 | [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md) | Build path for the live project and manual UEFN fallback |
 | [docs/ARENA_AND_PUBLISH.md](docs/ARENA_AND_PUBLISH.md) | Old manual 60 m arena note and publishing checklist |
 | [assets/map_course.svg](assets/map_course.svg) | Top-down plan of Shatter Yard |
-| [Verse/ReloadRumble/rr_arena.verse](Verse/ReloadRumble/rr_arena.verse) | Arena builder device, 73-row `Placements` table |
+| [Verse/ReloadRumble/rr_arena.verse](Verse/ReloadRumble/rr_arena.verse) | Arena builder device, 74-row `Placements` table |
 | [Verse/ReloadRumble/reload_rumble.verse](Verse/ReloadRumble/reload_rumble.verse) | Game manager device |
 | [tools/uefn_mcp.js](tools/uefn_mcp.js) | Bun MCP client (sync Verse, build, validate, session, setprops, place) |
 | [tools/new_project.sh](tools/new_project.sh) | Legacy project-folder script |
@@ -75,7 +75,8 @@ The source of truth is `Verse/ReloadRumble/` in this repo. Edit it here, then ru
 
 - `RR_Arena` (`rr_arena_device`) at (0, 0, 0).
 - `RR_Game` (`reload_rumble_device`) at (0, 0, -500).
-- `Spawn_1` .. `Spawn_6` at Z = 10. Pads: (-150, 1900), (150, 1900), (-1570, -1080), (-1720, -820), (1720, -820), (1570, -1080). Each has a paired `FortPlayerStartCreative`. Option `EnabledDuringPhase = Gameplay Only`.
+- `Spawn_1` .. `Spawn_6` at Z = 10. Pads: (-150, 1900), (150, 1900), (-1570, -1080), (-1720, -820), (1720, -820), (1570, -1080). Each has a paired `FortPlayerStartCreative`. Option `EnabledDuringPhase = Always` on all six.
+- Spawn facing: each pad is set to `radial-to-center - 160` degrees. The paired `FortPlayerStartCreative` is a child of the pad and follows at `radial - 10` (relative yaw 150); the player spawns at `radial` (start yaw + 10), facing the arena center. Do not rotate the start actor separately. Measured live: pad 5 spawn yaw 154.5, pad 1 spawn yaw 274.5.
 - `Granter_T1` .. `Granter_T5`, `LoadoutRemover`, `HUD_Board`, `HUD_Event`, `MatchTimer`, `EndGame`, all at Z = -500 (under the floor).
 - `IslandSettings0` holds the island settings.
 - `YardFloor_ix_iy` x169: 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C`, 512 cm apart, centres -3072 to 3072 on X and Y, Z = 0, top surface Z = 8.
@@ -88,15 +89,15 @@ All assets are playset prop item definitions under `/CR_Legacy/Playsets/PlaysetP
 
 | Field | PPID | Source prop | Size (cm, X x Y x Z) |
 | --- | --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | `CP_Atlantis_QuarterWall_A_06` | 607 x 53 x 488 |
-| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | `CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 |
-| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | `CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 |
-| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 |
-| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558 x 558 x 352 |
+| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | `Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 |
+| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | `SM_FloorBigRampSplit_02` | 512 x 512 x 208 |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -32`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All eight `Build*` switches are true.
+Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All seven `Build*` switches are true.
 
-With the floor top at Z = 8 and the device at Z = 0: wall bases at Z = 4, cover and tower bases at Z = 0, deck plate top at Z = 10 (pads at Z = 10), center platform top at Z = 128, ramp top at Z = 128, platform 120 cm above the floor.
+With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z = 0 (top 293.4), cover and tower bases at Z = 0, deck plate top at Z = 10 (pads at Z = 10), center platform top at Z = 128, ramp top at Z = 128, platform 120 cm above the floor.
 
 ### RR_Game wiring
 
@@ -147,6 +148,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases at Z = 4, cover 
 | 2 Docs | docs agent | `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md` | done |
 | 3 Handoff | handoff agent | `HANDOFF.md`, `CONTRIBUTING.md`, `tools/uefn_mcp.js` | done |
 | 4 Integration | Buffy | `TASKS.md`, git history | done |
+| 5 Polish pass | Buffy | `Verse/ReloadRumble/*.verse`, live UEFN project, all docs, `assets/map_course.svg` | done |
 
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 
@@ -162,12 +164,12 @@ With the floor top at Z = 8 and the device at Z = 0: wall bases at Z = 4, cover 
 
 ## Known limits
 
-- **UEFN 44.00 validation warning.** Validation logs `Override not permitted by the Verse access specifier (Internal)` once per `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The live session proves the values apply (arena builds 73/73, game starts, no wiring warnings). Do not remove the overrides.
+- **UEFN 44.00 validation warning.** Validation logs `Override not permitted by the Verse access specifier (Internal)` once per `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The live session proves the values apply (arena builds 74/74, game starts, no wiring warnings). Do not remove the overrides.
 - **Timer duration is a raw property.** The Timer device's classic `Duration` option only offers presets (no 480 s), so 480 is set on the actor's `duration` property. If the Timer is reset to a preset, set `duration` back to 480. `MatchLengthSeconds` stays 480 to match.
-- **Wall seams.** The wall prop is 607 cm wide and wall rows are 700 cm apart, leaving about 93 cm between wall props on each side. Tune `WallYawOffset` / `WallCenterZ` or the table if playtest shows gaps or corner overlaps.
-- **No live 3-player match test yet.** The session boot log and validation pass, and a solo session runs to the 8-minute draw. Kills, respawn, loadout swap, HUD, events and match end have not been observed with players. Run the playtest in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md).
-- **Ramp prop is a stairs wedge.** `RampCenterZ = -32` aligns the 186 cm top with the platform top (Z = 128). Recheck the ramp-to-platform join in playtest; adjust `RampCenterZ` if needed.
-- **Headless tools cannot see gameplay.** MCP line traces, logs and validation do not replace walking the arena. Screenshots/visual review were not captured.
+- **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. This is a layout choice, not a bug; every lane can reach a ramp in a few steps.
+- **No live 3-player match test yet.** The session boot log and validation pass, and a solo session runs to the draw. Kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players. Run the playtest in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md).
+- **Ramp fit.** `RampCenterZ = -72` puts the 208 cm ramp's high edge at Z = 128, flush with the platform top. A live walk climbed from Z 85 to Z 205 on the platform. Recheck the join if the ramp asset changes.
+- **Headless tools cannot see gameplay.** MCP line traces, logs and validation do not replace walking the arena. The polish pass captured screenshots and walked the ramp, but a 3-player match still needs real clients.
 - **`write` does not compile.** It only copies files. Always follow with `build`.
 - **MCP server must be running.** If `info` says MCP unreachable, the editor or its MCP endpoint is down; `info` still prints local project facts.
 

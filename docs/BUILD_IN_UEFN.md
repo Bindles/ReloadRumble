@@ -14,7 +14,9 @@ The live project is already built and wired. Use the live path first. The manual
 | Template | UEFN FirstIsland |
 | MCP base | `http://127.0.0.1:8000/mcp` |
 
-Current state: Verse builds with no diagnostics (`BuildAll` returned `[]`). Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 warning (below). The session ran and logged `RR ARENA: 73/73 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. A live 3-player match is not verified yet.
+Current state: Verse builds with no diagnostics (`BuildAll` returned `[]`). Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 warning (below). The session ran and logged `RR ARENA: 74/74 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. A live 3-player match is not verified yet.
+
+Verified live in a solo session: spawn on a deck facing the center with full health and shield, a 10 m walk, the event banners (`YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN`, `EVENT OVER`), the clock warnings (`ONE MINUTE LEFT`, `30 SECONDS LEFT`, `10 SECONDS LEFT`), the draw (`TIME UP DRAW`), a ramp climb from Z 85 to Z 205 on the platform, and a straight walk from the north deck up the north ramp (Z 112.8 → 205.2).
 
 ### Sync, build and test with the MCP tool
 
@@ -33,7 +35,7 @@ Other commands (`devices`, `setprops`, `place`) and their arguments are document
 
 ### The known validation warning
 
-UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The session proves the values apply (73/73 props, game starts, no wiring warnings). Do not remove the `@editable` overrides or "fix" the map to clear it.
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The session proves the values apply (74/74 props, game starts, no wiring warnings). Do not remove the `@editable` overrides or "fix" the map to clear it.
 
 ## Live wiring summary
 
@@ -41,7 +43,7 @@ The live map already has these actors (details and option values in the tables b
 
 - `RR_Arena` at (0, 0, 0), with the 5 PPID prop assets and Z tuning from [docs/MAP_COURSE.md](MAP_COURSE.md).
 - `RR_Game` at (0, 0, -500), wired to all 7 device fields.
-- `Spawn_1` .. `Spawn_6` at Z = 10 on the 3 decks.
+- `Spawn_1` .. `Spawn_6` at Z = 10 on the 3 decks, `EnabledDuringPhase = Always`, each pad at `radial - 160` degrees; the paired start actor is a child and follows at `radial - 10`.
 - `Granter_T1` .. `Granter_T5`, `LoadoutRemover`, `HUD_Board`, `HUD_Event`, `MatchTimer`, `EndGame` at Z = -500.
 - `IslandSettings0` with the island settings below.
 - `YardFloor_ix_iy` x169 floor tiles (`SM_FORT_Floors_Generic_BasicTile_C`, 512 cm spacing, top at Z = 8). The FirstIsland template mall, shooting range and template devices were removed.
@@ -68,7 +70,7 @@ The legacy helper `tools/new_project.sh` copies a UEFN project folder layout. It
 5. Add a second Verse device named `rr_arena_device` and paste `Verse/ReloadRumble/rr_arena.verse`. Save.
 6. Go to **Verse > Build Verse Code** and wait for a clean build.
 
-On start, the Output Log shows `RELOAD RUMBLE started. First to 15 eliminations.` and `RR ARENA: 73/73 props placed. Course ready.`
+On start, the Output Log shows `RELOAD RUMBLE started. First to 15 eliminations.` and `RR ARENA: 74/74 props placed. Course ready.`
 
 ### 3. Place the devices
 
@@ -78,9 +80,9 @@ Drag each device from the Content Drawer (`Fortnite > Devices`) into the level. 
 
 | Device | Name | Settings |
 | --- | --- | --- |
-| Player Spawner | `Spawn_1` ... `Spawn_6` | Enabled During Phase = Gameplay Only. Leave the rest at default. |
+| Player Spawner | `Spawn_1` ... `Spawn_6` | Enabled During Phase = Always. Leave the rest at default. |
 
-Place 2 pads on each of the 3 decks at Z = 10. Coordinates are in [docs/MAP_COURSE.md](MAP_COURSE.md) and [assets/map_course.svg](../assets/map_course.svg). Each pad creates a paired `FortPlayerStartCreative` actor.
+Place 2 pads on each of the 3 decks at Z = 10. Coordinates are in [docs/MAP_COURSE.md](MAP_COURSE.md) and [assets/map_course.svg](../assets/map_course.svg). Each pad creates a paired `FortPlayerStartCreative` actor. Set each pad to `radial - 160` degrees. The paired start actor is a child and follows at `radial - 10`; the player spawns at `radial`, facing the center. Do not rotate the start actor separately.
 
 #### Item Granters - 5
 
@@ -238,22 +240,22 @@ The course is code. One table in `rr_arena.verse` holds every placement. The liv
 
 | Field | Live asset (PPID) | Source prop | Size (cm) |
 | --- | --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Atlantis_QuarterWall_A_06_593e95ab` | `CP_Atlantis_QuarterWall_A_06` | 607 x 53 x 488 |
-| `PlateAsset` | `PPID_CR_Legacy_CP_Prop_FloorQuarter02_Catwalk` | `CP_Prop_FloorQuarter02_Catwalk` | 512 x 512 x 16 |
-| `RampAsset` | `PPID_CR_Legacy_CP_Coastal_Lighthouse_Stairs_Wedge_01` | `CP_Coastal_Lighthouse_Stairs_Wedge_01` | 720 x 363 x 186 |
-| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595 x 243 x 293 |
-| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558 x 558 x 352 |
+| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | `Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 |
+| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | `SM_FloorBigRampSplit_02` | 512 x 512 x 208 |
+| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
+| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-Live tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -32`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All eight `Build*` switches are true. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
+Live tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All seven `Build*` switches are true. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
 
 The arena floor in the live map is a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` actors (`YardFloor_ix_iy`) at 512 cm spacing, Z = 0, top Z = 8, covering the arena. `GridPlane1` .. `GridPlane4` stay under it. The template mall, range and template devices were removed.
 
 Click **Launch Session**. The Output Log shows:
 
 ```
-RR ARENA: 73/73 props placed. Course ready.
-RR ARENA: table: 32 wall, 8 rim, 9 platform, 3 deck.
-RR ARENA: table: 3 ramp, 9 cover, 6 edge, 3 tower.
+RR ARENA: 74/74 props placed. Course ready.
+RR ARENA: table: 40 wall, 9 platform, 4 ramp.
+RR ARENA: table: 3 deck, 9 cover, 6 edge, 3 tower.
 RELOAD RUMBLE started. First to 15 eliminations.
 ```
 
@@ -290,7 +292,7 @@ If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_A
 | Player has no gun | `Spawners` or `LoadoutGranters` is empty or out of order. Check the arrays in the Details panel. On each granter, check the Pickup Item List holds the right weapon and `bEquipGrantedItem = True`. |
 | HUD is blank | Check both HUD devices are wired, Recipient = All, and `HUD_Board` and `HUD_Event` have different Layers (1 and 2). |
 | Board and banner replace each other | Both devices are on the same Layer. Set the board to 1 and the banner to 2. |
-| Kills do not count | The spawn event did not fire. Check that the 6 spawners are enabled (Enabled During Phase = Gameplay Only) and placed. |
+| Kills do not count | The spawn event did not fire. Check that the 6 spawners are enabled (Enabled During Phase = Always) and placed. |
 | Players stay eliminated | Respawn Time must be 3.0. Check Only Allow Respawn if Spawn Pads Found = On. Verse also force-spawns after 6 seconds as a fallback. |
 | Two guns after a kill | `LoadoutRemover` missing, or `AffectedItems` is not All Items. |
 | Match does not end | `EndGameDevice` is not wired, or `MatchLengthSeconds` is very large. The Timer device is only the visible clock. |
@@ -307,6 +309,7 @@ If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_A
 - `HUD_Event` already plays the default `Message - Important` stinger. Keep it short; it plays on every banner.
 - Catch-up: a player more than `CatchUpKills` behind the leader spawns with the gun for `CatchUpKills` behind. A short banner shows on spawn. The score does not change. Set `CatchUpKills` to 0 to turn it off.
 - Catch-up tuning: use 4 to 6 for a fair boost. A small gap gives the top guns. The floor follows the current leader.
-- Live wall props are 607 cm wide on 700 cm rows, leaving about 93 cm seams along the wall sides; check them visually/gameplay in UEFN. Corners overlap.
-- The full 3-player match (kills, respawn, loadout swap, HUD, events, match end) is still an open playtest item.
+- The container wall ring is sealed: 5 containers per side at 520 cm spacing, with a 595.5 cm container, so every joint overlaps. There are no wall seams to check.
+- The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. The ramps are reachable from every lane.
+- The full 3-player match (kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, late join) is still an open playtest item.
 - Other agents: read [HANDOFF.md](../HANDOFF.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and [TASKS.md](../TASKS.md) before editing. Do not edit RapidHub. Do not create or delete the live project.

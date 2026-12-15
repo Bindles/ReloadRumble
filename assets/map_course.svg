@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="title desc">
   <title id="title">Shatter Yard - top-down plan</title>
-  <desc id="desc">A 51 metre octagon arena for 3 players. Center reload platform, 3 ramps, 3 spawn decks 120 degrees apart, 9 ring cover props, 6 edge cover props, 3 towers and 8 rim panels inside the wall. The 73 placements are the rows of the Placements table in rr_arena.verse.</desc>
+  <desc id="desc">A 51 metre octagon arena for 3 players. Center reload platform, 4 ramps, 3 spawn decks 120 degrees apart, 9 ring cover props, 6 edge cover props, 3 towers and a sealed 40-container wall ring. The 74 placements are the rows of the Placements table in rr_arena.verse.</desc>
 
   <defs>
     <radialGradient id="ground" cx="50%" cy="50%" r="60%">
@@ -21,11 +21,12 @@
   <text x="450" y="455" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f2c94c">RELOAD</text>
   <text x="450" y="471" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f2c94c">PLATFORM</text>
 
-  <!-- ramps -->
+  <!-- ramps: 4, one on each platform edge -->
   <g fill="#f2c94c" fill-opacity="0.55" stroke="#f2c94c" stroke-width="2">
     <polygon points="474.5,407.6 458.0,423.4 491.0,432.0"/>
     <polygon points="474.5,492.4 458.0,476.6 491.0,468.0"/>
     <polygon points="401.0,450 417.5,433.5 417.5,466.5"/>
+    <polygon points="499.0,450 482.5,433.5 482.5,466.5"/>
   </g>
 
   <!-- cover -->
@@ -50,10 +51,6 @@
     <rect x="317" y="518" width="11" height="11" rx="2"/>
     <rect x="317" y="371" width="11" height="11" rx="2"/>
   </g>
-
-  <!-- rim cover, staggered panels inside the wall -->
-  <polygon points="514.3,294.8 605.2,385.7 605.2,514.3 514.3,605.2 385.7,605.2 294.8,514.3 294.8,385.7 385.7,294.8"
-           fill="none" stroke="#ff7a45" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="14 10"/>
 
   <!-- towers -->
   <g fill="#58a6ff" fill-opacity="0.9">
@@ -84,7 +81,7 @@
 
   <!-- headings -->
   <text x="450" y="56" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#e6edf3" letter-spacing="2">SHATTER YARD</text>
-  <text x="450" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#8b949e">Reload Rumble 1v1v1 · 51 m octagon · 73 props from the Placements table</text>
+  <text x="450" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#8b949e">Reload Rumble 1v1v1 · 51 m octagon · 74 props from the Placements table</text>
 
   <!-- legend -->
   <g font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#e6edf3">
@@ -92,27 +89,24 @@
     <text x="88" y="714">Spawn deck · 2 pads · 1900 cm out</text>
 
     <rect x="60" y="732" width="18" height="18" fill="#f2c94c" fill-opacity="0.25" stroke="#f2c94c" stroke-width="2"/>
-    <text x="88" y="746">Center platform · +120 cm · 9 plates</text>
+    <text x="88" y="746">Center platform · +120 cm · 9 plates · 4 ramps</text>
 
     <rect x="60" y="764" width="18" height="18" fill="#8b949e"/>
-    <text x="88" y="778">Cover · 9 ring + 6 edge props</text>
+    <text x="88" y="778">Cover · 9 ring + 6 edge containers</text>
 
     <circle cx="69" cy="803" r="9" fill="#58a6ff"/>
     <text x="88" y="808">Tower · 3 props · 1650 cm out</text>
 
     <rect x="60" y="832" width="18" height="18" fill="none" stroke="#ff7a45" stroke-width="3"/>
-    <text x="88" y="846">Wall ring · 8 sides x 4 props · 4 m high</text>
-
-    <rect x="60" y="864" width="18" height="18" fill="none" stroke="#ff7a45" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="88" y="878">Rim cover · 8 panels · 2400 cm out · corner cover</text>
+    <text x="88" y="846">Wall ring · 8 sides x 5 containers · 2.93 m high</text>
   </g>
 
   <!-- key numbers -->
   <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b949e">
     <text x="700" y="760">Wall midpoint radius: 2587 cm</text>
     <text x="700" y="782">Side length: 2143 cm</text>
-    <text x="700" y="804">Platform: 1050 cm across</text>
+    <text x="700" y="804">Platform: 1212 cm across</text>
     <text x="700" y="826">3 lanes, 120° apart</text>
-    <text x="700" y="848">Rim panels: 2400 cm</text>
+    <text x="700" y="848">Ramps: 4, one per edge</text>
   </g>
 </svg>
