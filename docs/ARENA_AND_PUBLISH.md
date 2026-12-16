@@ -1,6 +1,8 @@
 # Arena plan and publish checklist
 
 > **Historical / fallback note.** This page keeps the older 60 m hand-placed arena plan. The live map is **Shatter Yard** in `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`; its course is built from the `Placements` table in `rr_arena.verse`. Use the live design in [docs/LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md) and [docs/MAP_COURSE.md](MAP_COURSE.md) first. Use the 60 m recipe below only if you choose to build a hand-placed arena instead of the live course.
+>
+> **Repo 1.1 status (2026-12-16): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, six lane guides, HOT ZONE, Solo Lab, recap/rematch, career and onboarding. The UEFN MCP is offline. Use [docs/PLAYTEST.md](PLAYTEST.md) for the 3-player acceptance and [docs/PUBLISH_PACK.md](PUBLISH_PACK.md) for the publish pack.
 
 Arena file: [assets/arena_layout.svg](../assets/arena_layout.svg) (open it in a browser or an image viewer).
 
@@ -93,15 +95,14 @@ Play 10 matches. Then tune one thing at a time.
 
 ### Before you publish
 
-1. Playtest with 3 real players. Play at least 10 matches.
-2. Test a player leaving mid-match and a player joining mid-match.
-3. Test the timer, overtime, the draw, and the winner screen.
-4. Set the island name to `RELOAD RUMBLE: 1v1v1`.
-5. Set Max Players to 3 and teams to 3 x 1.
-6. Write the description:
-   `3 players. One arena. Every kill reloads your health, shield and gun. Climb 5 weapon tiers. First to 15 eliminations wins. 8 minutes. No building. Pure aim.`
-7. Add tags: `1v1v1`, `FFA`, `arena`, `reload`, `aim`, `pvp`.
-8. Make a thumbnail: 3 characters in a triangle, neon rim light, big `1v1v1`. No fake gameplay UI.
+1. Run `bun tools/smoke.js --dry-run`; when the MCP is back, `bun tools/smoke.js` and the 3-player checklist in [docs/PLAYTEST.md](PLAYTEST.md).
+2. Playtest with 3 real players. Play at least 10 matches.
+3. Test a player leaving mid-match and a player joining mid-match.
+4. Test the timer, overtime, the draw, and the winner screen.
+5. Test HOT ZONE, Solo Lab, recap/rematch and the career line.
+6. Set the island name to `RELOAD RUMBLE: 1v1v1`.
+7. Set Max Players to 3 and teams to 3 x 1.
+8. Use the pack in [publish/](../publish/) and [docs/PUBLISH_PACK.md](PUBLISH_PACK.md): thumbnail, island copy, trailer script.
 9. Set the age rating and region settings in Creator Portal.
 10. Publish as **Private** first, play one match with the private code, then switch to Public.
 
@@ -120,7 +121,23 @@ Play 10 matches. Then tune one thing at a time.
 - No chat or voice features that need extra moderation.
 - Do not use the word "Reload" alone as the island name if it looks like the official mode. `RELOAD RUMBLE` is distinct; keep the subtitle `1v1v1 arena`.
 
-## Launch checklist (live map)
+## Repo 1.1 checklist (compile pending)
+
+- [ ] `bun tools/smoke.js --dry-run` passes
+- [ ] `bun tools/uefn_mcp.js write`, `build`, `validate` (expect 2 valid, 0 invalid, 1 known warning)
+- [ ] Session log: `RR ARENA: 80/80 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.`
+- [ ] Six lane guides visible from the SW/NW decks to the west/east ramps
+- [ ] HOT ZONE: platform kill +2, floor kill +1
+- [ ] Solo Lab: `PracticeMode = true`, `PracticeTier = 4`, no timer/events, tier 5
+- [ ] Recap and rematch: recap shows, 8 s later scores reset and the timer restarts
+- [ ] Career line keeps session wins/kills/best streak
+- [ ] Onboarding: `TIER UP EVERY 3 KILLS` and `RAMP AHEAD`
+- [ ] 3-player acceptance from [docs/PLAYTEST.md](PLAYTEST.md)
+- [ ] Publish pack from [docs/PUBLISH_PACK.md](PUBLISH_PACK.md)
+
+## Launch checklist (last live build 2026-12-15, 74 props)
+
+These checks are the last live build (74/74). The 1.1 code is compile pending; use the checklist above after the next build.
 
 - [x] Verse builds with no diagnostics (`BuildAll` returned `[]`)
 - [x] Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 internal `@editable` warning (not a map error)
@@ -147,5 +164,16 @@ Play 10 matches. Then tune one thing at a time.
 - [ ] Catch-up tested with a late join
 - [ ] Private code test done
 - [ ] Thumbnail and description done
+
+## Publish pack
+
+The 1.1 pack is in [publish/](../publish/) and [docs/PUBLISH_PACK.md](PUBLISH_PACK.md):
+
+- `publish/thumbnail.svg` - the 16:9 thumbnail.
+- `publish/island-copy.md` - title, description, tags and feature bullets.
+- `publish/trailer-script.md` - a 30-60 second shot list.
+- `docs/PUBLISH_PACK.md` - the Epic creator portal checklist and the island code placeholder.
+
+The GitHub repo is [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble).
 
 For the live workflow and commands, read [HANDOFF.md](../HANDOFF.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and [TASKS.md](../TASKS.md).

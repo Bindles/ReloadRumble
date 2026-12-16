@@ -2,7 +2,7 @@
 
 This board is the contract for the work. Every card has one owner and one file set. Two cards never write the same file.
 
-## Live project (checked 2026-12-15)
+## Last live project (checked 2026-12-15)
 
 | Item | Value |
 | --- | --- |
@@ -18,6 +18,17 @@ This board is the contract for the work. Every card has one owner and one file s
 | Session | Ran; 4 lines: `RR ARENA: 74/74 props placed. Course ready.`, the two table counts, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
+
+## Repo 1.1 status (2026-12-16, compile pending)
+
+| Item | Value |
+| --- | --- |
+| Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
+| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides |
+| UEFN MCP | Offline; no compile or session |
+| Last live build | 74/74 (2026-12-15) |
+| 3-player match | Pending |
+| GitHub | https://github.com/Bindles/ReloadRumble |
 
 ### Validation warning (known, not a failure)
 
@@ -49,7 +60,7 @@ All five assets are playset prop item definitions under `/CR_Legacy/Playsets/Pla
 | `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
 | `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All seven `Build*` switches are true (`BuildWalls`, `BuildCenter`, `BuildRamps`, `BuildSpawnDecks`, `BuildCover`, `BuildEdgeCover`, `BuildTowers`). Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
+Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. The last live build has seven `Build*` switches true (`BuildWalls`, `BuildCenter`, `BuildRamps`, `BuildSpawnDecks`, `BuildCover`, `BuildEdgeCover`, `BuildTowers`); repo 1.1 adds `BuildLaneGuides`. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
 
 With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at Z = 0 (top 293.4), cover and tower bases at Z = 0, deck plate top at Z = 10 (pads are at Z = 10), center platform top at Z = 128, ramp top at Z = 128, and the platform is 120 cm above the floor.
 
@@ -61,6 +72,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at
 - `BoardHud` = `HUD_Board`; `EventHud` = `HUD_Event`.
 - `MatchTimer` = `MatchTimer`; `EndGameDevice` = `EndGame`.
 - Rule fields are the Verse defaults: `EliminationsToWin = 15`, `MatchLengthSeconds = 480`, `SpawnProtectionSeconds = 2`, `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`, `CatchUpKills = 6`, `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`, `GoldenGunSeconds = 20`, `DoubleReloadSeconds = 30`.
+- Repo 1.1 adds `HotZoneSeconds = 25`, `PracticeMode = false`, `PracticeTier = 4`, `RematchEnabled = true`, `RematchDelaySeconds = 8`. These are not set on the live device yet. The six `LaneGuide` plates are runtime props in the repo table; the last live build has no lane guides.
 
 ### Loadout devices
 
@@ -104,6 +116,8 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at
 | 4 Integration | Buffy | `TASKS.md`, git history | done |
 | 5 Polish pass | Buffy | `Verse/ReloadRumble/*.verse`, the live UEFN project, all docs, `assets/map_course.svg` | done |
 
+> Cards 0-5 are the historical 74-prop build. The current repo 1.1 has 80 props; the last live build was 74/74. See Wave 6 for the current work.
+
 ## Card 0 - Wiring (Buffy) - DONE
 
 - Acceptance met: `GetVerseOutput` shows `RR ARENA: 74/74 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No `no spawners wired`, no `wire 5 Item Granters` line.
@@ -127,10 +141,10 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at
   10. Acceptance tests and log lines
   11. Known limits and risks
   12. Handoff links
-- Must use these exact counts: 74 rows, 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower.
+- Historical card (the 1.1 spec now has 80 rows): 74 rows, 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower.
 - Must use the six spawn coordinates and the 3 deck centres from `docs/MAP_COURSE.md`.
 - Must quote the live facts from this board (prop PPIDs, tuning values, device names/options, item definitions, island settings, floor grid, template cleanup, the 44.00 validation warning, the timer duration note, and the not-verified 3-player match limit). Do not invent a different layout, count, weapon tier or rule.
-- Acceptance: a shell check finds the 12 headings in order; the eight part counts sum to 74; `git status --porcelain` shows only `docs/LEVEL_DESIGN_SPEC.md` changed.
+- Acceptance: a shell check finds the 12 headings in order; the part counts sum to 80 in the 1.1 spec; `git status --porcelain` shows only `docs/LEVEL_DESIGN_SPEC.md` changed.
 - Do not touch: `README.md`, `docs/BUILD_IN_UEFN.md`, `docs/MAP_COURSE.md`, `docs/ARENA_AND_PUBLISH.md`, `TASKS.md`, `HANDOFF.md`, `CONTRIBUTING.md`, `tools/`, `skills/`, `Verse/`, `assets/`.
 - Work alone: you cannot spawn subagents.
 - If blocked: report the blocker; do not invent a decision.
@@ -188,6 +202,83 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at
   - Live: `PlateAsset` swapped to `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` (solid top). All six spawners set to `EnabledDuringPhase = Always`. Each pad set to `radial - 160` degrees; the paired `FortPlayerStartCreative` is a child and follows at `radial - 10` (relative yaw 150). The pad packages were saved as external actor packages.
 - Live checks passed: spawn on a deck facing center (pad 5 yaw 154.5, pad 1 yaw 274.5), full health and shield, 10 m walk, `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` (weapon icon changed), `ONE MINUTE LEFT`, `30 SECONDS LEFT`, `TIME UP DRAW`, match ended `CanStart`, ramp climb from Z 85 to Z 205 on the platform, and a straight walk from the north deck up the north ramp (Z 112.8 → 205.2).
 - Not verified: a live 3-player match (kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, late join). No second client is available.
+
+## Wave 6 - follow-up delivery (parallel)
+
+The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the repo is implemented and statically checked; the live compile and the 3-player match are pending. Do not claim the new code is live.
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 6 Gameplay | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done |
+| 7 Arena | arena agent | `Verse/ReloadRumble/rr_arena.verse`, `docs/MAP_COURSE.md`, `docs/ARENA_ALIGNMENT.md` | done |
+| 8 Publish | publish agent | `publish/**`, `docs/PUBLISH_PACK.md`, `docs/PLAYTEST.md`, `docs/ONBOARDING.md` | done |
+| 9 Tooling | tooling agent | `tools/smoke.js`, `site/tools/build_map.mjs`, `site/tools/check.mjs`, `assets/map_course.svg` | done |
+| 10 Docs | docs agent | `README.md`, `TASKS.md`, `HANDOFF.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `docs/ARENA_AND_PUBLISH.md` | done |
+| 11 Site | site agent | `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, `site/README.md` | done |
+| 12 GitHub | Buffy | GitHub repo, git history | in progress |
+
+### Wave 6 contract
+
+- New arena part: `LaneGuide` (6 plates, `PlateAsset`, `LaneCenterZ = 0`, `BuildLaneGuides = true`). Total props 80: 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide.
+- Lane guide rows (plate origin is the -Y edge, so row Y = center - 256):
+  - `X := -1513.0, Y := -968.0`
+  - `X := -1381.0, Y := -731.0`
+  - `X := -1250.0, Y := -493.0`
+  - `X := 1513.0, Y := -968.0`
+  - `X := 1381.0, Y := -731.0`
+  - `X := 1250.0, Y := -493.0`
+- New gameplay names: `HOT ZONE` (platform kills count 2 for 25 s), `PracticeMode` / `PracticeTier` (Solo Lab), `MATCH RECAP`, `REMATCH`, `CAREER`, `RAMP AHEAD`, `LEADER`, `5 SECONDS`.
+- New tuning fields: `HotZoneSeconds = 25`, `PracticeMode = false`, `PracticeTier = 4`, `RematchEnabled = true`, `RematchDelaySeconds = 8`.
+- Status rule: the new repo code is not compiled. The last live build was 74/74; the repo now has 80 props. The site and docs must say "compile pending" and "3-player test pending".
+- GitHub: `https://github.com/Bindles/ReloadRumble`.
+
+### Card 6 - Gameplay (Buffy)
+
+- Owns: `Verse/ReloadRumble/reload_rumble.verse`.
+- Deliverable: HOT ZONE event; match recap and same-session rematch; Solo Lab practice mode; session career stats; onboarding banner; leader and event 5-second cues; ramp hint.
+- Acceptance: the new message names and fields are present; no UEFN compile is available (MCP offline).
+- Do not touch: every other path.
+
+### Card 7 - Arena (arena agent)
+
+- Owns: `Verse/ReloadRumble/rr_arena.verse`, `docs/MAP_COURSE.md`, `docs/ARENA_ALIGNMENT.md`.
+- Deliverable: add the `LaneGuide` part and six rows from the contract; update the header comment and the map course; write the alignment note with the live pad-yaw option and the test steps.
+- Acceptance: `grep -c "placement{" Verse/ReloadRumble/rr_arena.verse` = 80; the part counts are 40/9/4/3/9/6/3/6; the docs name the lane guides.
+- Do not touch: `reload_rumble.verse`, `assets/map_course.svg`, `site/`, other docs.
+
+### Card 8 - Publish (publish agent)
+
+- Owns: `publish/**`, `docs/PUBLISH_PACK.md`, `docs/PLAYTEST.md`, `docs/ONBOARDING.md`.
+- Deliverable: a thumbnail SVG, island copy, a 30-60 second trailer script, the Epic publish checklist, the 3-player acceptance checklist, and the onboarding/accessibility copy.
+- Acceptance: all files exist; the thumbnail is valid SVG; the playtest checklist has the ten match checks; the onboarding copy has the three rules.
+- Do not touch: every other path.
+
+### Card 9 - Tooling (tooling agent)
+
+- Owns: `tools/smoke.js`, `site/tools/build_map.mjs`, `site/tools/check.mjs`, `assets/map_course.svg`.
+- Deliverable: the map generator reads 80 rows and draws the six lane guides; it writes both `site/public/arena-map.svg` and `assets/map_course.svg`; the check script expects 80 and the new layer; `tools/smoke.js` has a safe `--dry-run` and a live mode that starts a session, checks the 80/80 log and stops.
+- Acceptance: `bun site/tools/build_map.mjs` writes both maps; `bun site/tools/check.mjs` passes; `bun tools/smoke.js --dry-run` exits 0.
+- Do not touch: `rr_arena.verse`, `reload_rumble.verse`, `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, other docs.
+
+### Card 10 - Docs (docs agent)
+
+- Owns: `README.md`, `TASKS.md`, `HANDOFF.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `docs/ARENA_AND_PUBLISH.md`.
+- Deliverable: update the docs for 80 props, the lane guides, HOT ZONE, Solo Lab, recap/rematch, career stats, onboarding, the smoke test, the publish pack, GitHub and the compile-pending status. Preserve the Wave 6 card section and mark cards 6-11 as in progress.
+- Acceptance: every local Markdown link resolves; the counts sum to 80; the new features appear; no stale "74 props" claim except the historical last live build, labelled as such.
+- Do not touch: `docs/MAP_COURSE.md`, `docs/ARENA_ALIGNMENT.md`, `docs/PUBLISH_PACK.md`, `docs/PLAYTEST.md`, `docs/ONBOARDING.md`, `Verse/`, `site/`, `publish/`, `tools/`.
+
+### Card 11 - Site (site agent)
+
+- Owns: `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, `site/README.md`.
+- Deliverable: update the site for 80 props, the lane-guide layer, HOT ZONE, Solo Lab, recap/rematch, career stats, onboarding and the compile-pending status. Mark the ten roadmap items as delivered in the repo or pending live. Do not claim the new code is compiled or live.
+- Acceptance: `bun site/tools/check.mjs` passes; the HTML has the new counts and features; the JS parses; no broken anchors.
+- Do not touch: `site/tools/`, `site/public/arena-map.svg`, `site/public/media/`, `site/public/fonts/`, `site/worker.js`, `site/manifest.json`, other docs.
+
+### Card 12 - GitHub (Buffy)
+
+- Owns: the GitHub repo and the git history.
+- Deliverable: `https://github.com/Bindles/ReloadRumble` with the final tree.
+- Acceptance: the repo exists; the final commit contains the new code, docs, site and publish pack.
 
 ## Rules for every card
 

@@ -1,0 +1,79 @@
+# ReloadRumble — website
+
+The public site for ReloadRumble and Shatter Yard. It is a static site: hand-written HTML, CSS and JavaScript, self-hosted fonts, one generated SVG map, and a small Cloudflare Worker that serves the assets.
+
+Live: https://reloadrumble-ky4zxb.freebuff.site
+Source: https://github.com/Bindles/ReloadRumble
+
+## Status
+
+- Repo 1.1: 80 arena props, eight part types, six lane guides, HOT ZONE, Solo Lab, recap/rematch, session career stats and onboarding.
+- Last live build: 74/74 props, solo session. The UEFN MCP is offline, so the new Verse is not compiled and the 3-player match is still pending.
+- The site says `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`; do not change those labels until the live checks pass.
+- The repo pill reads `REPO CHECKS PASS` when `bun site/tools/check.mjs` passes.
+
+## What is here
+
+```
+public/index.html        the page
+public/styles.css        the design system and layout
+public/app.js            HUD simulation, tier explorer, map layers, reveal, counters
+public/arena-map.svg     generated from the Verse Placements table (80 rows, 8 part types)
+public/fonts.css         self-hosted font faces
+public/fonts/            Inter, Space Grotesk, JetBrains Mono (latin subsets)
+public/media/hero.jpg    hero art (1392 x 752) and a 900 px version
+public/favicon.svg       site mark
+worker.js                Cloudflare Worker entry; serves env.ASSETS
+manifest.json            deploy manifest for Sites
+site.json                site id and URLs
+tools/build_map.mjs      rebuilds arena-map.svg from rr_arena.verse
+tools/fetch_fonts.mjs    downloads the latin variable woff2 files and writes fonts.css
+tools/check.mjs          checks README links, site anchors/assets, placement counts and the map
+tools/serve.mjs          local preview server on 127.0.0.1:4173
+```
+
+## Local preview
+
+From the repo root:
+
+```bash
+bun site/tools/serve.mjs
+# http://127.0.0.1:4173
+```
+
+The server writes its PID to `site/.server.pid`. Stop it with `kill <pid>`.
+
+## Rebuild the map
+
+The map is not hand-drawn. It reads the 80 rows from `Verse/ReloadRumble/rr_arena.verse` and fails if the counts are not 40 / 9 / 4 / 3 / 9 / 6 / 3 / 6.
+
+```bash
+bun site/tools/build_map.mjs
+```
+
+The generator writes `site/public/arena-map.svg` and the repo copy `assets/map_course.svg`. The six `LaneGuide` plates are drawn as a separate `layer-lanes` group.
+
+## Deploy
+
+The site is deployed with the Sites tool from `site/manifest.json`:
+
+- entrypoint `worker.js`
+- static assets in `public/`
+- no SPA fallback
+
+Deploy to preview first, check the URL, then deploy production and publish it. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
+
+## Checks
+
+```bash
+bun site/tools/check.mjs
+bun tools/smoke.js --dry-run
+```
+
+`check.mjs` checks the README links, the site anchors and asset paths, the 80-row placement table, the generated map layers and the deploy manifest. `smoke.js --dry-run` checks the repo without UEFN; the live mode waits for the UEFN MCP.
+
+## Notes
+
+- The hero image is AI-generated concept art. The HUD card is clearly labelled as a simulation; it is not gameplay footage.
+- The site source makes no external requests at runtime. Fonts, images and the map are local. The hosting platform injects its own analytics beacon.
+- The site content is based on the last live build (74/74) and the repo 1.1 tree. The new Verse is not compiled; see `../docs/PLAYTEST.md`, `../docs/PUBLISH_PACK.md`, `../docs/ONBOARDING.md` and `../docs/ARENA_ALIGNMENT.md`.

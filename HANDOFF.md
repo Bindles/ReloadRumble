@@ -4,7 +4,9 @@ ReloadRumble is a 3-player free-for-all UEFN mode. The map is **Shatter Yard**: 
 
 The task board is [TASKS.md](TASKS.md). It is the contract for ownership and status. Read it before you change anything. Working rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## State at a glance (checked 2026-12-15)
+> **Repo 1.1 status (2026-12-16): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props and the 1.1 features. The UEFN MCP is offline, so the new code is not compiled or live. The 3-player match is still pending.
+
+## State at a glance (last live build 2026-12-15; repo 1.1 2026-12-16)
 
 | Item | Value |
 | --- | --- |
@@ -17,9 +19,12 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | MCP base | `http://127.0.0.1:8000/mcp` |
 | Verse build | `BuildAll` returned `[]`, diagnostics empty |
 | Validation | 2 checked, 2 valid, 0 invalid, 1 known warning (see Known limits) |
-| Session | `RR ARENA: 74/74 props placed. Course ready.`, two table count lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
+| Session | Last live build: `RR ARENA: 74/74 props placed. Course ready.`, two table count lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
 | Arena floor | 169 `YardFloor_ix_iy` tiles, 13 x 13 grid, top surface Z = 8 |
 | Template cleanup | Mall, shooting range, target dummies, billboards, lights, template devices and template spawn pad removed (82 actors) |
+| Repo 1.1 props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
+| Repo 1.1 status | Compile pending; UEFN MCP offline |
+| GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. `ReloadRumble_old` is kept as history. Never use either as the live project. Do not edit RapidHub.
 
@@ -34,10 +39,16 @@ The old `ReloadRumble` folder is the first attempt and fails local validation. `
 | [docs/MAP_COURSE.md](docs/MAP_COURSE.md) | Map layout, prop picks, spawn pads, builder fields |
 | [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md) | Build path for the live project and manual UEFN fallback |
 | [docs/ARENA_AND_PUBLISH.md](docs/ARENA_AND_PUBLISH.md) | Old manual 60 m arena note and publishing checklist |
+| [docs/ARENA_ALIGNMENT.md](docs/ARENA_ALIGNMENT.md) | Deck-to-ramp alignment: lane guides and the live pad-yaw option |
+| [docs/PLAYTEST.md](docs/PLAYTEST.md) | 3-player acceptance checklist |
+| [docs/ONBOARDING.md](docs/ONBOARDING.md) | First-spawn rules and accessibility |
+| [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) | Epic publish checklist and pack links |
+| [publish/](publish/) | Thumbnail, island copy, trailer script |
 | [assets/map_course.svg](assets/map_course.svg) | Top-down plan of Shatter Yard |
-| [Verse/ReloadRumble/rr_arena.verse](Verse/ReloadRumble/rr_arena.verse) | Arena builder device, 74-row `Placements` table |
+| [Verse/ReloadRumble/rr_arena.verse](Verse/ReloadRumble/rr_arena.verse) | Arena builder device, 80-row `Placements` table |
 | [Verse/ReloadRumble/reload_rumble.verse](Verse/ReloadRumble/reload_rumble.verse) | Game manager device |
 | [tools/uefn_mcp.js](tools/uefn_mcp.js) | Bun MCP client (sync Verse, build, validate, session, setprops, place) |
+| [tools/smoke.js](tools/smoke.js) | One-command smoke test (`--dry-run` and live) |
 | [tools/new_project.sh](tools/new_project.sh) | Legacy project-folder script |
 | [skills/parallel-delivery/SKILL.md](skills/parallel-delivery/SKILL.md) | Vendored card and wave workflow |
 
@@ -59,6 +70,10 @@ Run from the repo root. `bun` is the Bun runtime (in Freebuff Desktop use `"$FRE
 | `bun tools/uefn_mcp.js verse [--all]` | Same as `session log` |
 | `bun tools/uefn_mcp.js setprops <refPath> <json\|@file>` | Sets properties on an object via `ObjectToolset.SetProperties` |
 | `bun tools/uefn_mcp.js place <assetPath> <name> <x> <y> <z> [yaw]` | Places an asset via `LevelToolset.AddToSceneFromAsset` |
+| `bun tools/smoke.js --dry-run` | Checks the repo counts, docs, site and map without UEFN |
+| `bun tools/smoke.js` | Starts a session, checks the `80/80` log and stops it (live; needs the MCP) |
+| `bun site/tools/build_map.mjs` | Rebuilds `site/public/arena-map.svg` and `assets/map_course.svg` from the 80-row table |
+| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts and map |
 
 Environment:
 
@@ -95,7 +110,7 @@ All assets are playset prop item definitions under `/CR_Legacy/Playsets/PlaysetP
 | `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
 | `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All seven `Build*` switches are true.
+Tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. The last live build has seven `Build*` switches true; repo 1.1 adds `BuildLaneGuides`.
 
 With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z = 0 (top 293.4), cover and tower bases at Z = 0, deck plate top at Z = 10 (pads at Z = 10), center platform top at Z = 128, ramp top at Z = 128, platform 120 cm above the floor.
 
@@ -107,6 +122,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 - `BoardHud` = `HUD_Board`; `EventHud` = `HUD_Event`.
 - `MatchTimer` = `MatchTimer`; `EndGameDevice` = `EndGame`.
 - Rule fields are the Verse defaults: `EliminationsToWin = 15`, `MatchLengthSeconds = 480`, `SpawnProtectionSeconds = 2`, `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`, `CatchUpKills = 6`, `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`, `GoldenGunSeconds = 20`, `DoubleReloadSeconds = 30`.
+- Repo 1.1 adds `HotZoneSeconds = 25`, `PracticeMode = false`, `PracticeTier = 4`, `RematchEnabled = true`, `RematchDelaySeconds = 8`. These are not set on the live device yet. The six `LaneGuide` plates are runtime props in the repo table; the last live build has no lane guides.
 
 ### Loadout devices
 
@@ -150,6 +166,18 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 | 4 Integration | Buffy | `TASKS.md`, git history | done |
 | 5 Polish pass | Buffy | `Verse/ReloadRumble/*.verse`, live UEFN project, all docs, `assets/map_course.svg` | done |
 
+### Wave 6 (in progress)
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 6 Gameplay | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done |
+| 7 Arena | arena agent | `Verse/ReloadRumble/rr_arena.verse`, `docs/MAP_COURSE.md`, `docs/ARENA_ALIGNMENT.md` | done |
+| 8 Publish | publish agent | `publish/**`, `docs/PUBLISH_PACK.md`, `docs/PLAYTEST.md`, `docs/ONBOARDING.md` | done |
+| 9 Tooling | tooling agent | `tools/smoke.js`, `site/tools/build_map.mjs`, `site/tools/check.mjs`, `assets/map_course.svg` | done |
+| 10 Docs | docs agent | `README.md`, `TASKS.md`, `HANDOFF.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `docs/ARENA_AND_PUBLISH.md` | done |
+| 11 Site | site agent | `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, `site/README.md` | done |
+| 12 GitHub | Buffy | GitHub repo, git history | in progress |
+
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 
 ## Safety rules
@@ -160,14 +188,22 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 - **One owner per path.** Read `TASKS.md`; only write paths in your card's `Owns` row. Do not touch `ReloadRumble` or `ReloadRumble_old`.
 - **Do not call mutating MCP tools from docs cards.** `write`, `setprops`, `place`, `session start/stop` and `StartSession` change the live project or session. Read-only `info`, `devices`, `validate`, `verse` and `build` are safe.
 - **No secrets in output.** The MCP tool never prints credentials. Keep it that way if you extend it.
+- **Do not claim the 1.1 code is live.** It is compile pending. The last live build is 74/74.
 - **No destructive commands.** No project reset, no deleting map actors, no `git push` / reset / deploy unless the user asks.
 
 ## Known limits
 
-- **UEFN 44.00 validation warning.** Validation logs `Override not permitted by the Verse access specifier (Internal)` once per `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The live session proves the values apply (arena builds 74/74, game starts, no wiring warnings). Do not remove the overrides.
+- **UEFN 44.00 validation warning.** Validation logs `Override not permitted by the Verse access specifier (Internal)` once per `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The last live session proves the values apply (arena builds 74/74, game starts, no wiring warnings). Do not remove the overrides.
 - **Timer duration is a raw property.** The Timer device's classic `Duration` option only offers presets (no 480 s), so 480 is set on the actor's `duration` property. If the Timer is reset to a preset, set `duration` back to 480. `MatchLengthSeconds` stays 480 to match.
-- **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. This is a layout choice, not a bug; every lane can reach a ramp in a few steps.
-- **No live 3-player match test yet.** The session boot log and validation pass, and a solo session runs to the draw. Kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players. Run the playtest in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md).
+- **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so follow the six lane guides to the west or east ramps. The optional pad-yaw change is in [docs/ARENA_ALIGNMENT.md](docs/ARENA_ALIGNMENT.md).
+- **No live 3-player match test yet.** The session boot log and validation pass, and a solo session runs to the draw. Kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players. Run the playtest in [docs/PLAYTEST.md](docs/PLAYTEST.md).
+- **Repo 1.1 is compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career and onboarding are in the repo but not compiled or live. The UEFN MCP is offline.
+- **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start immediately. AI guard or dummy targets need a live Guard Spawner and are a next step.
+- **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
+- **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
+- **Onboarding is in the repo.** The match-start banner adds `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds. Compile pending.
 - **Ramp fit.** `RampCenterZ = -72` puts the 208 cm ramp's high edge at Z = 128, flush with the platform top. A live walk climbed from Z 85 to Z 205 on the platform. Recheck the join if the ramp asset changes.
 - **Headless tools cannot see gameplay.** MCP line traces, logs and validation do not replace walking the arena. The polish pass captured screenshots and walked the ramp, but a 3-player match still needs real clients.
 - **`write` does not compile.** It only copies files. Always follow with `build`.
@@ -176,6 +212,8 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 ## Next steps
 
 1. Read [TASKS.md](TASKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-2. Open a new card in [TASKS.md](TASKS.md) for new work. Work only inside its `Owns` paths.
-3. Run the card's narrow acceptance check, then report files changed, commands with exit codes, and what you did not verify.
-4. Run the 3-player playtest from [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md) when a card or the user asks for live verification.
+2. Run `bun tools/smoke.js --dry-run` to check the repo without UEFN.
+3. When the UEFN MCP is back: `bun tools/uefn_mcp.js write`, `build`, `validate`, then `bun tools/smoke.js` (live). Expect `RR ARENA: 80/80 props placed. Course ready.`
+4. Run the 3-player playtest from [docs/PLAYTEST.md](docs/PLAYTEST.md), then use [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) for the Epic publish.
+5. Open a new card in [TASKS.md](TASKS.md) for new work. Work only inside its `Owns` paths.
+6. Run the card's narrow acceptance check, then report files changed, commands with exit codes, and what you did not verify.

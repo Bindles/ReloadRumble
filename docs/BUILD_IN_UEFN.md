@@ -13,8 +13,9 @@ The live project is already built and wired. Use the live path first. The manual
 | GameFeatureData | `/fd151410-25c8-423e-8388-58c1fba598bf/GameFeatureData` |
 | Template | UEFN FirstIsland |
 | MCP base | `http://127.0.0.1:8000/mcp` |
+| Source | [github.com/Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
 
-Current state: Verse builds with no diagnostics (`BuildAll` returned `[]`). Validation: 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 warning (below). The session ran and logged `RR ARENA: 74/74 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. A live 3-player match is not verified yet.
+Current state: the last live build (2026-12-15) compiled with no diagnostics (`BuildAll` returned `[]`), validated 2 checked / 2 valid / 0 invalid / 1 known UEFN 44.00 warning (below), and logged `RR ARENA: 74/74 props placed. Course ready.`, the two table lines and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. The repo now has the 1.1 code: 80 props, lane guides, HOT ZONE, Solo Lab, recap/rematch, career and onboarding. The UEFN MCP is offline, so the 1.1 code is **compile pending** and not live. A live 3-player match is not verified yet.
 
 Verified live in a solo session: spawn on a deck facing the center with full health and shield, a 10 m walk, the event banners (`YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN`, `EVENT OVER`), the clock warnings (`ONE MINUTE LEFT`, `30 SECONDS LEFT`, `10 SECONDS LEFT`), the draw (`TIME UP DRAW`), a ramp climb from Z 85 to Z 205 on the platform, and a straight walk from the north deck up the north ramp (Z 112.8 → 205.2).
 
@@ -29,13 +30,19 @@ bun tools/uefn_mcp.js build      # BuildAll + diagnostics
 bun tools/uefn_mcp.js validate   # validate GameFeatureData and map
 bun tools/uefn_mcp.js session start   # start a session
 bun tools/uefn_mcp.js verse           # read the latest-run Verse output (--all for history)
+bun tools/smoke.js --dry-run          # repo checks; no UEFN
+bun tools/smoke.js                    # live: start, check 80/80, stop (needs the MCP)
 ```
 
 Other commands (`devices`, `setprops`, `place`) and their arguments are documented in [HANDOFF.md](../HANDOFF.md). Do not create or delete the live UEFN project. RapidHub is off limits.
 
+### One-command smoke test
+
+`bun tools/smoke.js --dry-run` checks the repo counts, docs, site and map without UEFN. `bun tools/smoke.js` starts a session, waits for `RR ARENA: 80/80 props placed. Course ready.` and `RELOAD RUMBLE started. First to 15 eliminations.`, then stops the session. It needs the MCP. If the MCP is down, it prints a clear error and exits non-zero.
+
 ### The known validation warning
 
-UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The session proves the values apply (74/74 props, game starts, no wiring warnings). Do not remove the `@editable` overrides or "fix" the map to clear it.
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The last live session proves the values apply (74/74 props, game starts, no wiring warnings). The 1.1 code is compile pending; after the next build expect 80/80. Do not remove the `@editable` overrides or "fix" the map to clear it.
 
 ## Live wiring summary
 
@@ -47,6 +54,7 @@ The live map already has these actors (details and option values in the tables b
 - `Granter_T1` .. `Granter_T5`, `LoadoutRemover`, `HUD_Board`, `HUD_Event`, `MatchTimer`, `EndGame` at Z = -500.
 - `IslandSettings0` with the island settings below.
 - `YardFloor_ix_iy` x169 floor tiles (`SM_FORT_Floors_Generic_BasicTile_C`, 512 cm spacing, top at Z = 8). The FirstIsland template mall, shooting range and template devices were removed.
+- The six `LaneGuide` plates are runtime props in the repo 1.1 table; the last live build has no lane guides. The 1.1 fields (`HotZoneSeconds`, `PracticeMode`, `PracticeTier`, `RematchEnabled`, `RematchDelaySeconds`) are not set on the live device yet.
 
 ## Manual UEFN path (fallback)
 
@@ -70,7 +78,7 @@ The legacy helper `tools/new_project.sh` copies a UEFN project folder layout. It
 5. Add a second Verse device named `rr_arena_device` and paste `Verse/ReloadRumble/rr_arena.verse`. Save.
 6. Go to **Verse > Build Verse Code** and wait for a clean build.
 
-On start, the Output Log shows `RELOAD RUMBLE started. First to 15 eliminations.` and `RR ARENA: 74/74 props placed. Course ready.`
+On start, the Output Log shows `RELOAD RUMBLE started. First to 15 eliminations.` and `RR ARENA: 80/80 props placed. Course ready.` (the last live build printed 74/74).
 
 ### 3. Place the devices
 
@@ -246,18 +254,21 @@ The course is code. One table in `rr_arena.verse` holds every placement. The liv
 | `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
 | `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
 
-Live tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. All seven `Build*` switches are true. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
+Live tuning: `WallYawOffset = 0`, `WallCenterZ = 0`, `PlatformCenterZ = 120`, `RampCenterZ = -72`, `CoverCenterZ = 0`, `DeckCenterZ = 2`, `TowerCenterZ = 0`. The last live build has seven `Build*` switches true; repo 1.1 adds `BuildLaneGuides`. Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`.
 
 The arena floor in the live map is a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` actors (`YardFloor_ix_iy`) at 512 cm spacing, Z = 0, top Z = 8, covering the arena. `GridPlane1` .. `GridPlane4` stay under it. The template mall, range and template devices were removed.
 
 Click **Launch Session**. The Output Log shows:
 
 ```
-RR ARENA: 74/74 props placed. Course ready.
+RR ARENA: 80/80 props placed. Course ready.
 RR ARENA: table: 40 wall, 9 platform, 4 ramp.
 RR ARENA: table: 3 deck, 9 cover, 6 edge, 3 tower.
+RR ARENA: table: 6 lane guide.
 RELOAD RUMBLE started. First to 15 eliminations.
 ```
+
+The last live build printed `74/74`; the 1.1 table is compile pending.
 
 Full layout, counts, the placement table and tuning: [docs/MAP_COURSE.md](MAP_COURSE.md). Top-down plan: [assets/map_course.svg](../assets/map_course.svg). Spec: [docs/LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md).
 
@@ -265,8 +276,10 @@ If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_A
 
 ### 7. Playtest
 
+The full acceptance checklist is in [docs/PLAYTEST.md](PLAYTEST.md).
+
 1. Click **Launch Session**.
-2. Check the first spawn: the board shows `SCORE <name> 0 TO 15` in the top right, the banner shows `FIRST TO 15 EVERY KILL RELOADS YOU`, and the player holds a pistol.
+2. Check the first spawn: the board shows `SCORE <name> 0 TO 15` in the top right, the banner shows `FIRST TO 15 EVERY KILL RELOADS YOU TIER UP EVERY 3 KILLS`, and the player holds a pistol.
 3. Use a second client (or a friend on a second account) for a kill test:
    - Banner: `<Killer> ELIMINATED <Victim> 1/15 TIER 1/5 PISTOL RELOADED`. The first kill adds `FIRST BLOOD`.
    - Killer: full health and shield, fresh gun.
@@ -280,10 +293,17 @@ If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_A
    - Tie: `OVERTIME`, next kill wins. If nobody scores for 2 minutes, the match ends as a draw.
 5. Set `MatchLengthSeconds` and the Timer duration back to 480.
 6. Catch-up test: play until one player has 9 kills, then join with a new account. The new player should hold the tier 2 SMG, see the catch-up banner, and show 0 on the board. Their score must not change.
-7. Event test: set `FirstEventSeconds` to 10 and `EventGapSeconds` to 25, then launch. After 10 seconds the banner shows `YARD EVENT INCOMING`; three seconds later the event starts (`GOLDEN GUN ...` or `DOUBLE RELOAD ...`).
+7. Event test: set `FirstEventSeconds` to 10 and `EventGapSeconds` to 25, then launch. After 7 seconds the banner shows `YARD EVENT INCOMING`; at 10 seconds the event starts (`GOLDEN GUN ...`, `DOUBLE RELOAD ...` or `HOT ZONE ...`).
    - Golden Gun: every player holds the top gun for 20 seconds, then gets their tier gun back.
    - Double Reload: a kill adds 2 to the score.
    Set `FirstEventSeconds` back to 45 and `EventGapSeconds` back to 75.
+8. HOT ZONE: set `FirstEventSeconds = 10`; wait for the HOT ZONE banner. Kill on the platform: score +2. Kill off the platform: score +1. Set `FirstEventSeconds` back to 45.
+9. Solo Lab: set `PracticeMode = true` and `PracticeTier = 4`; launch. The board shows a practice banner with tier 5 and `NO TIMER`; no timer or events; the player holds the pump. Set `PracticeMode` back to false.
+10. Recap and rematch: finish a match. The recap shows score, best streak, revenges and max tier. After 8 seconds the scores reset and the timer restarts. Set `RematchEnabled = false` to test the End Game path.
+11. Career: 6 seconds into the next match, the `CAREER` line shows the session wins, kills and best streak.
+12. Lane guides: walk from the south-west and north-west decks. The red path leads to the west and east ramps.
+13. Onboarding: the match-start banner includes `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds.
+14. Game feel: take damage below 30% health; `LOW HEALTH FIND COVER` shows once per spawn. The leader banner shows when the top score moves.
 
 ## Troubleshooting
 
@@ -300,6 +320,10 @@ If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_A
 | Tier never reaches 5 | `Tier5Kills` must be below `EliminationsToWin`. |
 | Names show as "Anonymous" | The name is a message value in Verse. It shows correctly in the HUD. Logs always show Anonymous; that is normal. |
 | Validation shows `Override not permitted by the Verse access specifier (Internal)` | Known UEFN 44.00 bug for internal `@editable` fields. It did not stop the live session. Leave the overrides in place. |
+| `80/80` is not in the log | The 1.1 table is not compiled or a lane guide failed. Check the build diagnostics and the table count. The last live build prints 74/74. |
+| Lane guides are missing | The six `LaneGuide` plates are runtime props; compile the 1.1 code and check `BuildLaneGuides = true`. |
+| Practice mode still has a timer | `PracticeMode` is false, or the Timer device was started by the island. Set `PracticeMode = true` and check the Timer `StartAtGameStart = False`. |
+| Rematch does not start | `RematchEnabled` is false, or the match ended through the End Game device. Set it true and wait `RematchDelaySeconds`. |
 
 ## Notes and known limits
 
@@ -310,6 +334,10 @@ If you would rather build the arena by hand, [docs/ARENA_AND_PUBLISH.md](ARENA_A
 - Catch-up: a player more than `CatchUpKills` behind the leader spawns with the gun for `CatchUpKills` behind. A short banner shows on spawn. The score does not change. Set `CatchUpKills` to 0 to turn it off.
 - Catch-up tuning: use 4 to 6 for a fair boost. A small gap gives the top guns. The floor follows the current leader.
 - The container wall ring is sealed: 5 containers per side at 520 cm spacing, with a 595.5 cm container, so every joint overlaps. There are no wall seams to check.
-- The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. The ramps are reachable from every lane.
+- The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps; six lane-guide plates paint a red path to the nearest ramp. The ramps are reachable from every lane.
+- The 1.1 code is compile pending. The last live build was 74/74; the repo has 80 props and the new features. Do not claim the 1.1 code is live.
+- Solo Lab has no AI targets. It is a no-timer, no-events warm-up with a chosen tier. Add a Guard Spawner in UEFN for targets.
+- Career stats are session-only. Rematch is same-session; the island does not reload.
+- The six lane guides are runtime props; the last live build has no lane guides.
 - The full 3-player match (kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, late join) is still an open playtest item.
 - Other agents: read [HANDOFF.md](../HANDOFF.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and [TASKS.md](../TASKS.md) before editing. Do not edit RapidHub. Do not create or delete the live project.

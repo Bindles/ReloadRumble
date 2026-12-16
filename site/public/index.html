@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReloadRumble — Every kill reloads you.</title>
+  <meta name="description" content="ReloadRumble is a 3-player free-for-all for UEFN. Shatter Yard is a 51-metre octagon built from 80 props. Five weapon tiers, three yard events, one winner.">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReloadRumble — Every kill reloads you.">
+  <meta property="og:description" content="A 3-player free-for-all for UEFN. Shatter Yard is a 51-metre octagon built from 80 props. Five weapon tiers, three yard events, one winner.">
+  <meta property="og:url" content="https://reloadrumble-ky4zxb.freebuff.site">
+  <meta property="og:image" content="https://reloadrumble-ky4zxb.freebuff.site/media/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReloadRumble — Every kill reloads you.">
+  <meta name="twitter:description" content="A 3-player free-for-all for UEFN. 80 props. Three events. Five tiers. One winner.">
+  <meta name="twitter:image" content="https://reloadrumble-ky4zxb.freebuff.site/media/hero.jpg">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ReloadRumble home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M16 8v16M8 16h16" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-word">RELOAD<span>RUMBLE</span></span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Sections">
+        <a href="#loop">Loop</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#events">Events</a>
+        <a href="#yard">The Yard</a>
+        <a href="#flow">Flow</a>
+        <a href="#tech">Tech</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <div class="header-right">
+        <span class="status-pill"><i></i> BUILD 1.1 · REPO</span>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+        <a class="btn btn-small btn-ghost" href="#yard">Explore the yard</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="/media/hero.jpg" srcset="/media/hero-900.jpg 900w, /media/hero.jpg 1392w" sizes="100vw" alt="" width="1392" height="752">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse-dot"></span> UEFN · 3-PLAYER FREE-FOR-ALL</p>
+          <h1 class="hero-title reveal">RELOAD<br><span class="grad-text">RUMBLE</span></h1>
+          <p class="hero-lede reveal">Every kill reloads you. <strong>Shatter Yard</strong> is a 51-metre octagon that builds itself from 80 props. Five weapon tiers. Three yard events. One winner.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#yard">
+              Enter Shatter Yard
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#loop">How it plays</a>
+          </div>
+          <ul class="hero-meta reveal">
+            <li><strong>80</strong><span>props</span></li>
+            <li><strong>5</strong><span>tiers</span></li>
+            <li><strong>15</strong><span>to win</span></li>
+            <li><strong>8:00</strong><span>cap</span></li>
+          </ul>
+          <p class="hero-status reveal"><span class="pulse-dot"></span> Last live build 74/74 · Repo 1.1 compile pending · 3-player test pending</p>
+        </div>
+
+        <aside class="hud reveal" aria-label="Simulated in-match HUD preview">
+          <div class="hud-top">
+            <span class="hud-live"><i></i> SIMULATED HUD</span>
+            <span class="hud-clock" id="hudClock">07:42</span>
+          </div>
+          <div class="hud-score">
+            <div class="hud-row" data-player="a">
+              <span class="hud-name">VANTA</span>
+              <span class="hud-bar"><i style="--v:53%"></i></span>
+              <span class="hud-kills">08</span>
+            </div>
+            <div class="hud-row" data-player="b">
+              <span class="hud-name">KILO</span>
+              <span class="hud-bar"><i style="--v:40%"></i></span>
+              <span class="hud-kills">06</span>
+            </div>
+            <div class="hud-row is-leader" data-player="c">
+              <span class="hud-name">RUSH</span>
+              <span class="hud-bar"><i style="--v:80%"></i></span>
+              <span class="hud-kills">12</span>
+            </div>
+          </div>
+          <div class="hud-goal">FIRST TO <strong>15</strong> ELIMINATIONS</div>
+          <div class="hud-banner" id="hudBanner">
+            <span class="hud-banner-kicker" id="hudKicker">MATCH POINT</span>
+            <span class="hud-banner-text" id="hudBannerText">RUSH IS ONE KILL FROM VICTORY</span>
+          </div>
+          <div class="hud-event"><span class="hud-event-dot"></span><span id="hudEvent">GOLDEN GUN · 0:12</span></div>
+          <div class="hud-foot">SIMULATED HUD · NOT GAMEPLAY FOOTAGE</div>
+        </aside>
+      </div>
+      <a class="hero-scroll" href="#loop" aria-label="Scroll to the loop">
+        <span>SCROLL TO DEPLOY</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <section class="stats-band" aria-label="Key numbers">
+      <div class="container stats-grid">
+        <div class="stat"><strong data-count="3">3</strong><span>players</span></div>
+        <div class="stat"><strong data-count="80">80</strong><span>arena props</span></div>
+        <div class="stat"><strong data-count="5">5</strong><span>weapon tiers</span></div>
+        <div class="stat"><strong data-count="3">3</strong><span>yard events</span></div>
+        <div class="stat"><strong data-count="15">15</strong><span>eliminations to win</span></div>
+        <div class="stat"><strong data-count="480" data-suffix="s">480s</strong><span>match cap</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="loop">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">01 / THE LOOP</p>
+          <h2>Kill. Reload. <em>Climb.</em></h2>
+          <p class="section-lede">The whole mode is one loop. A kill is not just a point — it is your reset button. No healing items, no loot, no downtime.</p>
+        </div>
+        <div class="loop-grid">
+          <article class="loop-card glass spot reveal">
+            <div class="loop-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg>
+            </div>
+            <span class="loop-index">01</span>
+            <h3>Eliminate</h3>
+            <p>Win the fight. The score moves. The clock does not stop. First blood, match point and revenge all hit the HUD.</p>
+            <span class="loop-tag">+1 ELIMINATION</span>
+          </article>
+          <article class="loop-card glass spot reveal">
+            <div class="loop-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M38 8v8h-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 16v8l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <span class="loop-index">02</span>
+            <h3>Reload</h3>
+            <p>Full health. Full shield. A fresh copy of your current-tier weapon. The old gun is removed first, so the reset is clean.</p>
+            <span class="loop-tag">FULL RESET</span>
+          </article>
+          <article class="loop-card glass spot reveal">
+            <div class="loop-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V28h8v-8h8v-8h8v-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 4h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="loop-index">03</span>
+            <h3>Climb</h3>
+            <p>Every three eliminations unlocks the next tier. At twelve kills, the Legendary Pump. The ladder is the only progression.</p>
+            <span class="loop-tag">TIER 5 AT 12 KILLS</span>
+          </article>
+        </div>
+        <div class="loop-rail reveal" aria-hidden="true">
+          <span>KILL</span><i></i><span>RELOAD</span><i></i><span>CLIMB</span><i></i><span>REPEAT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="arsenal">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">02 / THE ARSENAL</p>
+          <h2>Five tiers. <em>One ladder.</em></h2>
+          <p class="section-lede">Everyone starts on the same pistol. Kills move you up. There is no loadout menu, no rarity roll, no luck — only the next elimination.</p>
+        </div>
+
+        <div class="arsenal-layout">
+          <div class="loadout glass spot reveal">
+            <div class="loadout-top">
+              <span class="mono-label">CURRENT LOADOUT</span>
+              <span class="loadout-kills"><strong id="loadoutKills">0</strong> / 15 KILLS</span>
+            </div>
+            <div class="loadout-tierline">
+              <span class="loadout-tier" id="loadoutTier">TIER 1 / 5</span>
+              <span class="loadout-rarity" id="loadoutRarity">COMMON</span>
+            </div>
+            <h3 class="loadout-gun" id="loadoutGun">Pistol</h3>
+            <p class="loadout-next" id="loadoutNext">Next unlock: Uncommon SMG at 3 kills.</p>
+            <div class="loadout-progress" aria-hidden="true">
+              <span class="loadout-fill" id="loadoutFill"></span>
+              <i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i>
+            </div>
+            <div class="loadout-scale" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span></div>
+            <label class="range-label" for="killRange">Drag to simulate eliminations</label>
+            <input class="range" id="killRange" type="range" min="0" max="15" step="1" value="0" aria-label="Simulated elimination count">
+            <p class="loadout-note">Catch-up: more than 6 kills behind the leader, you spawn with the gun for 6 behind. Your score does not change.</p>
+          </div>
+
+          <div class="tier-list">
+            <article class="tier-card rarity-common reveal" data-tier="1" data-kills="0" data-gun="Pistol" data-rarity="Common" data-color="#b8c4d6" data-next="Uncommon SMG at 3 kills">
+              <div class="tier-card-top"><span class="tier-num">01</span><span class="tier-rarity">COMMON</span><span class="tier-kills">0 KILLS</span></div>
+              <div class="tier-card-main">
+                <svg class="weapon" viewBox="0 0 64 28" aria-hidden="true"><path d="M6 9h26v7h-8l-3 8h-7l2-8H6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 16v4" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Pistol</h3>
+              </div>
+              <p class="tier-item">WID_Pistol_SemiAuto_Athena_C_Ore_T02</p>
+            </article>
+            <article class="tier-card rarity-uncommon reveal" data-tier="2" data-kills="3" data-gun="SMG" data-rarity="Uncommon" data-color="#4be08a" data-next="Rare Tactical Shotgun at 6 kills">
+              <div class="tier-card-top"><span class="tier-num">02</span><span class="tier-rarity">UNCOMMON</span><span class="tier-kills">3 KILLS</span></div>
+              <div class="tier-card-main">
+                <svg class="weapon" viewBox="0 0 64 28" aria-hidden="true"><path d="M8 8h34v8h-9l-3 7h-8l2-7H8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 16v7" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>SMG</h3>
+              </div>
+              <p class="tier-item">WID_SMG_Compact_Athena_UC</p>
+            </article>
+            <article class="tier-card rarity-rare reveal" data-tier="3" data-kills="6" data-gun="Tactical Shotgun" data-rarity="Rare" data-color="#4aa8ff" data-next="Epic Assault Rifle at 9 kills">
+              <div class="tier-card-top"><span class="tier-num">03</span><span class="tier-rarity">RARE</span><span class="tier-kills">6 KILLS</span></div>
+              <div class="tier-card-main">
+                <svg class="weapon" viewBox="0 0 64 28" aria-hidden="true"><path d="M4 10h44v5h-10l-2 5h-8l2-5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 15v5" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Tactical Shotgun</h3>
+              </div>
+              <p class="tier-item">WID_Shotgun_SemiAuto_Athena_R_Ore_T03</p>
+            </article>
+            <article class="tier-card rarity-epic reveal" data-tier="4" data-kills="9" data-gun="Assault Rifle" data-rarity="Epic" data-color="#b06bff" data-next="Legendary Pump Shotgun at 12 kills">
+              <div class="tier-card-top"><span class="tier-num">04</span><span class="tier-rarity">EPIC</span><span class="tier-kills">9 KILLS</span></div>
+              <div class="tier-card-main">
+                <svg class="weapon" viewBox="0 0 64 28" aria-hidden="true"><path d="M4 10h48v5h-9l-2 5h-8l2-5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="22" y="5" width="12" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Assault Rifle</h3>
+              </div>
+              <p class="tier-item">WID_Assault_Auto_Athena_VR_Ore_T03</p>
+            </article>
+            <article class="tier-card rarity-legendary reveal" data-tier="5" data-kills="12" data-gun="Pump Shotgun" data-rarity="Legendary" data-color="#ffb84d" data-next="Max tier — one kill from victory">
+              <div class="tier-card-top"><span class="tier-num">05</span><span class="tier-rarity">LEGENDARY</span><span class="tier-kills">12 KILLS</span></div>
+              <div class="tier-card-main">
+                <svg class="weapon" viewBox="0 0 64 28" aria-hidden="true"><path d="M4 10h46v5h-12l-2 5h-8l2-5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 15v5M30 15v5" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h3>Pump Shotgun</h3>
+              </div>
+              <p class="tier-item">WID_Shotgun_Heavy_Athena_SR</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">03 / YARD EVENTS</p>
+          <h2>The yard changes <em>the rules.</em></h2>
+          <p class="section-lede">One random event at 45 seconds, then one every 75 seconds after the last one ends. Three events in the pool. A three-second warning hits the HUD first.</p>
+        </div>
+        <div class="event-grid">
+          <article class="event-card glass spot reveal">
+            <div class="event-glyph event-glyph-gold" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M13.6 13.6l7 7M43.4 43.4l7 7M50.4 13.6l-7 7M20.6 43.4l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div class="event-top"><span class="event-tag">EVENT 01</span><span class="event-duration">20 SECONDS</span></div>
+            <h3>Golden Gun</h3>
+            <p>Everyone gets the top gun. For twenty seconds, the ladder does not matter — the whole yard is on the same weapon.</p>
+            <p class="event-quote">“GOLDEN GUN — EVERYONE GETS THE TOP GUN”</p>
+          </article>
+          <article class="event-card glass spot reveal">
+            <div class="event-glyph event-glyph-cyan" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M22 24l10 8-10 8M34 24l10 8-10 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="event-top"><span class="event-tag">EVENT 02</span><span class="event-duration">30 SECONDS</span></div>
+            <h3>Double Reload</h3>
+            <p>Every kill counts twice. The scoreboard moves fast, the ladder jumps, and a quiet match can turn in one fight.</p>
+            <p class="event-quote">“DOUBLE RELOAD — EVERY KILL COUNTS 2”</p>
+          </article>
+          <article class="event-card glass spot reveal">
+            <div class="event-glyph event-glyph-hot" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M32 5 55 19v26L32 59 9 45V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M32 18v6M32 40v6M18 32h6M40 32h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div class="event-top"><span class="event-tag">EVENT 03</span><span class="event-duration">25 SECONDS</span></div>
+            <h3>Hot Zone</h3>
+            <p>The center platform becomes the only place that matters. Every elimination scored from the high ground counts twice for twenty-five seconds.</p>
+            <p class="event-quote">“HOT ZONE — PLATFORM KILLS COUNT 2”</p>
+          </article>
+        </div>
+        <div class="cadence reveal">
+          <div class="cadence-node"><span class="cadence-time">0:00</span><span class="cadence-label">Match start</span></div>
+          <div class="cadence-line"><i></i></div>
+          <div class="cadence-node"><span class="cadence-time">0:42</span><span class="cadence-label">First event warning</span></div>
+          <div class="cadence-line"><i></i></div>
+          <div class="cadence-node"><span class="cadence-time">0:45</span><span class="cadence-label">Event starts</span></div>
+          <div class="cadence-line"><i></i></div>
+          <div class="cadence-node"><span class="cadence-time">+75s</span><span class="cadence-label">Next event, after the last ends</span></div>
+        </div>
+        <p class="fineprint reveal">Three events in the pool today: Golden Gun, Double Reload and Hot Zone. Events can be turned off in the Details panel with <code>EventsEnabled</code>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="yard">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">04 / THE ARENA</p>
+          <h2>Shatter <em>Yard.</em></h2>
+          <p class="section-lede">A 51-metre octagon cut into three equal lanes. It builds itself at match start from one 80-row table in Verse — no hand-placed arena props.</p>
+        </div>
+
+        <div class="yard-layout">
+          <div class="map-shell glass reveal">
+            <div class="map-toolbar">
+              <div>
+                <span class="mono-label">PLAN VIEW</span>
+                <span class="map-source">generated from <code>rr_arena.verse</code></span>
+              </div>
+              <button class="map-reset" id="mapReset" type="button">Show all</button>
+            </div>
+            <div class="map-chips" role="group" aria-label="Map layers">
+              <button class="chip is-on" type="button" data-layer="walls" aria-pressed="true"><i class="swatch swatch-wall"></i>Walls <b>40</b></button>
+              <button class="chip is-on" type="button" data-layer="platform" aria-pressed="true"><i class="swatch swatch-platform"></i>Platform <b>9</b></button>
+              <button class="chip is-on" type="button" data-layer="ramps" aria-pressed="true"><i class="swatch swatch-ramp"></i>Ramps <b>4</b></button>
+              <button class="chip is-on" type="button" data-layer="cover" aria-pressed="true"><i class="swatch swatch-cover"></i>Cover <b>9</b></button>
+              <button class="chip is-on" type="button" data-layer="edge" aria-pressed="true"><i class="swatch swatch-edge"></i>Edge <b>6</b></button>
+              <button class="chip is-on" type="button" data-layer="lanes" aria-pressed="true"><i class="swatch swatch-lane"></i>Lanes <b>6</b></button>
+              <button class="chip is-on" type="button" data-layer="towers" aria-pressed="true"><i class="swatch swatch-tower"></i>Towers <b>3</b></button>
+              <button class="chip is-on" type="button" data-layer="spawns" aria-pressed="true"><i class="swatch swatch-spawn"></i>Spawns <b>9</b></button>
+            </div>
+            <div class="map-wrap" id="mapWrap">
+              <div id="arenaMap" class="arena-map" aria-label="Interactive top-down plan of Shatter Yard">
+                <noscript><img src="/arena-map.svg" alt="Top-down plan of Shatter Yard" width="1200" height="1200"></noscript>
+              </div>
+              <div class="map-tooltip" id="mapTooltip" hidden></div>
+            </div>
+            <div class="map-foot">
+              <span>Hover or tap a prop for details. Swipe to pan on small screens.</span>
+              <span class="map-scale">PLAN VIEW · 10 M SCALE</span>
+            </div>
+          </div>
+
+          <aside class="yard-facts">
+            <div class="fact-block glass reveal">
+              <span class="mono-label">GEOMETRY</span>
+              <dl class="fact-list">
+                <div><dt>Across</dt><dd>51 m octagon</dd></div>
+                <div><dt>Wall ring</dt><dd>40 containers · 2.93 m tall</dd></div>
+                <div><dt>Platform</dt><dd>+120 cm · 12.1 m across</dd></div>
+                <div><dt>Decks</dt><dd>3 · 1900 cm out · 120° apart</dd></div>
+                <div><dt>Cover ring</dt><dd>9 · 1250 cm out</dd></div>
+                <div><dt>Edge cover</dt><dd>6 · 2100 cm out</dd></div>
+                <div><dt>Towers</dt><dd>3 · 1650 cm out · 7.7 m tall</dd></div>
+                <div><dt>Lane guides</dt><dd>6 · 512 cm plates</dd></div>
+                <div><dt>Total props</dt><dd>80 · one placement table</dd></div>
+              </dl>
+            </div>
+            <div class="routes reveal">
+              <span class="mono-label">THREE ROUTES</span>
+              <article class="route"><span class="route-height">+120 CM</span><h3>High</h3><p>Take a ramp to the center platform. Best view, open from four sides. Get a kill, drop off.</p></article>
+              <article class="route"><span class="route-height">GROUND</span><h3>Mid</h3><p>Trade around the cover ring. Two containers flank each lane mouth. Move before the third shot.</p></article>
+              <article class="route"><span class="route-height">GROUND</span><h3>Low</h3><p>Run the outer band between cover and wall. Edge cover makes it the flank route.</p></article>
+            </div>
+            <p class="yard-note reveal">The wall ring is sealed: five containers per side overlap at every joint. The north deck lines up with the north ramp; the other two decks are 30° off, so follow the red lane guides to the west and east ramps.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">05 / MATCH FLOW</p>
+          <h2>Eight minutes. <em>One winner.</em></h2>
+          <p class="section-lede">The clock is the pressure. Events break the rhythm. Overtime decides a tie. Then the recap and a rematch.</p>
+        </div>
+
+        <div class="flow-layout">
+          <ol class="timeline">
+            <li class="timeline-item reveal">
+              <span class="timeline-time">0:00</span>
+              <div class="timeline-body"><h3>Spawn</h3><p>Full health and shield, Common Pistol, two seconds of protection. The board shows <code>TO 15</code>.</p></div>
+            </li>
+            <li class="timeline-item reveal">
+              <span class="timeline-time">0:45</span>
+              <div class="timeline-body"><h3>First Yard Event</h3><p><code>YARD EVENT INCOMING</code> shows for three seconds, then Golden Gun, Double Reload or HOT ZONE starts.</p></div>
+            </li>
+            <li class="timeline-item reveal">
+              <span class="timeline-time">1:45+</span>
+              <div class="timeline-body"><h3>Events repeat</h3><p>One event every 75 seconds after the previous one ends. The pool is random.</p></div>
+            </li>
+            <li class="timeline-item reveal">
+              <span class="timeline-time">7:00</span>
+              <div class="timeline-body"><h3>One minute left</h3><p><code>ONE MINUTE LEFT</code> hits the center banner. The board keeps updating on every kill.</p></div>
+            </li>
+            <li class="timeline-item reveal">
+              <span class="timeline-time">7:30</span>
+              <div class="timeline-body"><h3>Thirty seconds</h3><p><code>30 SECONDS LEFT</code>, then <code>10 SECONDS LEFT</code> at 7:50.</p></div>
+            </li>
+            <li class="timeline-item reveal">
+              <span class="timeline-time">8:00</span>
+              <div class="timeline-body"><h3>Time up</h3><p>A unique leader wins. A tie goes to overtime: the next elimination wins. If nobody scores for two minutes, the top score wins. A still-tied match is a draw.</p></div>
+            </li>
+            <li class="timeline-item reveal">
+              <span class="timeline-time">8:02</span>
+              <div class="timeline-body"><h3>Recap</h3><p>Per-player score, best streak, revenge count and tier reached. The winner banner still shows the match best streak.</p></div>
+            </li>
+            <li class="timeline-item timeline-item-accent reveal">
+              <span class="timeline-time">8:05</span>
+              <div class="timeline-body"><h3>Rematch</h3><p><code>REMATCH IN 3s</code> shows; at 8:08 the scores and timer reset in the same lobby. The career line shows 6 seconds into the new match and stays for the session.</p></div>
+            </li>
+            <li class="timeline-item timeline-item-accent reveal">
+              <span class="timeline-time">ANY</span>
+              <div class="timeline-body"><h3>Last standing</h3><p>If a match with two or more players drops to one, the remaining player wins.</p></div>
+            </li>
+          </ol>
+
+          <div class="callouts">
+            <span class="mono-label reveal">HUD CALLOUTS</span>
+            <div class="callout-grid">
+              <span class="callout reveal"><b>FIRST BLOOD</b> first elimination</span>
+              <span class="callout reveal"><b>MATCH POINT</b> one kill from victory</span>
+              <span class="callout reveal"><b>REVENGE</b> kill your last killer</span>
+              <span class="callout reveal"><b>ON FIRE</b> 3+ kills in a row</span>
+              <span class="callout reveal"><b>CATCH-UP</b> six behind the leader</span>
+              <span class="callout reveal"><b>WINNER</b> score + best streak</span>
+              <span class="callout reveal"><b>HOT ZONE</b> platform kills count 2</span>
+              <span class="callout reveal"><b>LEADER</b> new top score</span>
+              <span class="callout reveal"><b>5 SECONDS</b> event countdown</span>
+              <span class="callout reveal"><b>RECAP</b> score, streak, tier</span>
+            </div>
+            <div class="fair-grid">
+              <article class="fair-card glass reveal"><h3>Equal starts</h3><p>Three decks at 1900 cm, exactly 120° apart. No player starts closer to the high ground.</p></article>
+              <article class="fair-card glass reveal"><h3>Catch-up</h3><p>More than six kills behind the leader, you spawn with the gun for six behind. Your score does not change.</p></article>
+              <article class="fair-card glass reveal"><h3>Spawn safety</h3><p>Three-second respawn, two-second protection, random pads, and a six-second force-spawn safety net.</p></article>
+              <article class="fair-card glass reveal"><h3>Clean fights</h3><p>No building, no harvesting, no fall damage, no item drops. Eliminated players leave nothing to loot.</p></article>
+            </div>
+            <article class="lab-card glass reveal">
+              <div class="lab-top"><span class="mono-label">SOLO LAB</span><span class="lab-tag">PRACTICE MODE</span></div>
+              <h3>Warm up without a lobby.</h3>
+              <p>Set <code>PracticeMode</code> and <code>PracticeTier</code> on the game manager. No timer, no events, no win condition: just the yard and your chosen gun. A lone tester can start immediately; no lobby wait. Add a Guard Spawner for targets in UEFN.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="tech">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">06 / UNDER THE HOOD</p>
+          <h2>One table. <em>Two devices.</em></h2>
+          <p class="section-lede">The arena is code. The game manager is code. The repo is ready; the UEFN compile is the next gate.</p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-left">
+            <div class="arch-grid">
+              <article class="arch-card glass reveal">
+                <span class="mono-label">DEVICE 01</span>
+                <h3>rr_arena_device</h3>
+                <p>Builds Shatter Yard at match start. 80 rows, eight part types, one loop. Z tuning lives in the Details panel.</p>
+                <ul class="arch-list"><li>40 wall · 9 platform · 4 ramp</li><li>3 deck · 9 cover · 6 edge · 3 tower</li><li>6 lane guide · logs <code>80/80 props placed</code></li></ul>
+              </article>
+              <article class="arch-card glass reveal">
+                <span class="mono-label">DEVICE 02</span>
+                <h3>reload_rumble_device</h3>
+                <p>Owns the loop: score, tiers, catch-up, events, overtime, HUD, timer, recap, rematch and practice mode.</p>
+                <ul class="arch-list"><li>6 spawners · 5 granters · 1 remover</li><li>2 HUDs · 1 timer · 1 end game</li><li>One state machine · 18 tunables</li></ul>
+              </article>
+            </div>
+
+            <div class="code-card glass reveal">
+              <div class="code-top"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono-label">rr_arena.verse</span><button class="copy-btn" id="copyCode" type="button">Copy</button></div>
+              <pre class="code"><code><span class="c-comment"># one row = one prop</span>
+<span class="c-fn">placement</span>{Part := arena_part.Wall, X := <span class="c-num">2587.0</span>, Y := <span class="c-num">-1040.0</span>, Yaw := <span class="c-num">90.0</span>}
+<span class="c-fn">placement</span>{Part := arena_part.LaneGuide, X := <span class="c-num">-1513.0</span>, Y := <span class="c-num">-968.0</span>}
+
+<span class="c-comment"># one loop = the whole course</span>
+<span class="c-kw">for</span> (Row : Placements()):
+    Place(PartAsset(Row.Part), Origin, Offset, PartYaw(Row.Part, Row.Yaw), Row.Pitch)</code></pre>
+            </div>
+
+            <details class="tunables glass reveal">
+              <summary><span class="mono-label">TUNABLES</span><span>18 fields on the Details panel</span></summary>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Field</th><th>Default</th><th>Effect</th></tr></thead>
+                  <tbody>
+                    <tr><td>EliminationsToWin</td><td>15</td><td>Kills to win</td></tr>
+                    <tr><td>MatchLengthSeconds</td><td>480</td><td>Match cap</td></tr>
+                    <tr><td>SpawnProtectionSeconds</td><td>2.0</td><td>Invulnerable after spawn</td></tr>
+                    <tr><td>Tier2Kills</td><td>3</td><td>Kills for tier 2</td></tr>
+                    <tr><td>Tier3Kills</td><td>6</td><td>Kills for tier 3</td></tr>
+                    <tr><td>Tier4Kills</td><td>9</td><td>Kills for tier 4</td></tr>
+                    <tr><td>Tier5Kills</td><td>12</td><td>Kills for tier 5</td></tr>
+                    <tr><td>CatchUpKills</td><td>6</td><td>Kills behind the leader; 0 = off</td></tr>
+                    <tr><td>EventsEnabled</td><td>true</td><td>Yard Events on or off</td></tr>
+                    <tr><td>FirstEventSeconds</td><td>45</td><td>Time to the first event</td></tr>
+                    <tr><td>EventGapSeconds</td><td>75</td><td>Time between events</td></tr>
+                    <tr><td>GoldenGunSeconds</td><td>20</td><td>Length of Golden Gun</td></tr>
+                    <tr><td>DoubleReloadSeconds</td><td>30</td><td>Length of Double Reload</td></tr>
+                    <tr><td>HotZoneSeconds</td><td>25</td><td>Length of Hot Zone</td></tr>
+                    <tr><td>PracticeMode</td><td>false</td><td>Solo Lab: no timer, no events</td></tr>
+                    <tr><td>PracticeTier</td><td>4</td><td>Solo Lab gun tier (0-4)</td></tr>
+                    <tr><td>RematchEnabled</td><td>true</td><td>Reset the lobby after the recap</td></tr>
+                    <tr><td>RematchDelaySeconds</td><td>8</td><td>Time from recap to rematch</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <div class="tech-right">
+            <div class="terminal glass reveal">
+              <div class="terminal-top"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono-label">LAST LIVE BUILD + REPO 1.1</span><span class="terminal-state is-warn"><i></i> COMPILE PENDING</span></div>
+              <div class="terminal-body">
+                <p class="t-out t-dim">LAST LIVE BUILD · 74/74 · SOLO SESSION</p>
+                <p><span class="t-prompt">$</span> bun tools/uefn_mcp.js build</p>
+                <p class="t-out">BuildAll: []</p>
+                <p><span class="t-prompt">$</span> bun tools/uefn_mcp.js validate</p>
+                <p class="t-out">2 checked · 2 valid · 0 invalid · 1 known warning</p>
+                <p><span class="t-prompt">$</span> bun tools/uefn_mcp.js verse</p>
+                <p class="t-out t-good">RR ARENA: 74/74 props placed. Course ready.</p>
+                <p class="t-out">RR ARENA: table: 40 wall, 9 platform, 4 ramp.</p>
+                <p class="t-out">RR ARENA: table: 3 deck, 9 cover, 6 edge, 3 tower.</p>
+                <p class="t-out t-good">RELOAD RUMBLE started. First to 15 eliminations.</p>
+                <p class="t-out t-dim">REPO 1.1 · 80 rows · 6 lane guides</p>
+                <p class="t-out t-warn">UEFN MCP OFFLINE · COMPILE PENDING</p>
+              </div>
+              <div class="terminal-foot">
+                <span class="pill pill-good">REPO CHECKS PASS</span>
+                <span class="pill pill-warn">UEFN COMPILE PENDING</span>
+                <span class="pill pill-warn">3-PLAYER TEST PENDING</span>
+                <span class="pill pill-good">LAST LIVE 74/74</span>
+              </div>
+            </div>
+
+            <div class="check-card glass reveal">
+              <span class="mono-label">LAST LIVE BUILD · 74/74</span>
+              <ul class="check-list">
+                <li>Spawn on a deck, facing the center, full health and shield</li>
+                <li>10 m walk from the deck onto the floor</li>
+                <li><code>YARD EVENT INCOMING</code>, <code>DOUBLE RELOAD</code>, <code>GOLDEN GUN</code>, <code>EVENT OVER</code></li>
+                <li><code>ONE MINUTE LEFT</code>, <code>30 SECONDS LEFT</code>, <code>10 SECONDS LEFT</code></li>
+                <li><code>TIME UP DRAW</code>, match ends and returns to <code>CanStart</code></li>
+                <li>Ramp climb Z 85 → 205; north deck straight walk Z 112.8 → 205.2</li>
+              </ul>
+              <span class="mono-label pending-label">REPO 1.1 · NOT YET COMPILED</span>
+              <ul class="check-list check-list-pending">
+                <li>HOT ZONE, recap/rematch, Solo Lab, career stats</li>
+                <li>80-prop table and six lane guides</li>
+                <li>Onboarding banner, leader cue, 5-second event warning</li>
+              </ul>
+              <span class="mono-label pending-label">STILL PENDING</span>
+              <ul class="check-list check-list-pending">
+                <li>3-player match: kills, respawn, loadout swap, catch-up, revenge, streak, overtime, late join</li>
+              </ul>
+              <p class="fineprint">The last live build was 74/74. The repo now has 80 props and the 1.1 features; the UEFN MCP is offline, so the new Verse is not compiled. The UEFN 44.00 <code>@editable</code> warning is a known editor bug.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">07 / DELIVERY</p>
+          <h2>Delivered. <em>Pending live.</em></h2>
+          <p class="section-lede">All ten follow-ups have repo work or a ready checklist. The UEFN compile, the 3-player acceptance match and the Epic publish are the remaining live gates.</p>
+        </div>
+        <ol class="roadmap-list">
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">01</span>
+            <div class="roadmap-body"><h3>Run the 3-player acceptance match</h3><p>The checklist is ready in <code>docs/PLAYTEST.md</code>: kills, respawn, loadout swaps at 3 / 6 / 9 / 12, catch-up, revenge, streak, events, overtime, win-vs-draw and late join. The match itself is still pending; no second client is available.</p></div>
+            <span class="roadmap-tag tag-pending">PENDING LIVE</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">02</span>
+            <div class="roadmap-body"><h3>Ship the publish pack and island code</h3><p>Thumbnail, island copy, a 30–60 second trailer script and the Epic checklist are in <code>publish/</code> and <code>docs/PUBLISH_PACK.md</code>. The Epic creator publish and the island code are pending.</p></div>
+            <span class="roadmap-tag tag-docs">PACK READY</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">03</span>
+            <div class="roadmap-body"><h3>Build a Solo Lab practice mode</h3><p><code>PracticeMode</code> and <code>PracticeTier</code> are in the game manager: no timer, no events, no win condition, chosen gun. A lone tester can start immediately; no lobby wait. AI targets need a Guard Spawner placed in UEFN.</p></div>
+            <span class="roadmap-tag tag-pending">TARGETS PENDING</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">04</span>
+            <div class="roadmap-body"><h3>Game-feel pass</h3><p>Low-health cue, leader banner, event 5-second warning, ramp hint and the kill banner's tier and gun text. A leader aura, platform glow and a dedicated kill sound remain art tasks.</p></div>
+            <span class="roadmap-tag tag-pending">ART TASKS PENDING</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">05</span>
+            <div class="roadmap-body"><h3>Add a third Yard Event</h3><p><strong>HOT ZONE</strong>: platform kills count 2 for 25 seconds, with a 5-second warning. The pool is now Golden Gun, Double Reload and Hot Zone.</p></div>
+            <span class="roadmap-tag tag-done">REPO DONE</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">06</span>
+            <div class="roadmap-body"><h3>Post-match recap + instant rematch</h3><p>Per-player score, best streak, revenge count and tier reached, then a same-lobby rematch after 8 seconds. Career stats stay for the session.</p></div>
+            <span class="roadmap-tag tag-done">REPO DONE</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">07</span>
+            <div class="roadmap-body"><h3>Fix deck-to-ramp alignment</h3><p>Six lane-guide plates connect the south-west and north-west decks to the west and east ramps. The live pad-yaw option is documented in <code>docs/ARENA_ALIGNMENT.md</code>.</p></div>
+            <span class="roadmap-tag tag-done">REPO DONE</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">08</span>
+            <div class="roadmap-body"><h3>Career stats and a local leaderboard</h3><p>Session wins, kills and best streak in the career line. Persistence across sessions needs a backend, so the board is session-local today.</p></div>
+            <span class="roadmap-tag tag-pending">SESSION ONLY</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">09</span>
+            <div class="roadmap-body"><h3>One-command smoke test + generated map</h3><p><code>bun tools/smoke.js --dry-run</code> checks the repo without UEFN. The plan SVG and this site's map are generated from the 80-row table. The live smoke mode waits for the UEFN MCP.</p></div>
+            <span class="roadmap-tag tag-done">REPO DONE</span>
+          </li>
+          <li class="roadmap-item reveal">
+            <span class="roadmap-rank">10</span>
+            <div class="roadmap-body"><h3>Onboarding and accessibility polish</h3><p>Three-rule start banner, ramp hint, low-health cue, colorblind-safe tier text and <code>docs/ONBOARDING.md</code>. New players get the loop in one screen.</p></div>
+            <span class="roadmap-tag tag-docs">DOCS DONE</span>
+          </li>
+        </ol>
+        <p class="fineprint reveal">Repo done means the code or docs are in the tree. The new Verse is not compiled; the last live build was 74/74. The 3-player match and the Epic publish are still pending.</p>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta glass reveal">
+          <div>
+            <p class="kicker">THE REPO IS READY</p>
+            <h2>The next match <em>is the test.</em></h2>
+            <p>Three players. Fifteen eliminations. One loop. The 1.1 code is in the repo; the UEFN compile and the 3-player match are the next gates.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#tech">Read the build notes</a>
+            <a class="btn btn-ghost" href="https://github.com/Bindles/ReloadRumble" target="_blank" rel="noopener">GitHub repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="ReloadRumble home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 8v16M8 16h16" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
+          <span class="brand-word">RELOAD<span>RUMBLE</span></span>
+        </a>
+        <p>A 3-player free-for-all for UEFN. Every kill reloads you.</p>
+        <p class="footer-small">Shatter Yard · 80 props · 51 m octagon</p>
+      </div>
+      <div class="footer-col">
+        <span class="mono-label">EXPLORE</span>
+        <a href="#loop">The loop</a>
+        <a href="#arsenal">The arsenal</a>
+        <a href="#events">Yard events</a>
+        <a href="#yard">The arena</a>
+        <a href="#flow">Match flow</a>
+      </div>
+      <div class="footer-col">
+        <span class="mono-label">BUILD</span>
+        <span>UEFN 44.00 · Verse</span>
+        <span>Repo 1.1 · 80 rows</span>
+        <span>Last live 74/74</span>
+        <span>2 valid · 0 invalid</span>
+        <span class="footer-status is-warn"><i></i> COMPILE PENDING</span>
+      </div>
+      <div class="footer-col">
+        <span class="mono-label">NEXT</span>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#tech">Build notes</a>
+        <a href="https://github.com/Bindles/ReloadRumble" target="_blank" rel="noopener">GitHub repo</a>
+        <span class="footer-small">3-player match pending</span>
+        <span class="footer-small">Epic publish pending</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> ReloadRumble · Shatter Yard</span>
+      <span>Built in UEFN Verse · Not affiliated with Epic Games · Simulated HUD is illustrative</span>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

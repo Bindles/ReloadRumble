@@ -1,10 +1,108 @@
-# RELOAD RUMBLE - 1v1v1 (UEFN)
+# RELOAD RUMBLE
 
-A complete 1v1v1 game kit for Fortnite with UEFN: full Verse game logic, a map course that builds itself, exact device setup and a publish checklist.
+**A 3-player free-for-all for UEFN. Every kill reloads you.**
 
-The map is **Shatter Yard**: a 51 m octagon yard cut into 3 equal lanes. The device `rr_arena_device` builds it when the match starts, so you place no arena props by hand. The live map is already built and wired (see below).
+[Live site](https://reloadrumble-ky4zxb.freebuff.site) · [Shatter Yard plan](assets/map_course.svg) · [Design spec](docs/LEVEL_DESIGN_SPEC.md) · [Handoff](HANDOFF.md)
 
-## Live project (current state)
+Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
+
+> **Repo 1.1 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props and the 1.1 features. The UEFN MCP is offline, so the new code is not compiled or live yet. The 3-player match is still pending.
+
+![Top-down plan of Shatter Yard](assets/map_course.svg)
+
+## Why it is fun
+
+- **Every kill is a reset.** Full health, full shield and a fresh copy of your current-tier weapon. No healing items, no loot, no downtime.
+- **The ladder is the story.** A new gun every three eliminations: pistol, SMG, tactical shotgun, assault rifle, pump. At 12 kills you are one tier from the top.
+- **The yard changes the rules.** Golden Gun gives everyone the top gun for 20 seconds. Double Reload makes every kill count twice for 30 seconds. HOT ZONE makes platform kills count twice for 25 seconds.
+- **Three equal lanes, with a path.** Three decks at 1900 cm, exactly 120° apart. A raised center platform with four ramps. Six lane-guide plates paint a red path from the two off-axis decks to the nearest ramp, and a `RAMP AHEAD` banner points to it. Cover on a ring, edge cover near the wall, and three towers that break the sightlines.
+- **The match has a second act.** A per-player recap shows the score, best streak, revenges and max tier. With `RematchEnabled`, the same session resets and starts again after 8 seconds.
+- **Practice without a lobby.** Solo Lab turns off the timer and events and grants a chosen tier, so one tester can warm up. A lone tester can start immediately; AI targets need a live Guard Spawner.
+- **Fast matches.** First to 15 or eight minutes. A tie goes to overtime: the next elimination wins.
+
+## The loop
+
+| Step | What happens |
+| --- | --- |
+| **Eliminate** | The score moves. First blood, match point and revenge hit the HUD. |
+| **Reload** | Full health and shield. The old gun is removed, then a fresh copy of your current-tier weapon is granted. |
+| **Climb** | Tier 2 at 3 kills, tier 3 at 6, tier 4 at 9, tier 5 at 12. |
+| **Repeat** | The next fight starts with a clean reset. |
+| **Recap** | The match ends with a per-player recap: score, best streak, revenges and max tier. |
+| **Rematch** | The same session resets scores and the timer after 8 seconds. |
+
+## Mode at a glance
+
+| Rule | Value |
+| --- | --- |
+| Players | 3, free for all (3 teams of 1) |
+| Win condition | First to **15 eliminations** |
+| Match cap | **480 seconds** (8:00) |
+| Respawn | 3 seconds, random spawn pad |
+| Spawn protection | 2 seconds |
+| Weapon ladder | 5 tiers |
+| Yard Events | 3 (Golden Gun, Double Reload, HOT ZONE), first at 45 s, then 75 s after the last ends |
+| Overtime | Tie at time up: next elimination wins; 2 minutes without a score: top score wins; still tied: draw |
+| Last standing | If a match with 2+ players drops to 1, the remaining player wins |
+| Catch-up | More than 6 kills behind the leader: spawn with the gun for 6 behind; score unchanged |
+| Solo Lab | `PracticeMode`: no timer, no events, chosen tier; a lone tester starts immediately; AI targets need a live Guard Spawner |
+| Rematch | Same session, 8 s after the recap; the island does not reload |
+| Career | Session wins, kills and best streak; no persistence |
+| Lane guides | 6 plates from the SW/NW decks to the west/east ramps |
+| Build / harvest / fall damage | Off |
+
+## Weapon ladder
+
+| Tier | Kills | Weapon | Rarity | Item definition |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | Pistol | Common | `WID_Pistol_SemiAuto_Athena_C_Ore_T02` |
+| 2 | 3 | SMG | Uncommon | `WID_SMG_Compact_Athena_UC` |
+| 3 | 6 | Tactical Shotgun | Rare | `WID_Shotgun_SemiAuto_Athena_R_Ore_T03` |
+| 4 | 9 | Assault Rifle | Epic | `WID_Assault_Auto_Athena_VR_Ore_T03` |
+| 5 | 12 | Pump Shotgun | Legendary | `WID_Shotgun_Heavy_Athena_SR` |
+
+## Yard events
+
+| Event | Length | Effect | Banner |
+| --- | --- | --- | --- |
+| Golden Gun | 20 s | Everyone gets the top gun | `GOLDEN GUN — EVERYONE GETS THE TOP GUN` |
+| Double Reload | 30 s | Every kill counts 2 | `DOUBLE RELOAD — EVERY KILL COUNTS 2` |
+| HOT ZONE | 25 s | Kills on the center platform count 2 | `HOT ZONE — PLATFORM KILLS COUNT 2` |
+
+The first event starts at 45 seconds. After an event ends, the next one starts 75 seconds later. One of the three events is chosen at random. A `YARD EVENT INCOMING` warning shows for 3 seconds first, and a `5 SECONDS` warning shows before the event ends. Events can be turned off with `EventsEnabled`. The 1.1 code is compile pending; the last live build had two events.
+
+## Shatter Yard
+
+| Part | Count | Where |
+| --- | --- | --- |
+| Wall ring | 40 | 8 sides × 5 shipping containers, 2587 cm midpoint radius, 2.93 m tall |
+| Center platform | 9 | 3 × 3 solid barn-roof plates, +120 cm, 12.1 m across |
+| Ramps | 4 | One on each platform edge, at 0°, 90°, 180° and 270° |
+| Spawn decks | 3 | 1900 cm out, at 90°, 210° and 330° |
+| Cover ring | 9 | 1250 cm out, with the four ramp mouths open |
+| Edge cover | 6 | 2100 cm out, at the deck gaps |
+| Towers | 3 | 1650 cm out, 7.7 m tall sightline blockers |
+| Lane guides | 6 | 3 plates per off-axis deck, from the SW/NW decks to the west/east ramps |
+| **Total** | **80** | One `Placements` table in `rr_arena.verse` |
+
+The wall ring is sealed: five containers per side overlap at every joint. The floor is a 13 × 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` tiles, 512 cm apart, top at Z = 8. The platform top is Z = 128. The six spawn pads sit at Z = 10 and face the center.
+
+The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 180° and 270°. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30° off the west and east ramps, so six lane-guide plates paint a red path from each of those decks to the nearest ramp. The live pad-yaw option is in [docs/ARENA_ALIGNMENT.md](docs/ARENA_ALIGNMENT.md).
+
+## Build status
+
+### Repo 1.1 (2026-12-16, compile pending)
+
+| Item | Value |
+| --- | --- |
+| Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
+| New features | HOT ZONE, Solo Lab, low-health cue, recap/rematch, session career, onboarding, lane guides |
+| UEFN MCP | Offline; no compile or session |
+| Last live build | 74/74 (2026-12-15) |
+| 3-player match | Pending |
+| GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
+
+### Last live build (2026-12-15, 74 props)
 
 | Item | Value |
 | --- | --- |
@@ -12,104 +110,34 @@ The map is **Shatter Yard**: a 51 m octagon yard cut into 3 equal lanes. The dev
 | Project path | `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built` |
 | Content root | `fd151410-25c8-423e-8388-58c1fba598bf` |
 | Map | `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built` |
-| GameFeatureData | `/fd151410-25c8-423e-8388-58c1fba598bf/GameFeatureData` |
-| Template | UEFN FirstIsland |
-| MCP base | `http://127.0.0.1:8000/mcp` |
-| Verse build | `BuildAll` returned no diagnostics |
-| Validation | 2 checked, 2 valid, 0 invalid, 1 known warning (see below) |
-| Session | Ran; log shows `RR ARENA: 74/74 props placed. Course ready.`, the two table counts and `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
+| Template | UEFN FirstIsland (44.00) |
+| Verse build | `BuildAll` returned `[]` |
+| Validation | 2 checked, 2 valid, 0 invalid, 1 known warning |
+| Session (last live) | `RR ARENA: 74/74 props placed. Course ready.`, the two table lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings |
 
-The repo `Verse/` files are the source of truth. [tools/uefn_mcp.js](tools/uefn_mcp.js) syncs them to the live project; see [HANDOFF.md](HANDOFF.md) for the commands. [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md) is the full design spec for Shatter Yard.
+**Verified live in the last 74-prop build (solo session):** spawn on a deck facing the center with full health and shield; a 10 m walk onto the floor; `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` and `EVENT OVER`; `ONE MINUTE LEFT`, `30 SECONDS LEFT` and `10 SECONDS LEFT`; `TIME UP DRAW` and the match returning to `CanStart`; a ramp climb from Z 85 to Z 205; a straight walk from the north deck up the north ramp (Z 112.8 → 205.2). The 1.1 features (80 props, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding) are **not** live-verified.
 
-**Verified live (solo session):** the player spawns on a deck facing the arena center, with full health and shield. A 2.2 s forward input walks 10 m onto the floor. The `YARD EVENT INCOMING`, `DOUBLE RELOAD` and `GOLDEN GUN` banners fire, the weapon icon changes during Golden Gun, the `ONE MINUTE LEFT` and `30 SECONDS LEFT` warnings show, the match ends with `TIME UP DRAW`, and the player can walk up a ramp from the floor (Z 85) onto the center platform (Z 205). A straight walk from the north deck climbs the north ramp (Z 112.8 → 205.2).
+**Not yet verified:** a live 3-player match — kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join. There is no second client in this workspace. Run the playtest checklist in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md) before publishing.
 
-**Not yet verified:** a live 3-player match (kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw, late join). The boot, HUD, event, clock, draw and ramp checks above passed.
+### Known validation warning
 
-The older `ReloadRumble` folder is the first attempt and is not the live project. `ReloadRumble_old` is kept as history. RapidHub is off limits.
-
-### Known validation warning (not a map error)
-
-UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug. The live session proves the values apply: the arena builds 74/74 and the game starts with no wiring warnings. Do not remove the `@editable` overrides.
-
-## The mode
-
-- 3 players. Free for all.
-- Every elimination **reloads** you: full health, full shield, fresh copy of your current-tier weapon.
-- 5-step weapon ladder. A new weapon every 3 eliminations:
-  - Tier 1: Common Pistol
-  - Tier 2: Uncommon SMG
-  - Tier 3: Rare Tactical Shotgun
-  - Tier 4: Epic Assault Rifle
-  - Tier 5: Legendary Pump Shotgun
-- Catch-up: if you are more than 6 kills behind the leader, you spawn with the gun for 6 kills behind. A short message shows on spawn. Your score does not change.
-- **Yard Events**: one random event at 45 seconds, then one 75 seconds after the last one ends. A short `YARD EVENT INCOMING` warning shows first.
-  - **GOLDEN GUN**: all players get the top gun for 20 seconds.
-  - **DOUBLE RELOAD**: every kill counts 2 for 30 seconds.
-- First to **15 eliminations** wins.
-- 8 minute cap. A tie goes to **overtime**: the next elimination wins. If nobody scores for 2 minutes, the top score wins. A still-tied match is a draw.
-- 3 second respawn, 2 second spawn protection, random spawns.
-- Shared live scoreboard with the goal, kill banner with the new gun, first blood, match point.
-- **REVENGE** callout when you kill the player who last killed you.
-- Kill streak banner at 3 or more kills in a row.
-- Banner at 60, 30 and 10 seconds left.
-- Player-left banner. If only one player is left, that player wins.
-- Win banner with the best streak of the match.
-- A respawn safety net: if the island fails to bring a player back, Verse forces a spawn after 6 seconds.
-
-## The map
-
-- 51 m octagon yard with a 4 m container wall ring.
-- One spawn deck per player, 120 degrees apart.
-- A raised center platform with 4 ramps, one on each edge.
-- 9 cover containers on a ring, 6 more near the wall, and 3 towers that block the view down each lane.
-- One table in `rr_arena.verse` holds all 74 placements. The builder loops over the table.
-- The arena floor is a 13 x 13 grid of `YardFloor_ix_iy` floor tiles (`SM_FORT_Floors_Generic_BasicTile_C`), 512 cm apart, top at Z = 8. The FirstIsland template mall, shooting range and template devices were removed so the arena is clear.
-
-Live prop picks (playset prop item definitions under `/CR_Legacy/Playsets/PlaysetProps/`):
-
-| Field | Prop asset (PPID) | Size (cm, X x Y x Z) |
-| --- | --- | --- |
-| `WallAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
-| `PlateAsset` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 |
-| `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | 512 x 512 x 208 |
-| `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
-| `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
-
-`rr_arena_device` places the 74 props from the `Placements` table at match start. Layout, the placement table, props, Z tuning, devices and island settings: [docs/MAP_COURSE.md](docs/MAP_COURSE.md). Plan: [assets/map_course.svg](assets/map_course.svg). Full design spec: [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md).
-
-## What is in this folder
-
-```
-Verse/ReloadRumble/reload_rumble.verse   the game manager (source of truth)
-Verse/ReloadRumble/rr_arena.verse        builds the Shatter Yard course at match start
-tools/uefn_mcp.js                        Bun MCP client: sync Verse, build, validate, session, place
-docs/LEVEL_DESIGN_SPEC.md                detailed Shatter Yard design spec
-docs/BUILD_IN_UEFN.md                    live-project workflow, device tables, settings, manual fallback
-docs/MAP_COURSE.md                       the map: layout, props, floor, Z tuning, spawn pads, wiring
-docs/ARENA_AND_PUBLISH.md                older 60 m manual arena plan (fallback) and publishing checklist
-assets/map_course.svg                    top-down plan of Shatter Yard
-assets/arena_layout.svg                  older 60 m arena plan (fallback option)
-HANDOFF.md                               current state, commands, open cards, safety rules
-CONTRIBUTING.md                          card and ownership rules for other agents
-TASKS.md                                 the task board and live wiring facts
-skills/parallel-delivery/SKILL.md        vendored workflow skill for parallel cards
-tools/new_project.sh                     legacy helper that copies a UEFN project folder layout
-```
+UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)` once for each `@editable` field that has a value set and no explicit access specifier. This is a reported UEFN 44.00 editor bug, not a map error. The last live session proves the values apply: the arena built 74/74 and the game started with no wiring warnings. The 1.1 code is compile pending. Do not remove the `@editable` overrides.
 
 ## Quick start
 
-The live project is already built and wired. To work on it:
+The live project is already built and wired. The repo 1.1 code is compile pending. To work on it:
 
-1. Open `ReloadRumble_Built` in UEFN from the path above. The map is `ReloadRumble_Built`.
+0. Check the repo without UEFN: `bun tools/smoke.js --dry-run`.
+1. Open `ReloadRumble_Built` in UEFN from the path above.
 2. Read [HANDOFF.md](HANDOFF.md) for the MCP commands. The short version:
    - `bun tools/uefn_mcp.js info` checks the live project.
    - `bun tools/uefn_mcp.js write` copies the repo `Verse/` files into the live project.
    - `bun tools/uefn_mcp.js build` compiles the Verse code and prints diagnostics.
    - `bun tools/uefn_mcp.js validate` validates the map and GameFeatureData.
    - `bun tools/uefn_mcp.js session start` starts a play-test session; `session log` (or `verse`) reads the Verse output; `session stop` ends it.
-3. The devices are already placed and wired on `RR_Game`, and the arena props are set on `RR_Arena`. The full tables are in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md).
-4. Click **Launch Session** (or run the MCP `session start` command). The yard builds around you.
-5. Playtest with 3 players, then publish. See [docs/ARENA_AND_PUBLISH.md](docs/ARENA_AND_PUBLISH.md).
+   - `bun tools/smoke.js` starts a session, checks the `80/80` log, and stops it (live mode; needs the MCP).
+3. Click **Launch Session**. The yard builds around you.
+4. Playtest with 3 players using [docs/PLAYTEST.md](docs/PLAYTEST.md), then publish with [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md). The older checklist in [docs/ARENA_AND_PUBLISH.md](docs/ARENA_AND_PUBLISH.md) is the fallback.
 
 To rebuild the map by hand instead, follow the fallback steps in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md).
 
@@ -117,27 +145,112 @@ To rebuild the map by hand instead, follow the fallback steps in [docs/BUILD_IN_
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| EliminationsToWin | 15 | Kills needed to win |
-| MatchLengthSeconds | 480 | Match cap (also keep the Timer duration at 480) |
-| SpawnProtectionSeconds | 2.0 | Invulnerable time after spawn |
-| Tier2Kills | 3 | Kills for tier 2 |
-| Tier3Kills | 6 | Kills for tier 3 |
-| Tier4Kills | 9 | Kills for tier 4 |
-| Tier5Kills | 12 | Kills for tier 5 |
-| CatchUpKills | 6 | Kills behind the leader that set your spawn gun. 0 = off |
-| EventsEnabled | true | Turn Yard Events on or off |
-| FirstEventSeconds | 45 | Time to the first event |
-| EventGapSeconds | 75 | Time between events |
-| GoldenGunSeconds | 20 | Length of Golden Gun |
-| DoubleReloadSeconds | 30 | Length of Double Reload |
+| `EliminationsToWin` | 15 | Kills needed to win |
+| `MatchLengthSeconds` | 480 | Match cap (keep the Timer `duration` at 480) |
+| `SpawnProtectionSeconds` | 2.0 | Invulnerable time after spawn |
+| `Tier2Kills` | 3 | Kills for tier 2 |
+| `Tier3Kills` | 6 | Kills for tier 3 |
+| `Tier4Kills` | 9 | Kills for tier 4 |
+| `Tier5Kills` | 12 | Kills for tier 5 |
+| `CatchUpKills` | 6 | Kills behind the leader that set your spawn gun; 0 = off |
+| `EventsEnabled` | true | Yard Events on or off |
+| `FirstEventSeconds` | 45 | Time to the first event |
+| `EventGapSeconds` | 75 | Time between events |
+| `GoldenGunSeconds` | 20 | Length of Golden Gun |
+| `DoubleReloadSeconds` | 30 | Length of Double Reload |
+| `HotZoneSeconds` | 25 | Length of HOT ZONE |
+| `PracticeMode` | false | Solo Lab: no timer, no events, chosen tier |
+| `PracticeTier` | 4 | Solo Lab tier, 0-4 (4 = tier 5) |
+| `RematchEnabled` | true | Reset the same session after the recap |
+| `RematchDelaySeconds` | 8 | Time from the recap to the rematch |
 
-Keep the tier values below `EliminationsToWin`.
+Keep the tier values below `EliminationsToWin`. The 1.1 fields are in the repo; the live device still has the 74-prop build until the next compile.
 
-## Important
+## Repo map
 
-- The live project is compiled and validated. `BuildAll` returns no diagnostics; validation is 2 checked, 2 valid, 0 invalid, 1 known UEFN 44.00 internal `@editable` warning (above) that does not stop the session.
-- The repo `Verse/` files are the source of truth. Sync them to the live project with `tools/uefn_mcp.js` before building.
-- A UEFN map file (`.umap`) can only be made in the editor. The live map exists; the course is code.
-- The live session booted with the arena at 74/74 and no wiring warnings. A full 3-player match has not been run yet.
-- Known limits: the north deck lines up with the north ramp; the south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. The wall ring is sealed by overlapping containers. The Timer's classic duration option only offers presets, so 480 is stored on the actor `duration` property. See [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md) and [TASKS.md](TASKS.md) for the full list.
-- Rules for other agents: [CONTRIBUTING.md](CONTRIBUTING.md). Do not touch RapidHub. Do not create or delete the live UEFN project.
+| Path | What it is |
+| --- | --- |
+| `Verse/ReloadRumble/reload_rumble.verse` | The game manager (source of truth) |
+| `Verse/ReloadRumble/rr_arena.verse` | Builds Shatter Yard at match start; 80-row `Placements` table |
+| `site/` | The published website (static HTML/CSS/JS, generated map, worker) |
+| `tools/uefn_mcp.js` | Bun MCP client: sync Verse, build, validate, session, setprops, place |
+| `tools/smoke.js` | One-command smoke test: `--dry-run` for the repo, live mode for the session |
+| `publish/` | Publish pack: thumbnail, island copy, trailer script |
+| `docs/LEVEL_DESIGN_SPEC.md` | Full Shatter Yard design spec (12 sections) |
+| `docs/BUILD_IN_UEFN.md` | Live-project workflow, device tables, settings, manual fallback |
+| `docs/MAP_COURSE.md` | Map layout, props, floor, Z tuning, spawn pads, wiring |
+| `docs/ARENA_ALIGNMENT.md` | Deck-to-ramp alignment: lane guides and the live pad-yaw option |
+| `docs/PLAYTEST.md` | 3-player acceptance checklist |
+| `docs/ONBOARDING.md` | First-spawn rules, accessibility and the first 30 seconds |
+| `docs/PUBLISH_PACK.md` | Epic publish checklist and pack links |
+| `docs/ARENA_AND_PUBLISH.md` | Older 60 m manual arena plan (fallback) and publishing checklist |
+| `assets/map_course.svg` | Top-down plan of Shatter Yard |
+| `HANDOFF.md` | Current state, commands, open cards, safety rules |
+| `CONTRIBUTING.md` | Card and ownership rules for other agents |
+| `TASKS.md` | The task board and live wiring facts |
+| `site/README.md` | How to run, rebuild and deploy the website |
+
+## Docs
+
+- [Level design spec](docs/LEVEL_DESIGN_SPEC.md) — the design contract for Shatter Yard.
+- [Map course](docs/MAP_COURSE.md) — the layout, placement table, props and Z tuning.
+- [Build in UEFN](docs/BUILD_IN_UEFN.md) — the live workflow and the manual fallback.
+- [Playtest](docs/PLAYTEST.md) — the 3-player acceptance checklist.
+- [Onboarding](docs/ONBOARDING.md) — the first-spawn rules and accessibility notes.
+- [Publish pack](docs/PUBLISH_PACK.md) — the Epic publish checklist and pack links.
+- [Arena alignment](docs/ARENA_ALIGNMENT.md) — the lane guides and the live pad-yaw option.
+- [Arena and publish](docs/ARENA_AND_PUBLISH.md) — the fallback arena note and the older checklist.
+- [Handoff](HANDOFF.md) — the current state and commands for the next agent.
+- [Task board](TASKS.md) — the card contract and live wiring facts.
+
+## Known limits
+
+- **No live 3-player match test yet.** The boot log, HUD, events, clock, draw and ramp checks passed in a solo session. Kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players.
+- **Repo 1.1 is compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career and onboarding are in the repo but not compiled or live. The UEFN MCP is offline.
+- **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start immediately. AI guard or dummy targets need a live Guard Spawner and are a next step.
+- **Career stats are session-only.** Wins, kills and best streak reset when the island session ends. There is no persistence.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Rematch is same-session.** It resets scores and the timer; it does not reload the island. With `RematchEnabled = false`, the End Game device fires after 3.5 seconds.
+- **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
+- **UEFN 44.00 validation warning.** The `@editable` warning is a known editor bug. The live session proves the values apply.
+- **Timer duration is a raw property.** The Timer's classic `Duration` option has no 480 s preset, so 480 is stored on the actor `duration` property. Keep it equal to `MatchLengthSeconds`.
+- **Spawn pads and ramps are not all on the same angles.** The north deck lines up with the north ramp; the other two decks are 30° off, so follow the six lane guides to the west or east ramps. The optional pad-yaw change is in [docs/ARENA_ALIGNMENT.md](docs/ARENA_ALIGNMENT.md).
+- **Ramp fit.** `RampCenterZ = -72` puts the 208 cm ramp's high edge at Z = 128, flush with the platform. Recheck the join if the ramp asset changes.
+- **Headless tools cannot see gameplay.** MCP line traces, logs and validation do not replace walking the arena. A 3-player match still needs real clients.
+- **`write` does not compile.** It only copies files. Always follow with `build`.
+- **MCP server must be running.** If `info` says MCP unreachable, the editor or its MCP endpoint is down; `info` still prints local project facts.
+
+## Wave 6 follow-ups
+
+All ten follow-ups have repo work or a ready checklist. The UEFN compile, the 3-player match and the Epic publish are still pending; the live work is listed.
+
+| # | Follow-up | Status |
+| --- | --- | --- |
+| 1 | 3-player acceptance match | Checklist in [docs/PLAYTEST.md](docs/PLAYTEST.md); pending live |
+| 2 | Publish pack and island code | Pack in [`publish/`](publish/) and [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md); Epic publish pending |
+| 3 | Solo Lab | `PracticeMode` / `PracticeTier` in the repo; AI targets need a live Guard Spawner; compile pending |
+| 4 | Game-feel pass | Low-health, leader, 5-second and ramp cues in the repo; compile pending |
+| 5 | Third Yard Event | HOT ZONE in the repo; compile pending |
+| 6 | Recap and instant rematch | In the repo; compile pending |
+| 7 | Deck-to-ramp alignment | Six lane guides in the repo; compile pending |
+| 8 | Career stats and local leaderboard | Session-only career line in the repo; compile pending |
+| 9 | One-command smoke test and generated map | `tools/smoke.js` and both maps; dry-run available |
+| 10 | Onboarding and accessibility | [docs/ONBOARDING.md](docs/ONBOARDING.md) and the match-start banner; compile pending |
+
+The full list is on the [site roadmap](https://reloadrumble-ky4zxb.freebuff.site/#roadmap).
+
+## Website
+
+The site is live at **https://reloadrumble-ky4zxb.freebuff.site**. It is a static site with a generated top-down map, a tier explorer, a simulated HUD, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
+
+- Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
+- Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
+- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 1.1 content is in `site/`; the integrator deploys it after the checks.
+
+## Notes
+
+- The repo `Verse/` files are the source of truth. Sync them to the live project with `tools/uefn_mcp.js` before building. The 1.1 code is compile pending.
+- The GitHub repo is [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble).
+- The older `ReloadRumble` folder is the first attempt and is not the live project. `ReloadRumble_old` is kept as history. RapidHub is off limits.
+- The hero art on the site is AI-generated concept art. The HUD card is clearly labelled as a simulation, not gameplay footage.
+- ReloadRumble is a UEFN project. It is not affiliated with Epic Games.

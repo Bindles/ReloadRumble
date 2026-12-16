@@ -14,11 +14,12 @@ using { /Verse.org/Simulation }
 #  and pitch. `BuildCourse` loops over the table and spawns every row. There
 #  is no second list of X/Y positions in this file, so the code and the plan
 #  cannot disagree. Z is a per-part field in the Details panel. docs/MAP_COURSE.md
-#  and assets/map_course.svg quote the same 74 props and part counts.
+#  and assets/map_course.svg quote the same 80 props and part counts.
 #
-#  Default table: 74 props.
+#  Default table: 80 props.
 #   40 container walls (8 sides x 5), 9 platform plates, 4 ramps, 3 decks,
-#   9 cover containers, 6 edge cover containers, 3 oil-rig towers.
+#   9 cover containers, 6 edge cover containers, 3 oil-rig towers,
+#   6 lane guide plates (3 from each off-axis deck to its nearest ramp).
 #
 #  Layout, in cm, 0,0 is the device:
 #   - Sealed container wall ring: 5 shipping containers per side, tangent
@@ -28,6 +29,9 @@ using { /Verse.org/Simulation }
 #     centered, 12.1 m across. Top surface at Z = 128.
 #   - 4 ramps, one on each platform edge, 5.12 m wide, rising to Z = 128.
 #   - 3 spawn decks at 1900 cm out, 120 degrees apart, centered under the pads.
+#   - 6 lane guide plates: 3 from the south-west deck to the west ramp and
+#     3 from the north-west deck to the east ramp. The north deck already
+#     lines up with the north ramp. The plates are flush with the floor.
 #   - 9 cover containers on a 1250 cm ring, with the 4 ramp mouths open.
 #   - 6 edge cover containers near the wall at the deck gaps.
 #   - 3 oil-rig towers at 1650 cm, 7.7 m tall, between the lanes.
@@ -37,7 +41,7 @@ using { /Verse.org/Simulation }
 #     Size 595.5 x 242.5 x 293.4 cm. Long axis is local X.
 #   - Platform plate: 512 x 512 x 16 cm, solid top. Origin is on its local
 #     -Y edge, so the mesh spans local Y 0..512. Centered rows use
-#     Y = center - 256.
+#     Y = center - 256. The lane guides use the same plate and pivot.
 #   - Floor ramp: 512 x 512 x 208 cm. Origin is on the low edge, so the
 #     mesh spans local Y 0..512 and rises toward local +Y. The high edge
 #     top is 200 cm above the actor. RampCenterZ = -72 puts the high edge
@@ -52,6 +56,9 @@ using { /Verse.org/Simulation }
 #     or 309 cm (ramp) out of place. Keep the pivot offsets in the rows.
 #   - note: the visible ramp starts where the wedge meets the floor at
 #     Z = 8 (about 217 cm from its low edge) and rises 120 cm over 295 cm.
+#   - note: the lane guides are 512 cm wide, so they read as a walkway, not
+#     a thin line. They are flush with the floor (top Z = 8) and meet the
+#     ramp mouth. Turn BuildLaneGuides off to remove them.
 # ==========================================================================
 
 # The parts the table can place. The part picks the asset, the Z height and
@@ -60,6 +67,7 @@ arena_part := enum:
     Wall
     PlatformPlate
     Deck
+    LaneGuide
     Ramp
     Cover
     EdgeCover
@@ -158,6 +166,17 @@ Placements()<transacts> : []placement = array{
     placement{Part := arena_part.Deck, X := -1645.0, Y := -1206.0},
     placement{Part := arena_part.Deck, X := 1645.0, Y := -1206.0},
 
+    # ---- 6 lane guide plates: SW deck -> west ramp, NW deck -> east ramp ----
+    # Plate origin is its -Y edge, so Y = center - 256. The three plates on
+    # each side overlap into a 512 cm wide walkway from the deck to the ramp
+    # mouth. The north deck already lines up with the north ramp.
+    placement{Part := arena_part.LaneGuide, X := -1513.0, Y := -968.0},
+    placement{Part := arena_part.LaneGuide, X := -1381.0, Y := -731.0},
+    placement{Part := arena_part.LaneGuide, X := -1250.0, Y := -493.0},
+    placement{Part := arena_part.LaneGuide, X := 1513.0, Y := -968.0},
+    placement{Part := arena_part.LaneGuide, X := 1381.0, Y := -731.0},
+    placement{Part := arena_part.LaneGuide, X := 1250.0, Y := -493.0},
+
     # ---- 9 cover containers on the 1250 cm ring, ramp mouths open ----
     placement{Part := arena_part.Cover, X := 1175.0, Y := 428.0, Yaw := 20.0},
     placement{Part := arena_part.Cover, X := 625.0, Y := 1083.0, Yaw := 60.0},
@@ -229,6 +248,11 @@ rr_arena_device := class(creative_device):
     @editable
     DeckCenterZ : float = 2.0
 
+    # Z center of a lane guide plate. 0 puts the top at Z = 8, flush with
+    # the floor and the ramp mouth.
+    @editable
+    LaneCenterZ : float = 0.0
+
     # Z of the base of a tower.
     @editable
     TowerCenterZ : float = 0.0
@@ -245,6 +269,9 @@ rr_arena_device := class(creative_device):
 
     @editable
     BuildSpawnDecks : logic = true
+
+    @editable
+    BuildLaneGuides : logic = true
 
     @editable
     BuildCover : logic = true
@@ -271,6 +298,7 @@ rr_arena_device := class(creative_device):
             Print("RR ARENA: {PropCount}/{Placements().Length} props placed. Course ready.")
             Print("RR ARENA: table: {CountPart(arena_part.Wall)} wall, {CountPart(arena_part.PlatformPlate)} platform, {CountPart(arena_part.Ramp)} ramp.")
             Print("RR ARENA: table: {CountPart(arena_part.Deck)} deck, {CountPart(arena_part.Cover)} cover, {CountPart(arena_part.EdgeCover)} edge, {CountPart(arena_part.Tower)} tower.")
+            Print("RR ARENA: table: {CountPart(arena_part.LaneGuide)} lane guide.")
 
     # --------------------------- prop helpers --------------------------
 
@@ -288,7 +316,7 @@ rr_arena_device := class(creative_device):
     # The part picks the asset, so the table has no asset names in it.
     PartAsset(Part:arena_part) : creative_prop_asset =
         var Asset : creative_prop_asset = WallAsset
-        if (Part = arena_part.PlatformPlate or Part = arena_part.Deck):
+        if (Part = arena_part.PlatformPlate or Part = arena_part.Deck or Part = arena_part.LaneGuide):
             set Asset = PlateAsset
         else if (Part = arena_part.Ramp):
             set Asset = RampAsset
@@ -305,6 +333,8 @@ rr_arena_device := class(creative_device):
             set Z = PlatformCenterZ
         else if (Part = arena_part.Deck):
             set Z = DeckCenterZ
+        else if (Part = arena_part.LaneGuide):
+            set Z = LaneCenterZ
         else if (Part = arena_part.Ramp):
             set Z = RampCenterZ
         else if (Part = arena_part.Cover or Part = arena_part.EdgeCover):
@@ -319,6 +349,8 @@ rr_arena_device := class(creative_device):
             set Enabled = BuildCenter
         else if (Part = arena_part.Deck):
             set Enabled = BuildSpawnDecks
+        else if (Part = arena_part.LaneGuide):
+            set Enabled = BuildLaneGuides
         else if (Part = arena_part.Ramp):
             set Enabled = BuildRamps
         else if (Part = arena_part.Cover):

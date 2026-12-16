@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="thumbTitle thumbDesc">
+  <title id="thumbTitle">ReloadRumble: Shatter Yard</title>
+  <desc id="thumbDesc">Concept-art thumbnail. The title Reload Rumble, the subtitle Shatter Yard, and the line 3-player FFA, every kill reloads you, over a top-down diagram of the octagon arena with three spawn decks, a raised center platform, and six lane guides.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="18%" r="92%">
+      <stop offset="0" stop-color="#0d1a2a"/>
+      <stop offset="0.55" stop-color="#070b12"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38e8ff"/>
+      <stop offset="0.6" stop-color="#4aa8ff"/>
+      <stop offset="1" stop-color="#b06bff"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6a3d"/>
+      <stop offset="1" stop-color="#b03a1f"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc857"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    <linearGradient id="platformGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2c42"/>
+      <stop offset="1" stop-color="#0d1624"/>
+    </linearGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#38e8ff" stop-opacity="0.18"/>
+      <stop offset="0.7" stop-color="#38e8ff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#38e8ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" fill="none" stroke="#7ea4e0" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#eef4fc" opacity="0.025"/>
+    </pattern>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { font-family: Impact, "Arial Black", "Segoe UI", sans-serif; font-weight: 900; }
+      .sub { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+      .mono { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#scan)"/>
+  <path d="M0 0H980L760 1080H0Z" fill="#ff6a3d" opacity="0.045"/>
+  <circle cx="1430" cy="620" r="520" fill="url(#floorGlow)"/>
+
+  <!-- frame and corner ticks -->
+  <rect x="24" y="24" width="1872" height="1032" rx="18" fill="none" stroke="#7ea4e0" stroke-opacity="0.18" stroke-width="2"/>
+  <g stroke="#38e8ff" stroke-opacity="0.5" stroke-width="2" fill="none">
+    <path d="M48 96V48h48"/>
+    <path d="M1872 96V48h-48"/>
+    <path d="M48 984v48h48"/>
+    <path d="M1872 984v48h-48"/>
+  </g>
+
+  <!-- title block -->
+  <rect x="80" y="240" width="8" height="520" rx="4" fill="url(#redGrad)"/>
+  <text x="120" y="180" class="mono" fill="#38e8ff" font-size="22" letter-spacing="6">UEFN · 3-PLAYER FREE-FOR-ALL</text>
+  <text x="120" y="360" class="title" fill="#eef4fc" font-size="190" letter-spacing="-4">RELOAD</text>
+  <text x="120" y="540" class="title" fill="url(#titleGrad)" font-size="190" letter-spacing="-4">RUMBLE</text>
+  <text x="126" y="620" class="sub" fill="#ffc857" font-size="54" letter-spacing="12">SHATTER YARD</text>
+  <text x="126" y="680" class="sub" fill="#eef4fc" font-size="26" letter-spacing="3">3-PLAYER FFA · EVERY KILL RELOADS YOU</text>
+  <text x="126" y="740" class="mono" fill="#a9b8cd" font-size="20" letter-spacing="2">FIVE TIERS · THREE LANES · ONE WINNER</text>
+  <rect x="126" y="780" width="300" height="2" fill="#38e8ff" opacity="0.5"/>
+
+  <!-- top-right status strip -->
+  <g transform="translate(1050 80)">
+    <rect width="780" height="86" rx="14" fill="#0a101a" stroke="#7ea4e0" stroke-opacity="0.2"/>
+    <text x="28" y="34" class="mono" fill="#38e8ff" font-size="14" letter-spacing="3">SHATTER YARD · 3-PLAYER FFA</text>
+    <text x="28" y="64" class="sub" fill="#eef4fc" font-size="24" font-weight="700">FIRST TO 15 · 8:00 CAP · 80 PROPS</text>
+    <text x="752" y="54" class="mono" fill="#ffc857" font-size="28" text-anchor="end">07:42</text>
+  </g>
+
+  <!-- arena diagram -->
+  <g transform="translate(1430 620)">
+    <circle r="340" fill="url(#floorGlow)"/>
+
+    <!-- octagon floor -->
+    <polygon points="300,124.3 124.3,300 -124.3,300 -300,124.3 -300,-124.3 -124.3,-300 124.3,-300 300,-124.3" fill="#0a101a" stroke="#1b2a3f" stroke-width="2"/>
+
+    <!-- 40 wall containers: 8 sides x 5 -->
+    <g fill="url(#redGrad)" stroke="#ff8a5c" stroke-opacity="0.35" stroke-width="1">
+      <g transform="rotate(0) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(45) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(90) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(135) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(180) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(225) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(270) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+      <g transform="rotate(315) translate(300 0) rotate(90)">
+        <rect x="-124" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-74.4" y="-12" width="48" height="24" rx="3"/>
+        <rect x="-24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="24.8" y="-12" width="48" height="24" rx="3"/>
+        <rect x="74.4" y="-12" width="48" height="24" rx="3"/>
+      </g>
+    </g>
+
+    <!-- 9 cover containers on the 1250 cm ring -->
+    <g fill="#ff6a3d" opacity="0.55" stroke="#ff8a5c" stroke-opacity="0.5">
+      <g transform="rotate(20) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(60) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(110) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(150) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(200) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(240) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(290) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(320) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+      <g transform="rotate(340) translate(145 0) rotate(90)"><rect x="-13" y="-7" width="26" height="14" rx="2"/></g>
+    </g>
+
+    <!-- 6 edge cover containers on the 2100 cm ring -->
+    <g fill="#ff6a3d" opacity="0.35" stroke="#ff8a5c" stroke-opacity="0.4">
+      <g transform="rotate(30) translate(243 0) rotate(90)"><rect x="-15" y="-7" width="30" height="14" rx="2"/></g>
+      <g transform="rotate(60) translate(243 0) rotate(90)"><rect x="-15" y="-7" width="30" height="14" rx="2"/></g>
+      <g transform="rotate(150) translate(243 0) rotate(90)"><rect x="-15" y="-7" width="30" height="14" rx="2"/></g>
+      <g transform="rotate(180) translate(243 0) rotate(90)"><rect x="-15" y="-7" width="30" height="14" rx="2"/></g>
+      <g transform="rotate(270) translate(243 0) rotate(90)"><rect x="-15" y="-7" width="30" height="14" rx="2"/></g>
+      <g transform="rotate(300) translate(243 0) rotate(90)"><rect x="-15" y="-7" width="30" height="14" rx="2"/></g>
+    </g>
+
+    <!-- 3 towers -->
+    <g fill="#b06bff" opacity="0.75" stroke="#d9b3ff" stroke-opacity="0.6">
+      <g transform="translate(165.5 95.5)">
+        <rect x="-13" y="-13" width="26" height="26" rx="3" transform="rotate(45)"/>
+        <circle r="4" fill="#eef4fc" opacity="0.8"/>
+      </g>
+      <g transform="translate(-165.5 95.5)">
+        <rect x="-13" y="-13" width="26" height="26" rx="3" transform="rotate(45)"/>
+        <circle r="4" fill="#eef4fc" opacity="0.8"/>
+      </g>
+      <g transform="translate(0 -191)">
+        <rect x="-13" y="-13" width="26" height="26" rx="3" transform="rotate(45)"/>
+        <circle r="4" fill="#eef4fc" opacity="0.8"/>
+      </g>
+    </g>
+
+    <!-- 6 lane guides from the SW and NW decks to the west and east ramps -->
+    <g stroke="#ffc857" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6" fill="none">
+      <path d="M-190.5 -110L-129.6 0"/>
+      <path d="M190.5 -110L129.6 0"/>
+    </g>
+    <g fill="#ffc857" fill-opacity="0.35" stroke="#ffc857" stroke-opacity="0.8">
+      <rect x="-189.5" y="-96.6" width="28" height="28" rx="3"/>
+      <rect x="-174.2" y="-69.1" width="28" height="28" rx="3"/>
+      <rect x="-159" y="-41.5" width="28" height="28" rx="3"/>
+      <rect x="161.5" y="-96.6" width="28" height="28" rx="3"/>
+      <rect x="146.2" y="-69.1" width="28" height="28" rx="3"/>
+      <rect x="131" y="-41.5" width="28" height="28" rx="3"/>
+    </g>
+
+    <!-- raised center platform: 3 x 3 plates -->
+    <g filter="url(#softGlow)">
+      <rect x="-78" y="-78" width="156" height="156" rx="10" fill="#0e1826" stroke="#38e8ff" stroke-opacity="0.55" stroke-width="2"/>
+    </g>
+    <g fill="url(#platformGrad)" stroke="#2a405c" stroke-width="1">
+      <rect x="-75" y="-75" width="46" height="46" rx="4"/>
+      <rect x="-23" y="-75" width="46" height="46" rx="4"/>
+      <rect x="29" y="-75" width="46" height="46" rx="4"/>
+      <rect x="-75" y="-23" width="46" height="46" rx="4"/>
+      <rect x="-23" y="-23" width="46" height="46" rx="4"/>
+      <rect x="29" y="-23" width="46" height="46" rx="4"/>
+      <rect x="-75" y="29" width="46" height="46" rx="4"/>
+      <rect x="-23" y="29" width="46" height="46" rx="4"/>
+      <rect x="29" y="29" width="46" height="46" rx="4"/>
+    </g>
+
+    <!-- reload mark on the platform -->
+    <g opacity="0.9">
+      <circle r="17" stroke="#38e8ff" stroke-width="2" fill="none"/>
+      <path d="M17 0a17 17 0 0 1-8.5 14.7" stroke="#38e8ff" stroke-width="2.5" fill="none"/>
+      <path d="M8.5 14.7l-1.5-6.5 6.5 1.5" fill="#38e8ff"/>
+      <circle r="2.2" fill="#38e8ff"/>
+    </g>
+
+    <!-- 4 ramps -->
+    <g fill="url(#amberGrad)" opacity="0.8" stroke="#ffc857" stroke-width="1">
+      <rect x="74" y="-25" width="36" height="50" rx="3"/>
+      <rect x="74" y="-25" width="36" height="50" rx="3" transform="rotate(90)"/>
+      <rect x="74" y="-25" width="36" height="50" rx="3" transform="rotate(180)"/>
+      <rect x="74" y="-25" width="36" height="50" rx="3" transform="rotate(270)"/>
+    </g>
+
+    <!-- 3 spawn decks and 3 players -->
+    <g>
+      <g transform="translate(0 220)">
+        <rect x="-32" y="-32" width="64" height="64" rx="7" fill="#122033" stroke="#38e8ff" stroke-opacity="0.55" stroke-width="2"/>
+        <circle cx="-12" cy="0" r="3" fill="#38e8ff" opacity="0.8"/>
+        <circle cx="12" cy="0" r="3" fill="#38e8ff" opacity="0.8"/>
+        <circle r="11" fill="#38e8ff" stroke="#eef4fc" stroke-width="2"/>
+        <text y="4" text-anchor="middle" class="mono" fill="#05070c" font-size="11" font-weight="700">1</text>
+      </g>
+      <g transform="translate(-190.5 -110)">
+        <rect x="-32" y="-32" width="64" height="64" rx="7" fill="#122033" stroke="#ffc857" stroke-opacity="0.55" stroke-width="2"/>
+        <circle cx="-6" cy="-10.4" r="3" fill="#ffc857" opacity="0.8"/>
+        <circle cx="6" cy="10.4" r="3" fill="#ffc857" opacity="0.8"/>
+        <circle r="11" fill="#ffc857" stroke="#eef4fc" stroke-width="2"/>
+        <text y="4" text-anchor="middle" class="mono" fill="#05070c" font-size="11" font-weight="700">2</text>
+      </g>
+      <g transform="translate(190.5 -110)">
+        <rect x="-32" y="-32" width="64" height="64" rx="7" fill="#122033" stroke="#ff6a3d" stroke-opacity="0.55" stroke-width="2"/>
+        <circle cx="6" cy="-10.4" r="3" fill="#ff6a3d" opacity="0.8"/>
+        <circle cx="-6" cy="10.4" r="3" fill="#ff6a3d" opacity="0.8"/>
+        <circle r="11" fill="#ff6a3d" stroke="#eef4fc" stroke-width="2"/>
+        <text y="4" text-anchor="middle" class="mono" fill="#05070c" font-size="11" font-weight="700">3</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- hot zone badge and facts -->
+  <g transform="translate(1430 960)">
+    <rect x="-210" y="-22" width="420" height="44" rx="22" fill="#1a1206" stroke="#ffc857" stroke-opacity="0.7"/>
+    <text y="6" text-anchor="middle" class="mono" fill="#ffc857" font-size="18" letter-spacing="2">HOT ZONE · PLATFORM KILLS x2</text>
+  </g>
+  <text x="1430" y="1004" text-anchor="middle" class="mono" fill="#a9b8cd" font-size="16" letter-spacing="2">80 PROPS · 6 LANE GUIDES · 3 DECKS</text>
+
+  <!-- wordmark and disclaimer -->
+  <text x="120" y="980" class="sub" fill="#eef4fc" font-size="24" letter-spacing="6">RELOADRUMBLE</text>
+  <text x="120" y="1012" class="mono" fill="#7f93b3" font-size="16" letter-spacing="2">SHATTER YARD · BUILD 1.1</text>
+  <text x="1850" y="1040" text-anchor="end" class="mono" fill="#7f93b3" font-size="14" letter-spacing="2">CONCEPT ART · NOT GAMEPLAY FOOTAGE</text>
+</svg>

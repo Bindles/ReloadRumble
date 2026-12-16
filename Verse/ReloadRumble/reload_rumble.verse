@@ -27,6 +27,12 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 #  - Banners at 60, 30 and 10 seconds left.
 #  - Player-left banner. If only one player is left, that player wins.
 #  - The board shows the goal. The win banner shows the best streak.
+#  - Leader banner when the top score moves. Event 5-second warning.
+#  - HOT ZONE: platform kills count 2 for 25 seconds.
+#  - Match recap: score, best streak, revenges and max tier. Rematch in the same session.
+#  - Solo Lab: PracticeMode turns off the timer and events and grants a tier.
+#  - Career: session wins, kills and best streak (no persistence).
+#  - Lane guides: six plates from the off-axis decks to the nearest ramp.
 #
 #  The map is Shatter Yard. The arena itself comes from rr_arena_device.
 #  See docs/MAP_COURSE.md for the course plan.
@@ -59,7 +65,7 @@ WentDownText<localizes>(Victim:agent) : message = "{Victim} IS DOWN   RESPAWNING
 
 MatchPointText<localizes>(Killer:agent) : message = "{Killer} IS ONE KILL FROM VICTORY"
 
-MatchStartText<localizes>(Goal:int) : message = "FIRST TO {Goal}   EVERY KILL RELOADS YOU"
+MatchStartText<localizes>(Goal:int) : message = "FIRST TO {Goal}   EVERY KILL RELOADS YOU   TIER UP EVERY 3 KILLS"
 
 OneMinuteText<localizes> : message = "ONE MINUTE LEFT"
 
@@ -90,6 +96,36 @@ DoubleText<localizes> : message = "DOUBLE RELOAD   EVERY KILL COUNTS 2"
 EventOverText<localizes> : message = "EVENT OVER   BACK TO YOUR OWN GUN"
 
 InboundText<localizes> : message = "YARD EVENT INCOMING"
+
+HotZoneText<localizes> : message = "HOT ZONE   PLATFORM KILLS COUNT 2"
+
+HotZoneOverText<localizes> : message = "HOT ZONE OVER   BACK TO NORMAL"
+
+PracticeStartText<localizes>(Tier:int) : message = "PRACTICE MODE   TIER {Tier}/5   NO TIMER"
+
+PracticeBoardText<localizes>(Tier:int) : message = "PRACTICE   TIER {Tier}/5   NO TIMER"
+
+LeaderText<localizes>(Player:agent) : message = "{Player} TAKES THE LEAD"
+
+EventFiveText<localizes>(Name:string) : message = "{Name}   5 SECONDS"
+
+RampHintText<localizes> : message = "RAMP AHEAD   FOLLOW THE RED PATH"
+
+LowHealthText<localizes> : message = "LOW HEALTH   FIND COVER"
+
+RematchText<localizes>(Seconds:int) : message = "REMATCH IN {Seconds}s   SAME SESSION"
+
+RecapText3<localizes>(A:agent, ScoreA:int, StreakA:int, RevA:int, TierA:int, B:agent, ScoreB:int, StreakB:int, RevB:int, TierB:int, C:agent, ScoreC:int, StreakC:int, RevC:int, TierC:int) : message = "RECAP   {A} {ScoreA} T{TierA} BEST {StreakA} REV {RevA}   |   {B} {ScoreB} T{TierB} BEST {StreakB} REV {RevB}   |   {C} {ScoreC} T{TierC} BEST {StreakC} REV {RevC}"
+
+RecapText2<localizes>(A:agent, ScoreA:int, StreakA:int, RevA:int, TierA:int, B:agent, ScoreB:int, StreakB:int, RevB:int, TierB:int) : message = "RECAP   {A} {ScoreA} T{TierA} BEST {StreakA} REV {RevA}   |   {B} {ScoreB} T{TierB} BEST {StreakB} REV {RevB}"
+
+RecapText1<localizes>(A:agent, ScoreA:int, StreakA:int, RevA:int, TierA:int) : message = "RECAP   {A} {ScoreA} T{TierA} BEST {StreakA} REV {RevA}"
+
+CareerText3<localizes>(A:agent, WinsA:int, KillsA:int, BestA:int, B:agent, WinsB:int, KillsB:int, BestB:int, C:agent, WinsC:int, KillsC:int, BestC:int) : message = "CAREER   {A} {WinsA}W {KillsA}K BEST {BestA}   |   {B} {WinsB}W {KillsB}K BEST {BestB}   |   {C} {WinsC}W {KillsC}K BEST {BestC}"
+
+CareerText2<localizes>(A:agent, WinsA:int, KillsA:int, BestA:int, B:agent, WinsB:int, KillsB:int, BestB:int) : message = "CAREER   {A} {WinsA}W {KillsA}K BEST {BestA}   |   {B} {WinsB}W {KillsB}K BEST {BestB}"
+
+CareerText1<localizes>(A:agent, WinsA:int, KillsA:int, BestA:int) : message = "CAREER   {A} {WinsA}W {KillsA}K BEST {BestA}"
 
 # ------------------------------- the device --------------------------------
 
@@ -158,6 +194,23 @@ reload_rumble_device := class(creative_device):
     @editable
     DoubleReloadSeconds : float = 30.0
 
+    @editable
+    HotZoneSeconds : float = 25.0
+
+    # ---- Solo Lab: no timer, no events, chosen tier ----
+    @editable
+    PracticeMode : logic = false
+
+    @editable
+    PracticeTier : int = 4
+
+    # ---- post-match: recap then a same-session rematch ----
+    @editable
+    RematchEnabled : logic = true
+
+    @editable
+    RematchDelaySeconds : float = 8.0
+
     # ---- match state ----
     var Scores : [agent]int = map{}
     var ElimSubs : [agent]cancelable = map{}
@@ -171,6 +224,16 @@ reload_rumble_device := class(creative_device):
     var KillTick : int = 0
     var EventTier : ?int = false
     var KillValue : int = 1
+    var HotZoneActive : logic = false
+    var MatchGeneration : int = 0
+    var LastTopScore : int = 0
+    var BestStreaks : [agent]int = map{}
+    var Revenges : [agent]int = map{}
+    var MaxTiers : [agent]int = map{}
+    var CareerKills : [agent]int = map{}
+    var CareerWins : [agent]int = map{}
+    var CareerBestStreak : [agent]int = map{}
+    var HealthWatchGen : [agent]int = map{}
 
     # --------------------------- start up ---------------------------
 
@@ -189,26 +252,71 @@ reload_rumble_device := class(creative_device):
         Playspace.PlayerAddedEvent().Subscribe(OnPlayerJoined)
         Playspace.PlayerRemovedEvent().Subscribe(OnPlayerLeft)
 
-        MatchTimer.Start()
+        StartMatch()
 
-        # A character seen here spawned before the subscriptions above, so its
-        # spawn event was missed. Set it up now.
-        for (Player : Playspace.GetPlayers()):
-            if (set Scores[Player] = 0):
+    # --------------------------- match start ---------------------------
+
+    # Reset the scores, timer and event state. Called at boot and on a rematch.
+    StartMatch() : void =
+        set MatchGeneration = MatchGeneration + 1
+        set MatchRunning = true
+        set Overtime = false
+        set FirstBlood = true
+        set BestStreak = 0
+        set KillTick = 0
+        set EventTier = false
+        set KillValue = 1
+        set HotZoneActive = false
+        set LastTopScore = 0
+        set Scores = map{}
+        set Streaks = map{}
+        set LastKiller = map{}
+        set BestStreaks = map{}
+        set Revenges = map{}
+        set MaxTiers = map{}
+        for (Player : GetPlayspace().GetPlayers()):
+            if (set Scores[Player] = 0) {}
+            if (set Streaks[Player] = 0) {}
+            if (set LastKiller[Player] = Player) {}
+            if (set BestStreaks[Player] = 0) {}
+            if (set Revenges[Player] = 0) {}
+            if (set MaxTiers[Player] = 0) {}
+        RefreshBoard()
+        if (PracticeMode?):
+            EventHud.Show(PracticeStartText(PracticeTierIndex() + 1), ?DisplayTime := 6.0)
+            Print("RELOAD RUMBLE: practice mode. No timer, no events.")
+            for (Player : GetPlayspace().GetPlayers()):
+                if (Player.GetFortCharacter[]):
+                    SetupFighter(Player)
+        else:
+            MatchTimer.Reset()
+            MatchTimer.Start()
+            EventHud.Show(MatchStartText(EliminationsToWin), ?DisplayTime := 6.0)
+            Print("RELOAD RUMBLE started. First to {EliminationsToWin} eliminations.")
+            Gen := MatchGeneration
+            spawn { MatchClock(Gen) }
+            if (MatchLengthSeconds > 60.0):
+                spawn { OneMinuteWarning(Gen) }
+            if (MatchLengthSeconds > 45.0):
+                spawn { LateWarnings(Gen) }
+            if (EventsEnabled?):
+                spawn { EventLoop(Gen) }
+            spawn { ShowRampHint(Gen) }
+            if (HasCareer()):
+                spawn { ShowCareerAfterStart(Gen) }
+            for (Player : GetPlayspace().GetPlayers()):
                 if (Player.GetFortCharacter[]):
                     SetupFighter(Player)
 
-        RefreshBoard()
-        EventHud.Show(MatchStartText(EliminationsToWin), ?DisplayTime := 6.0)
-        Print("RELOAD RUMBLE started. First to {EliminationsToWin} eliminations.")
+    ShowRampHint(Gen:int)<suspends> : void =
+        Sleep(10.0)
+        if (MatchRunning?, Gen = MatchGeneration):
+            EventHud.Show(RampHintText, ?DisplayTime := 3.0)
 
-        spawn { MatchClock() }
-        if (MatchLengthSeconds > 60.0):
-            spawn { OneMinuteWarning() }
-        if (MatchLengthSeconds > 45.0):
-            spawn { LateWarnings() }
-        if (EventsEnabled?):
-            spawn { EventLoop() }
+    ShowCareerAfterStart(Gen:int)<suspends> : void =
+        Sleep(6.0)
+        if (MatchRunning?, Gen = MatchGeneration):
+            ShowCareer()
 
     # --------------------------- players ----------------------------
 
@@ -248,7 +356,7 @@ reload_rumble_device := class(creative_device):
         OwnScore := GetScore(Agent)
         GunScore := EffectiveScore(OwnScore)
         ApplyLoadout(Agent, GunScore)
-        if (GunScore > OwnScore, not EventTier?):
+        if (not PracticeMode?, GunScore > OwnScore, not EventTier?):
             EventHud.Show(CatchUpText(Agent, TierIndexForScore(GunScore) + 1), ?DisplayTime := 3.0)
         if (Character := Agent.GetFortCharacter[]):
             Character.SetHealth(Character.GetMaxHealth())
@@ -259,11 +367,35 @@ reload_rumble_device := class(creative_device):
             Sub := Character.EliminatedEvent().Subscribe(OnEliminated)
             if (set ElimSubs[Agent] = Sub) {}
             spawn { EndSpawnProtection(Character) }
+            if (set HealthWatchGen[Agent] = GetHealthWatchGen(Agent) + 1) {}
+            spawn { WatchHealth(Agent, GetHealthWatchGen(Agent), MatchGeneration) }
 
     EndSpawnProtection(Character:fort_character)<suspends> : void =
         Sleep(SpawnProtectionSeconds)
         if (Character.IsActive[]):
             Character.SetVulnerability(true)
+
+    # Low-health cue: once per spawn, when health drops below 30 percent.
+    WatchHealth(Agent:agent, WatchGen:int, MatchGen:int)<suspends> : void =
+        loop:
+            Sleep(1.0)
+            if (not MatchRunning?):
+                break
+            if (MatchGen <> MatchGeneration):
+                break
+            if (WatchGen <> GetHealthWatchGen(Agent)):
+                break
+            if (Character := Agent.GetFortCharacter[]):
+                MaxHealth := Character.GetMaxHealth()
+                if (MaxHealth > 0.0, Character.GetHealth() < MaxHealth * 0.3):
+                    EventHud.Show(LowHealthText, ?DisplayTime := 1.5)
+                    break
+
+    GetHealthWatchGen(Agent:agent)<transacts> : int =
+        if (G := HealthWatchGen[Agent]):
+            G
+        else:
+            0
 
     # --------------------------- eliminations --------------------------
 
@@ -285,28 +417,58 @@ reload_rumble_device := class(creative_device):
     ScoreElimination(Killer:agent, Victim:agent) : void =
         if (MatchRunning?):
             OldScore := GetScore(Killer)
-            NewScore := NextScore(OldScore)
+            NewScore := NextScore(OldScore, KillValueFor(Killer))
             if (set Scores[Killer] = NewScore):
                 ReloadFighter(Killer, NewScore)
                 set KillTick = KillTick + 1
                 if (IsRevenge(Killer, Victim)?):
+                    if (set Revenges[Killer] = GetRevenges(Killer) + 1) {}
                     EventHud.Show(RevengeText(Killer, Victim), ?DisplayTime := 3.5)
                 else:
                     ShowKillBanner(Killer, Victim, NewScore)
                 TrackStreak(Killer, Victim, KillTick)
+                if (set MaxTiers[Killer] = MaxInt(GetMaxTier(Killer), TierIndexForScore(NewScore) + 1)) {}
+                if (set CareerKills[Killer] = GetCareerKills(Killer) + 1) {}
+                if (set CareerBestStreak[Killer] = MaxInt(GetCareerBestStreak(Killer), GetStreak(Killer))) {}
+                UpdateLeader()
                 RefreshBoard()
-                if (NewScore >= EliminationsToWin):
-                    EndMatch(Killer)
-                else if (Overtime?):
-                    EndMatch(Killer)
+                if (not PracticeMode?):
+                    if (NewScore >= EliminationsToWin):
+                        EndMatch(Killer)
+                    else if (Overtime?):
+                        EndMatch(Killer)
 
     # A kill never takes a score past the goal, even during Double Reload.
-    NextScore(OldScore:int)<transacts> : int =
-        Raw := OldScore + KillValue
-        if (Raw > EliminationsToWin):
-            EliminationsToWin
+    # Solo Lab uses a high cap so the score can keep climbing.
+    NextScore(OldScore:int, Value:int)<transacts> : int =
+        Raw := OldScore + Value
+        if (Raw > ScoreCap()):
+            ScoreCap()
         else:
             Raw
+
+    ScoreCap()<transacts> : int =
+        if (PracticeMode?):
+            999
+        else:
+            EliminationsToWin
+
+    # HOT ZONE doubles a kill only when the killer is on the center platform.
+    KillValueFor(Killer:agent)<transacts> : int =
+        if (HotZoneActive?, IsOnPlatform(Killer)):
+            KillValue * 2
+        else:
+            KillValue
+
+    IsOnPlatform(Agent:agent)<transacts> : logic =
+        if (Character := Agent.GetFortCharacter[]):
+            Pos := Character.GetTransform().Translation
+            if (Pos.X > -620.0, Pos.X < 620.0, Pos.Y > -620.0, Pos.Y < 620.0, Pos.Z > 120.0):
+                true
+            else:
+                false
+        else:
+            false
 
     VictimDown(Victim:agent) : void =
         if (set Streaks[Victim] = 0) {}
@@ -316,40 +478,69 @@ reload_rumble_device := class(creative_device):
     # ----------------------------- events -------------------------------
 
     # One random event at FirstEventSeconds, then one every EventGapSeconds.
-    EventLoop()<suspends> : void =
-        Sleep(FirstEventSeconds)
+    # The 3 s inbound warning is part of the lead time, so FirstEventSeconds
+    # and EventGapSeconds are still the time to the event start.
+    EventLoop(Gen:int)<suspends> : void =
+        Sleep(EventLead(FirstEventSeconds))
         loop:
-            if (MatchRunning?):
-                RunRandomEvent()
+            if (MatchRunning?, Gen = MatchGeneration):
+                RunRandomEvent(Gen)
             else:
                 break
-            Sleep(EventGapSeconds)
+            Sleep(EventLead(EventGapSeconds))
 
-    RunRandomEvent()<suspends> : void =
+    EventLead(Seconds:float)<transacts> : float =
+        if (Seconds > 4.0):
+            Seconds - 3.0
+        else:
+            0.0
+
+    RunRandomEvent(Gen:int)<suspends> : void =
         EventHud.Show(InboundText, ?DisplayTime := 2.5)
         Sleep(3.0)
         if (not MatchRunning?):
             return
-        if (GetRandomInt(0, 1) = 0):
+        if (Gen <> MatchGeneration):
+            return
+        Roll := GetRandomInt(0, 2)
+        if (Roll = 0):
             set EventTier = option{4}
             EventHud.Show(GoldenText, ?DisplayTime := 4.0)
             RefreshLoadouts()
             Print("RELOAD RUMBLE: event GOLDEN GUN for {GoldenGunSeconds}s.")
+            spawn { EventFiveWarning(Gen, "GOLDEN GUN", GoldenGunSeconds) }
             Sleep(GoldenGunSeconds)
             set EventTier = false
-            if (MatchRunning?):
+            if (MatchRunning?, Gen = MatchGeneration):
                 EventHud.Show(EventOverText, ?DisplayTime := 3.0)
                 RefreshLoadouts()
                 Print("RELOAD RUMBLE: event over.")
-        else:
+        else if (Roll = 1):
             set KillValue = 2
             EventHud.Show(DoubleText, ?DisplayTime := 4.0)
             Print("RELOAD RUMBLE: event DOUBLE RELOAD for {DoubleReloadSeconds}s.")
+            spawn { EventFiveWarning(Gen, "DOUBLE RELOAD", DoubleReloadSeconds) }
             Sleep(DoubleReloadSeconds)
             set KillValue = 1
-            if (MatchRunning?):
+            if (MatchRunning?, Gen = MatchGeneration):
                 EventHud.Show(EventOverText, ?DisplayTime := 3.0)
                 Print("RELOAD RUMBLE: event over.")
+        else:
+            set HotZoneActive = true
+            EventHud.Show(HotZoneText, ?DisplayTime := 4.0)
+            Print("RELOAD RUMBLE: event HOT ZONE for {HotZoneSeconds}s.")
+            spawn { EventFiveWarning(Gen, "HOT ZONE", HotZoneSeconds) }
+            Sleep(HotZoneSeconds)
+            set HotZoneActive = false
+            if (MatchRunning?, Gen = MatchGeneration):
+                EventHud.Show(HotZoneOverText, ?DisplayTime := 3.0)
+                Print("RELOAD RUMBLE: event over.")
+
+    EventFiveWarning(Gen:int, Name:string, Duration:float)<suspends> : void =
+        if (Duration > 6.0):
+            Sleep(Duration - 5.0)
+            if (MatchRunning?, Gen = MatchGeneration):
+                EventHud.Show(EventFiveText(Name), ?DisplayTime := 2.5)
 
     # Give every live player the gun for the current event or tier.
     # EffectiveScore keeps the catch-up gun after an event ends.
@@ -359,14 +550,26 @@ reload_rumble_device := class(creative_device):
 
     # Tier 5 during Golden Gun, otherwise the normal ladder tier.
     LoadoutTierFor(Score:int)<transacts> : int =
-        if (EventTier?):
+        if (PracticeMode?):
+            PracticeTierIndex()
+        else if (EventTier?):
             4
         else:
             TierIndexForScore(Score)
 
+    PracticeTierIndex()<transacts> : int =
+        if (PracticeTier < 0):
+            0
+        else if (PracticeTier > 4):
+            4
+        else:
+            PracticeTier
+
     # Short event name for kill banners, so the event stays visible.
     EventTag() : string =
-        if (EventTier?):
+        if (HotZoneActive?):
+            "HOT ZONE"
+        else if (EventTier?):
             "GOLDEN GUN"
         else if (KillValue > 1):
             "DOUBLE RELOAD"
@@ -393,6 +596,7 @@ reload_rumble_device := class(creative_device):
         if (set Streaks[Killer] = Streak):
             if (Streak > BestStreak):
                 set BestStreak = Streak
+            if (set BestStreaks[Killer] = MaxInt(GetBestStreak(Killer), Streak)) {}
         if (set Streaks[Victim] = 0) {}
         if (set LastKiller[Victim] = Killer) {}
         if (Streak >= 3):
@@ -412,11 +616,11 @@ reload_rumble_device := class(creative_device):
         Tag := EventTag()
         if (FirstBlood?):
             set FirstBlood = false
-            EventHud.Show(FirstBloodKillText(Killer, Victim, Score, EliminationsToWin, Tier, Gun, Tag), ?DisplayTime := 4.0)
-        else if (Score = EliminationsToWin - 1):
+            EventHud.Show(FirstBloodKillText(Killer, Victim, Score, ScoreCap(), Tier, Gun, Tag), ?DisplayTime := 4.0)
+        else if (not PracticeMode?, Score = EliminationsToWin - 1):
             EventHud.Show(MatchPointText(Killer), ?DisplayTime := 3.0)
         else:
-            EventHud.Show(KillText(Killer, Victim, Score, EliminationsToWin, Tier, Gun, Tag), ?DisplayTime := 3.0)
+            EventHud.Show(KillText(Killer, Victim, Score, ScoreCap(), Tier, Gun, Tag), ?DisplayTime := 3.0)
 
     # The reload: full health, full shield, fresh weapon at your current tier.
     ReloadFighter(Agent:agent, Score:int) : void =
@@ -496,39 +700,42 @@ reload_rumble_device := class(creative_device):
     # ------------------------------- HUD -------------------------------
 
     RefreshBoard() : void =
-        Players := GetPlayspace().GetPlayers()
-        if (A := Players[0], B := Players[1], C := Players[2]):
-            BoardHud.Show(BoardText3(A, GetScore(A), B, GetScore(B), C, GetScore(C), EliminationsToWin), ?DisplayTime := 0.0)
-        else if (A := Players[0], B := Players[1]):
-            BoardHud.Show(BoardText2(A, GetScore(A), B, GetScore(B), EliminationsToWin), ?DisplayTime := 0.0)
-        else if (A := Players[0]):
-            BoardHud.Show(BoardText1(A, GetScore(A), EliminationsToWin), ?DisplayTime := 0.0)
+        if (PracticeMode?):
+            BoardHud.Show(PracticeBoardText(PracticeTierIndex() + 1), ?DisplayTime := 0.0)
         else:
-            BoardHud.Show(WaitingText(Players.Length), ?DisplayTime := 0.0)
+            Players := GetPlayspace().GetPlayers()
+            if (A := Players[0], B := Players[1], C := Players[2]):
+                BoardHud.Show(BoardText3(A, GetScore(A), B, GetScore(B), C, GetScore(C), EliminationsToWin), ?DisplayTime := 0.0)
+            else if (A := Players[0], B := Players[1]):
+                BoardHud.Show(BoardText2(A, GetScore(A), B, GetScore(B), EliminationsToWin), ?DisplayTime := 0.0)
+            else if (A := Players[0]):
+                BoardHud.Show(BoardText1(A, GetScore(A), EliminationsToWin), ?DisplayTime := 0.0)
+            else:
+                BoardHud.Show(WaitingText(Players.Length), ?DisplayTime := 0.0)
 
     # ------------------------------ clock ------------------------------
 
-    MatchClock()<suspends> : void =
+    MatchClock(Gen:int)<suspends> : void =
         Sleep(MatchLengthSeconds)
-        if (MatchRunning?):
+        if (MatchRunning?, Gen = MatchGeneration):
             TimeExpired()
 
-    OneMinuteWarning()<suspends> : void =
+    OneMinuteWarning(Gen:int)<suspends> : void =
         Sleep(MatchLengthSeconds - 60.0)
-        if (MatchRunning?):
+        if (MatchRunning?, Gen = MatchGeneration):
             EventHud.Show(OneMinuteText, ?DisplayTime := 3.0)
 
-    LateWarnings()<suspends> : void =
+    LateWarnings(Gen:int)<suspends> : void =
         Sleep(MatchLengthSeconds - 30.0)
-        if (MatchRunning?):
+        if (MatchRunning?, Gen = MatchGeneration):
             EventHud.Show(ThirtyText, ?DisplayTime := 3.0)
         Sleep(20.0)
-        if (MatchRunning?):
+        if (MatchRunning?, Gen = MatchGeneration):
             EventHud.Show(TenText, ?DisplayTime := 3.0)
 
-    OvertimeClock()<suspends> : void =
+    OvertimeClock(Gen:int)<suspends> : void =
         Sleep(120.0)
-        if (Overtime?):
+        if (Overtime?, Gen = MatchGeneration):
             TopScore := GetTopScore()
             if (CountPlayersAtScore(TopScore) > 1):
                 EndDraw()
@@ -545,7 +752,7 @@ reload_rumble_device := class(creative_device):
         else if (CountPlayersAtScore(TopScore) > 1):
             set Overtime = true
             EventHud.Show(OvertimeText, ?DisplayTime := 5.0)
-            spawn { OvertimeClock() }
+            spawn { OvertimeClock(MatchGeneration) }
         else:
             if (Leader := FindPlayerWithScore(TopScore)?):
                 EndMatch(Leader)
@@ -575,27 +782,127 @@ reload_rumble_device := class(creative_device):
                 return option{Player}
         false
 
+    # ----------------------------- recap -------------------------------
+
+    ShowRecap() : void =
+        Players := GetPlayspace().GetPlayers()
+        if (A := Players[0], B := Players[1], C := Players[2]):
+            EventHud.Show(RecapText3(A, GetScore(A), GetBestStreak(A), GetRevenges(A), GetMaxTier(A), B, GetScore(B), GetBestStreak(B), GetRevenges(B), GetMaxTier(B), C, GetScore(C), GetBestStreak(C), GetRevenges(C), GetMaxTier(C)), ?DisplayTime := 0.0)
+        else if (A := Players[0], B := Players[1]):
+            EventHud.Show(RecapText2(A, GetScore(A), GetBestStreak(A), GetRevenges(A), GetMaxTier(A), B, GetScore(B), GetBestStreak(B), GetRevenges(B), GetMaxTier(B)), ?DisplayTime := 0.0)
+        else if (A := Players[0]):
+            EventHud.Show(RecapText1(A, GetScore(A), GetBestStreak(A), GetRevenges(A), GetMaxTier(A)), ?DisplayTime := 0.0)
+
+    ShowCareer() : void =
+        Players := GetPlayspace().GetPlayers()
+        if (A := Players[0], B := Players[1], C := Players[2]):
+            EventHud.Show(CareerText3(A, GetCareerWins(A), GetCareerKills(A), GetCareerBestStreak(A), B, GetCareerWins(B), GetCareerKills(B), GetCareerBestStreak(B), C, GetCareerWins(C), GetCareerKills(C), GetCareerBestStreak(C)), ?DisplayTime := 0.0)
+        else if (A := Players[0], B := Players[1]):
+            EventHud.Show(CareerText2(A, GetCareerWins(A), GetCareerKills(A), GetCareerBestStreak(A), B, GetCareerWins(B), GetCareerKills(B), GetCareerBestStreak(B)), ?DisplayTime := 0.0)
+        else if (A := Players[0]):
+            EventHud.Show(CareerText1(A, GetCareerWins(A), GetCareerKills(A), GetCareerBestStreak(A)), ?DisplayTime := 0.0)
+
+    HasCareer()<transacts> : logic =
+        for (Player : GetPlayspace().GetPlayers()):
+            if (GetCareerKills(Player) > 0):
+                return true
+        false
+
+    GetBestStreak(Agent:agent)<transacts> : int =
+        if (S := BestStreaks[Agent]):
+            S
+        else:
+            0
+
+    GetRevenges(Agent:agent)<transacts> : int =
+        if (S := Revenges[Agent]):
+            S
+        else:
+            0
+
+    GetMaxTier(Agent:agent)<transacts> : int =
+        if (S := MaxTiers[Agent]):
+            S
+        else:
+            0
+
+    GetCareerKills(Agent:agent)<transacts> : int =
+        if (S := CareerKills[Agent]):
+            S
+        else:
+            0
+
+    GetCareerWins(Agent:agent)<transacts> : int =
+        if (S := CareerWins[Agent]):
+            S
+        else:
+            0
+
+    GetCareerBestStreak(Agent:agent)<transacts> : int =
+        if (S := CareerBestStreak[Agent]):
+            S
+        else:
+            0
+
+    MaxInt(A:int, B:int)<transacts> : int =
+        if (A > B):
+            A
+        else:
+            B
+
+    UpdateLeader() : void =
+        Top := GetTopScore()
+        if (Top > LastTopScore):
+            set LastTopScore = Top
+            if (NewLeader := FindPlayerWithScore(Top)?):
+                EventHud.Show(LeaderText(NewLeader), ?DisplayTime := 2.5)
+
     # ----------------------------- finish ------------------------------
 
     EndMatch(Winner:agent) : void =
-        if (MatchRunning?):
-            set MatchRunning = false
-            set Overtime = false
-            EventHud.Show(VictoryText(Winner, GetScore(Winner), BestStreak), ?DisplayTime := 0.0)
-            Print("RELOAD RUMBLE: match over. Best streak {BestStreak}.")
-            spawn { FinishGame() }
+        if (not PracticeMode?):
+            if (MatchRunning?):
+                set MatchRunning = false
+                set Overtime = false
+                if (set CareerWins[Winner] = GetCareerWins(Winner) + 1) {}
+                EventHud.Show(VictoryText(Winner, GetScore(Winner), BestStreak), ?DisplayTime := 0.0)
+                Print("RELOAD RUMBLE: match over. Best streak {BestStreak}.")
+                spawn { PostMatch(MatchGeneration) }
 
     # No score, or still tied after overtime: end with a draw.
     EndDraw() : void =
-        if (MatchRunning?):
-            set MatchRunning = false
-            set Overtime = false
-            EventHud.Show(DrawText, ?DisplayTime := 0.0)
-            Print("RELOAD RUMBLE: time up, draw.")
-            spawn { FinishGame() }
+        if (not PracticeMode?):
+            if (MatchRunning?):
+                set MatchRunning = false
+                set Overtime = false
+                EventHud.Show(DrawText, ?DisplayTime := 0.0)
+                Print("RELOAD RUMBLE: time up, draw.")
+                spawn { PostMatch(MatchGeneration) }
+
+    # Recap, then a rematch in the same session or the end game.
+    PostMatch(Gen:int)<suspends> : void =
+        Sleep(1.5)
+        if (Gen = MatchGeneration, not MatchRunning?):
+            ShowRecap()
+            Sleep(RecapHold())
+            if (Gen = MatchGeneration, not MatchRunning?):
+                if (RematchEnabled?):
+                    EventHud.Show(RematchText(3), ?DisplayTime := 0.0)
+                    Sleep(3.0)
+                    if (Gen = MatchGeneration, not MatchRunning?):
+                        StartMatch()
+                else:
+                    FinishGame(Gen)
+
+    RecapHold()<transacts> : float =
+        if (RematchDelaySeconds - 4.5 < 0.5):
+            0.5
+        else:
+            RematchDelaySeconds - 4.5
 
     # The winner can leave during the delay. Any current player can end the game.
-    FinishGame()<suspends> : void =
+    FinishGame(Gen:int)<suspends> : void =
         Sleep(3.5)
-        if (Player := GetPlayspace().GetPlayers()[0]):
-            EndGameDevice.Activate(Player)
+        if (Gen = MatchGeneration):
+            if (Player := GetPlayspace().GetPlayers()[0]):
+                EndGameDevice.Activate(Player)

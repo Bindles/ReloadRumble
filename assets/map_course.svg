@@ -1,112 +1,695 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="title desc">
-  <title id="title">Shatter Yard - top-down plan</title>
-  <desc id="desc">A 51 metre octagon arena for 3 players. Center reload platform, 4 ramps, 3 spawn decks 120 degrees apart, 9 ring cover props, 6 edge cover props, 3 towers and a sealed 40-container wall ring. The 74 placements are the rows of the Placements table in rr_arena.verse.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">Shatter Yard top-down plan</title>
+<desc id="mapDesc">A 51 metre octagon arena. 40 shipping containers form a sealed wall ring, a 3 by 3 solid platform sits at the center with four ramps, three spawn decks sit 120 degrees apart, nine cover containers ring the platform, six edge covers sit near the wall, three oil-rig towers block the lanes, and six lane guides connect the two lower decks to the side ramps. 80 props in total, generated from the Placements table in rr_arena.verse.</desc>
+<defs>
+  <radialGradient id="floorGlow" cx="50%" cy="50%" r="58%">
+    <stop offset="0" stop-color="#101b2c"/>
+    <stop offset=".62" stop-color="#0a111c"/>
+    <stop offset="1" stop-color="#060a11"/>
+  </radialGradient>
+  <linearGradient id="wallFill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3d140d"/>
+    <stop offset="1" stop-color="#1b0806"/>
+  </linearGradient>
+  <linearGradient id="plateFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3a2a12"/>
+    <stop offset="1" stop-color="#1e1509"/>
+  </linearGradient>
+  <linearGradient id="deckFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#123024"/>
+    <stop offset="1" stop-color="#081a13"/>
+  </linearGradient>
+  <linearGradient id="rampFill" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#2a1c0a"/>
+    <stop offset="1" stop-color="#5c3d12"/>
+  </linearGradient>
+  <linearGradient id="coverFill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1d2a3d"/>
+    <stop offset="1" stop-color="#101823"/>
+  </linearGradient>
+  <linearGradient id="edgeFill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#17202e"/>
+    <stop offset="1" stop-color="#0d131c"/>
+  </linearGradient>
+  <linearGradient id="towerFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#241b45"/>
+    <stop offset="1" stop-color="#120e24"/>
+  </linearGradient>
+  <linearGradient id="laneFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0d2b2a"/>
+    <stop offset="1" stop-color="#071a19"/>
+  </linearGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+    <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+  </radialGradient>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="floorClip"><polygon points="1078.57,401.77 798.23,121.43 401.77,121.43 121.43,401.77 121.43,798.23 401.77,1078.57 798.23,1078.57 1078.57,798.23"/></clipPath>
+</defs>
 
-  <defs>
-    <radialGradient id="ground" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#1b2430"/>
-      <stop offset="100%" stop-color="#0d1117"/>
-    </radialGradient>
-  </defs>
+<rect width="1200" height="1200" rx="26" fill="#060a11"/>
+<polygon points="1078.57,401.77 798.23,121.43 401.77,121.43 121.43,401.77 121.43,798.23 401.77,1078.57 798.23,1078.57 1078.57,798.23" fill="url(#floorGlow)" stroke="#7fa6ff" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="7 7"/>
+<g clip-path="url(#floorClip)" stroke="#6f8fc9" stroke-opacity=".075" stroke-width="1"><line x1="31.68" y1="1168.32" x2="31.68" y2="31.68"/><line x1="31.68" y1="1168.32" x2="1168.32" y2="1168.32"/><line x1="126.4" y1="1168.32" x2="126.4" y2="31.68"/><line x1="31.68" y1="1073.6" x2="1168.32" y2="1073.6"/><line x1="221.12" y1="1168.32" x2="221.12" y2="31.68"/><line x1="31.68" y1="978.88" x2="1168.32" y2="978.88"/><line x1="315.84" y1="1168.32" x2="315.84" y2="31.68"/><line x1="31.68" y1="884.16" x2="1168.32" y2="884.16"/><line x1="410.56" y1="1168.32" x2="410.56" y2="31.68"/><line x1="31.68" y1="789.44" x2="1168.32" y2="789.44"/><line x1="505.28" y1="1168.32" x2="505.28" y2="31.68"/><line x1="31.68" y1="694.72" x2="1168.32" y2="694.72"/><line x1="600" y1="1168.32" x2="600" y2="31.68"/><line x1="31.68" y1="600" x2="1168.32" y2="600"/><line x1="694.72" y1="1168.32" x2="694.72" y2="31.68"/><line x1="31.68" y1="505.28" x2="1168.32" y2="505.28"/><line x1="789.44" y1="1168.32" x2="789.44" y2="31.68"/><line x1="31.68" y1="410.56" x2="1168.32" y2="410.56"/><line x1="884.16" y1="1168.32" x2="884.16" y2="31.68"/><line x1="31.68" y1="315.84" x2="1168.32" y2="315.84"/><line x1="978.88" y1="1168.32" x2="978.88" y2="31.68"/><line x1="31.68" y1="221.12" x2="1168.32" y2="221.12"/><line x1="1073.6" y1="1168.32" x2="1073.6" y2="31.68"/><line x1="31.68" y1="126.4" x2="1168.32" y2="126.4"/><line x1="1168.32" y1="1168.32" x2="1168.32" y2="31.68"/><line x1="31.68" y1="31.68" x2="1168.32" y2="31.68"/></g>
+<circle r="231.25" cx="600" cy="600" fill="none" stroke="#7fa6ff" stroke-opacity=".1" stroke-dasharray="3 6"/>
+<circle r="351.5" cx="600" cy="600" fill="none" stroke="#7fa6ff" stroke-opacity=".08" stroke-dasharray="3 6"/>
 
-  <rect width="900" height="900" fill="#0d1117"/>
-  <circle cx="450" cy="450" r="330" fill="url(#ground)"/>
-
-  <!-- octagon floor -->
-  <polygon points="525.0,268.9 631.1,375.0 631.1,525.0 525.0,631.1 375.0,631.1 268.9,525.0 268.9,375.0 375.0,268.9"
-           fill="#161b22" stroke="#ff7a45" stroke-width="10" stroke-linejoin="round"/>
-
-  <!-- center platform -->
-  <rect x="411.5" y="411.5" width="77" height="77" rx="6" fill="#f2c94c" fill-opacity="0.18" stroke="#f2c94c" stroke-width="4"/>
-  <text x="450" y="455" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f2c94c">RELOAD</text>
-  <text x="450" y="471" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f2c94c">PLATFORM</text>
-
-  <!-- ramps: 4, one on each platform edge -->
-  <g fill="#f2c94c" fill-opacity="0.55" stroke="#f2c94c" stroke-width="2">
-    <polygon points="474.5,407.6 458.0,423.4 491.0,432.0"/>
-    <polygon points="474.5,492.4 458.0,476.6 491.0,468.0"/>
-    <polygon points="401.0,450 417.5,433.5 417.5,466.5"/>
-    <polygon points="499.0,450 482.5,433.5 482.5,466.5"/>
+<g class="layer-walls">
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1078.6 792.4) rotate(-90)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-
-  <!-- cover -->
-  <g fill="#8b949e" fill-opacity="0.9">
-    <rect x="474" y="361" width="12" height="12" rx="2"/>
-    <rect x="519" y="400" width="12" height="12" rx="2"/>
-    <rect x="530" y="459" width="12" height="12" rx="2"/>
-    <rect x="500" y="511" width="12" height="12" rx="2"/>
-    <rect x="444" y="531" width="12" height="12" rx="2"/>
-    <rect x="388" y="511" width="12" height="12" rx="2"/>
-    <rect x="358" y="459" width="12" height="12" rx="2"/>
-    <rect x="369" y="400" width="12" height="12" rx="2"/>
-    <rect x="414" y="361" width="12" height="12" rx="2"/>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1078.6 696.2) rotate(-90)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-
-  <!-- edge cover -->
-  <g fill="#8b949e" fill-opacity="0.55">
-    <rect x="445" y="298" width="11" height="11" rx="2"/>
-    <rect x="572" y="371" width="11" height="11" rx="2"/>
-    <rect x="572" y="518" width="11" height="11" rx="2"/>
-    <rect x="445" y="592" width="11" height="11" rx="2"/>
-    <rect x="317" y="518" width="11" height="11" rx="2"/>
-    <rect x="317" y="371" width="11" height="11" rx="2"/>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1078.6 600) rotate(-90)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-
-  <!-- towers -->
-  <g fill="#58a6ff" fill-opacity="0.9">
-    <circle cx="507.8" cy="350.0" r="9"/>
-    <circle cx="507.8" cy="550.0" r="9"/>
-    <circle cx="334.5" cy="450.0" r="9"/>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1078.6 503.8) rotate(-90)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-
-  <!-- spawn decks -->
-  <g>
-    <rect x="566" y="428" width="34" height="44" rx="5" fill="#3fb950" fill-opacity="0.25" stroke="#3fb950" stroke-width="3"/>
-    <text x="583" y="455" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#3fb950">P1</text>
-
-    <rect x="366.5" y="543.2" width="34" height="44" rx="5" fill="#3fb950" fill-opacity="0.25" stroke="#3fb950" stroke-width="3" transform="rotate(-60 383.5 565.2)"/>
-    <text x="383.5" y="570" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#3fb950">P2</text>
-
-    <rect x="366.5" y="312.8" width="34" height="44" rx="5" fill="#3fb950" fill-opacity="0.25" stroke="#3fb950" stroke-width="3" transform="rotate(60 383.5 334.8)"/>
-    <text x="383.5" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#3fb950">P3</text>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1078.6 407.6) rotate(-90)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-
-  <!-- axis + scale -->
-  <g stroke="#30363d" stroke-width="2">
-    <line x1="450" y1="450" x2="450" y2="240"/>
-    <line x1="450" y1="450" x2="640" y2="450"/>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1074.47 397.63) rotate(-135)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-  <text x="450" y="232" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6e7681">+X</text>
-  <text x="652" y="454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6e7681">+Y</text>
-
-  <!-- headings -->
-  <text x="450" y="56" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#e6edf3" letter-spacing="2">SHATTER YARD</text>
-  <text x="450" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#8b949e">Reload Rumble 1v1v1 · 51 m octagon · 74 props from the Placements table</text>
-
-  <!-- legend -->
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#e6edf3">
-    <rect x="60" y="700" width="18" height="18" fill="#3fb950" fill-opacity="0.25" stroke="#3fb950" stroke-width="2"/>
-    <text x="88" y="714">Spawn deck · 2 pads · 1900 cm out</text>
-
-    <rect x="60" y="732" width="18" height="18" fill="#f2c94c" fill-opacity="0.25" stroke="#f2c94c" stroke-width="2"/>
-    <text x="88" y="746">Center platform · +120 cm · 9 plates · 4 ramps</text>
-
-    <rect x="60" y="764" width="18" height="18" fill="#8b949e"/>
-    <text x="88" y="778">Cover · 9 ring + 6 edge containers</text>
-
-    <circle cx="69" cy="803" r="9" fill="#58a6ff"/>
-    <text x="88" y="808">Tower · 3 props · 1650 cm out</text>
-
-    <rect x="60" y="832" width="18" height="18" fill="none" stroke="#ff7a45" stroke-width="3"/>
-    <text x="88" y="846">Wall ring · 8 sides x 5 containers · 2.93 m high</text>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1006.44 329.6) rotate(-135)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
-
-  <!-- key numbers -->
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8b949e">
-    <text x="700" y="760">Wall midpoint radius: 2587 cm</text>
-    <text x="700" y="782">Side length: 2143 cm</text>
-    <text x="700" y="804">Platform: 1212 cm across</text>
-    <text x="700" y="826">3 lanes, 120° apart</text>
-    <text x="700" y="848">Ramps: 4, one per edge</text>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(938.42 261.58) rotate(-135)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
   </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(870.4 193.56) rotate(-135)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(802.37 125.53) rotate(-135)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(792.4 121.41) rotate(-180)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(696.2 121.41) rotate(-180)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(600 121.41) rotate(-180)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(503.8 121.41) rotate(-180)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(407.6 121.41) rotate(-180)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(397.63 125.53) rotate(-225)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(329.6 193.56) rotate(-225)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(261.58 261.58) rotate(-225)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(193.56 329.6) rotate(-225)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(125.53 397.63) rotate(-225)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(121.41 407.6) rotate(-270)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(121.41 503.8) rotate(-270)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(121.41 600) rotate(-270)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(121.41 696.2) rotate(-270)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(121.41 792.4) rotate(-270)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(125.53 802.37) rotate(-315)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(193.56 870.4) rotate(-315)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(261.58 938.42) rotate(-315)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(329.6 1006.44) rotate(-315)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(397.63 1074.47) rotate(-315)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(407.6 1078.6) rotate(0)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(503.8 1078.6) rotate(0)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(600 1078.6) rotate(0)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(696.2 1078.6) rotate(0)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(792.4 1078.6) rotate(0)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(802.37 1074.47) rotate(-45)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(870.4 1006.44) rotate(-45)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(938.42 938.42) rotate(-45)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1006.44 870.4) rotate(-45)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
+    <g transform="translate(1074.47 802.37) rotate(-45)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3.5" fill="url(#wallFill)" stroke="#ff5a36" stroke-opacity=".62" stroke-width="1.1"/>
+      <rect x="-50.085" y="-17.43" width="100.17" height="34.86" rx="1.5" fill="none" stroke="#ff8a63" stroke-opacity=".18" stroke-width=".8"/>
+      <line x1="-47.085" y1="0" x2="47.085" y2="0" stroke="#ff8a63" stroke-opacity=".14" stroke-width=".8"/>
+    </g>
+  </g></g>
+
+<g class="layer-platform">
+  
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(535.25 664.75) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(535.25 600) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(535.25 535.25) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(600 664.75) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(600 600) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(600 535.25) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(664.75 664.75) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(664.75 600) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
+    <g transform="translate(664.75 535.25) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#plateFill)" stroke="#ffc857" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#ffc857" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <rect x="487.89" y="487.89" width="224.22" height="224.22" rx="7" fill="none" stroke="#ffc857" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="600" y="598" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="500" letter-spacing="2" fill="#ffd98a" paint-order="stroke" stroke="#060a11" stroke-width="4">RELOAD PLATFORM</text>
+  <text x="600" y="615" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="2" fill="#ffc857" fill-opacity=".7" paint-order="stroke" stroke="#060a11" stroke-width="3">+120 CM · 12.1 M</text>
+</g>
+
+<g class="layer-ramps">
+  
+  <g class="map-part" data-tip="Ramp · 5.12 m wide · rises to +120 cm">
+    <g transform="translate(600 393.17) rotate(-180)">
+      <polygon points="-47.36,0 47.36,0 47.36,-94.72 -47.36,-94.72" fill="url(#rampFill)" stroke="#ffc857" stroke-opacity=".75" stroke-width="1.2"/>
+      <path d="M -16.1024 -13.732799999999997 L 0 -22.732799999999997 L 16.1024 -13.732799999999997" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -38.36 L 0 -47.36 L 16.1024 -38.36" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -62.9872 L 0 -71.9872 L 16.1024 -62.9872" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Ramp · 5.12 m wide · rises to +120 cm">
+    <g transform="translate(600 806.83) rotate(0)">
+      <polygon points="-47.36,0 47.36,0 47.36,-94.72 -47.36,-94.72" fill="url(#rampFill)" stroke="#ffc857" stroke-opacity=".75" stroke-width="1.2"/>
+      <path d="M -16.1024 -13.732799999999997 L 0 -22.732799999999997 L 16.1024 -13.732799999999997" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -38.36 L 0 -47.36 L 16.1024 -38.36" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -62.9872 L 0 -71.9872 L 16.1024 -62.9872" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Ramp · 5.12 m wide · rises to +120 cm">
+    <g transform="translate(806.83 600) rotate(-90)">
+      <polygon points="-47.36,0 47.36,0 47.36,-94.72 -47.36,-94.72" fill="url(#rampFill)" stroke="#ffc857" stroke-opacity=".75" stroke-width="1.2"/>
+      <path d="M -16.1024 -13.732799999999997 L 0 -22.732799999999997 L 16.1024 -13.732799999999997" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -38.36 L 0 -47.36 L 16.1024 -38.36" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -62.9872 L 0 -71.9872 L 16.1024 -62.9872" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Ramp · 5.12 m wide · rises to +120 cm">
+    <g transform="translate(393.17 600) rotate(-270)">
+      <polygon points="-47.36,0 47.36,0 47.36,-94.72 -47.36,-94.72" fill="url(#rampFill)" stroke="#ffc857" stroke-opacity=".75" stroke-width="1.2"/>
+      <path d="M -16.1024 -13.732799999999997 L 0 -22.732799999999997 L 16.1024 -13.732799999999997" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -38.36 L 0 -47.36 L 16.1024 -38.36" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.1024 -62.9872 L 0 -71.9872 L 16.1024 -62.9872" fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="600" y="379.17" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.3" fill="#ffc857" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">RAMP 90°</text><text x="600" y="826.83" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.3" fill="#ffc857" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">RAMP 270°</text><text x="868.83" y="603" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.3" fill="#ffc857" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">RAMP 0°</text><text x="331.17" y="603" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.3" fill="#ffc857" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">RAMP 180°</text>
+</g>
+
+<g class="layer-cover">
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(817.38 520.82) rotate(-20)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(715.63 399.64) rotate(-60)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(484.38 399.64) rotate(-120)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(422.77 451.44) rotate(-140)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(382.63 520.82) rotate(-160)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(422.77 748.56) rotate(-220)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(484.38 800.36) rotate(-240)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(715.63 800.36) rotate(-300)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Cover container · 2.93 m tall · ring 1250 cm">
+    <g transform="translate(817.38 679.18) rotate(-340)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#coverFill)" stroke="#9db8dc" stroke-opacity=".58" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#9db8dc" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g></g>
+<g class="layer-edge">
+  <g class="map-part" data-tip="Edge cover · 2.93 m tall · outer band 2100 cm">
+    <g transform="translate(988.5 600) rotate(0)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#edgeFill)" stroke="#7d93b3" stroke-opacity=".42" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#7d93b3" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Edge cover · 2.93 m tall · outer band 2100 cm">
+    <g transform="translate(794.25 263.67) rotate(-60)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#edgeFill)" stroke="#7d93b3" stroke-opacity=".42" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#7d93b3" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Edge cover · 2.93 m tall · outer band 2100 cm">
+    <g transform="translate(405.75 263.67) rotate(-120)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#edgeFill)" stroke="#7d93b3" stroke-opacity=".42" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#7d93b3" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Edge cover · 2.93 m tall · outer band 2100 cm">
+    <g transform="translate(211.5 600) rotate(-180)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#edgeFill)" stroke="#7d93b3" stroke-opacity=".42" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#7d93b3" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Edge cover · 2.93 m tall · outer band 2100 cm">
+    <g transform="translate(405.75 936.33) rotate(-240)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#edgeFill)" stroke="#7d93b3" stroke-opacity=".42" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#7d93b3" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Edge cover · 2.93 m tall · outer band 2100 cm">
+    <g transform="translate(794.25 936.33) rotate(-300)">
+      <rect x="-55.085" y="-22.43" width="110.17" height="44.86" rx="3" fill="url(#edgeFill)" stroke="#7d93b3" stroke-opacity=".42" stroke-width="1"/>
+      <line x1="-49.085" y1="0" x2="49.085" y2="0" stroke="#7d93b3" stroke-opacity=".18" stroke-width=".8"/>
+    </g>
+  </g></g>
+<g class="layer-towers">
+  <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
+    <g transform="translate(864.37 447.38)">
+      <rect x="-51.66" y="-51.66" width="103.32" height="103.32" rx="9" transform="rotate(45)" fill="url(#towerFill)" stroke="#8f7bff" stroke-opacity=".72" stroke-width="1.2"/>
+      <circle r="22.7304" fill="none" stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1"/>
+      <line x1="-64.05839999999999" y1="0" x2="64.05839999999999" y2="0" stroke="#b7a8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <line x1="0" y1="-64.05839999999999" x2="0" y2="64.05839999999999" stroke="#b7a8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <circle r="2" fill="#b7a8ff" fill-opacity=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
+    <g transform="translate(335.63 447.38)">
+      <rect x="-51.66" y="-51.66" width="103.32" height="103.32" rx="9" transform="rotate(45)" fill="url(#towerFill)" stroke="#8f7bff" stroke-opacity=".72" stroke-width="1.2"/>
+      <circle r="22.7304" fill="none" stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1"/>
+      <line x1="-64.05839999999999" y1="0" x2="64.05839999999999" y2="0" stroke="#b7a8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <line x1="0" y1="-64.05839999999999" x2="0" y2="64.05839999999999" stroke="#b7a8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <circle r="2" fill="#b7a8ff" fill-opacity=".8"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
+    <g transform="translate(600 905.25)">
+      <rect x="-51.66" y="-51.66" width="103.32" height="103.32" rx="9" transform="rotate(45)" fill="url(#towerFill)" stroke="#8f7bff" stroke-opacity=".72" stroke-width="1.2"/>
+      <circle r="22.7304" fill="none" stroke="#b7a8ff" stroke-opacity=".5" stroke-width="1"/>
+      <line x1="-64.05839999999999" y1="0" x2="64.05839999999999" y2="0" stroke="#b7a8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <line x1="0" y1="-64.05839999999999" x2="0" y2="64.05839999999999" stroke="#b7a8ff" stroke-opacity=".28" stroke-width=".8"/>
+      <circle r="2" fill="#b7a8ff" fill-opacity=".8"/>
+    </g>
+  </g></g>
+<g class="layer-lanes">
+  <g class="map-part" data-tip="Lane guide · 5.12 m plate · deck to ramp">
+    <g transform="translate(320.1 731.72)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#laneFill)" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <g transform="rotate(-61)">
+        <path d="M -5 -7 L 5 0 L -5 7" fill="none" stroke="#5eead4" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Lane guide · 5.12 m plate · deck to ramp">
+    <g transform="translate(344.51 687.88)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#laneFill)" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <g transform="rotate(-61)">
+        <path d="M -5 -7 L 5 0 L -5 7" fill="none" stroke="#5eead4" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Lane guide · 5.12 m plate · deck to ramp">
+    <g transform="translate(368.75 643.85)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#laneFill)" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <g transform="rotate(-61)">
+        <path d="M -5 -7 L 5 0 L -5 7" fill="none" stroke="#5eead4" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Lane guide · 5.12 m plate · deck to ramp">
+    <g transform="translate(879.9 731.72)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#laneFill)" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <g transform="rotate(-119)">
+        <path d="M -5 -7 L 5 0 L -5 7" fill="none" stroke="#5eead4" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Lane guide · 5.12 m plate · deck to ramp">
+    <g transform="translate(855.49 687.88)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#laneFill)" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <g transform="rotate(-119)">
+        <path d="M -5 -7 L 5 0 L -5 7" fill="none" stroke="#5eead4" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Lane guide · 5.12 m plate · deck to ramp">
+    <g transform="translate(831.25 643.85)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#laneFill)" stroke="#5eead4" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <g transform="rotate(-119)">
+        <path d="M -5 -7 L 5 0 L -5 7" fill="none" stroke="#5eead4" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g></g>
+
+<g class="layer-spawns">
+  
+  <g class="map-part" data-tip="Spawn deck · 5.12 m plate · 2 pads">
+    <g transform="translate(600 248.5) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#deckFill)" stroke="#39e58c" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#39e58c" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Spawn deck · 5.12 m plate · 2 pads">
+    <g transform="translate(295.68 775.75) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#deckFill)" stroke="#39e58c" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#39e58c" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  <g class="map-part" data-tip="Spawn deck · 5.12 m plate · 2 pads">
+    <g transform="translate(904.33 775.75) rotate(0)">
+      <rect x="-47.36" y="-47.36" width="94.72" height="94.72" rx="2" fill="url(#deckFill)" stroke="#39e58c" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="-43.36" y="-43.36" width="86.72" height="86.72" rx="1" fill="none" stroke="#39e58c" stroke-opacity=".14" stroke-width=".7"/>
+    </g>
+  </g>
+  
+  <g class="map-part" data-tip="Spawn pad 1 · (-150, 1900) · faces the center">
+    <circle cx="572.25" cy="248.5" r="10" fill="#39e58c" fill-opacity=".08" filter="url(#glow)"/>
+    <circle cx="572.25" cy="248.5" r="5.4" fill="#0b2a1d" stroke="#39e58c" stroke-width="1.4"/>
+    <g transform="translate(572.25 248.5) rotate(85.48601154199875)">
+      <path d="M 8 0 L 16 -4.6 L 16 4.6 Z" fill="#39e58c" fill-opacity=".9"/>
+    </g>
+    <text x="572.25" y="236.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#39e58c" fill-opacity=".85">1</text>
+  </g>
+  <g class="map-part" data-tip="Spawn pad 2 · (150, 1900) · faces the center">
+    <circle cx="627.75" cy="248.5" r="10" fill="#39e58c" fill-opacity=".08" filter="url(#glow)"/>
+    <circle cx="627.75" cy="248.5" r="5.4" fill="#0b2a1d" stroke="#39e58c" stroke-width="1.4"/>
+    <g transform="translate(627.75 248.5) rotate(94.51398845800125)">
+      <path d="M 8 0 L 16 -4.6 L 16 4.6 Z" fill="#39e58c" fill-opacity=".9"/>
+    </g>
+    <text x="627.75" y="236.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#39e58c" fill-opacity=".85">2</text>
+  </g>
+  <g class="map-part" data-tip="Spawn pad 3 · (-1570, -1080) · faces the center">
+    <circle cx="309.55" cy="799.8" r="10" fill="#39e58c" fill-opacity=".08" filter="url(#glow)"/>
+    <circle cx="309.55" cy="799.8" r="5.4" fill="#0b2a1d" stroke="#39e58c" stroke-width="1.4"/>
+    <g transform="translate(309.55 799.8) rotate(-34.5240083331057)">
+      <path d="M 8 0 L 16 -4.6 L 16 4.6 Z" fill="#39e58c" fill-opacity=".9"/>
+    </g>
+    <text x="309.55" y="787.8" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#39e58c" fill-opacity=".85">3</text>
+  </g>
+  <g class="map-part" data-tip="Spawn pad 4 · (-1720, -820) · faces the center">
+    <circle cx="281.8" cy="751.7" r="10" fill="#39e58c" fill-opacity=".08" filter="url(#glow)"/>
+    <circle cx="281.8" cy="751.7" r="5.4" fill="#0b2a1d" stroke="#39e58c" stroke-width="1.4"/>
+    <g transform="translate(281.8 751.7) rotate(-25.489200556286725)">
+      <path d="M 8 0 L 16 -4.6 L 16 4.6 Z" fill="#39e58c" fill-opacity=".9"/>
+    </g>
+    <text x="281.8" y="739.7" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#39e58c" fill-opacity=".85">4</text>
+  </g>
+  <g class="map-part" data-tip="Spawn pad 5 · (1720, -820) · faces the center">
+    <circle cx="918.2" cy="751.7" r="10" fill="#39e58c" fill-opacity=".08" filter="url(#glow)"/>
+    <circle cx="918.2" cy="751.7" r="5.4" fill="#0b2a1d" stroke="#39e58c" stroke-width="1.4"/>
+    <g transform="translate(918.2 751.7) rotate(-154.5107994437133)">
+      <path d="M 8 0 L 16 -4.6 L 16 4.6 Z" fill="#39e58c" fill-opacity=".9"/>
+    </g>
+    <text x="918.2" y="739.7" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#39e58c" fill-opacity=".85">5</text>
+  </g>
+  <g class="map-part" data-tip="Spawn pad 6 · (1570, -1080) · faces the center">
+    <circle cx="890.45" cy="799.8" r="10" fill="#39e58c" fill-opacity=".08" filter="url(#glow)"/>
+    <circle cx="890.45" cy="799.8" r="5.4" fill="#0b2a1d" stroke="#39e58c" stroke-width="1.4"/>
+    <g transform="translate(890.45 799.8) rotate(-145.47599166689432)">
+      <path d="M 8 0 L 16 -4.6 L 16 4.6 Z" fill="#39e58c" fill-opacity=".9"/>
+    </g>
+    <text x="890.45" y="787.8" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#39e58c" fill-opacity=".85">6</text>
+  </g>
+  
+  <text x="600" y="191.14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.4" fill="#39e58c" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">DECK 90° · 2 PADS</text>
+  
+  <text x="254" y="828.9532" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.4" fill="#39e58c" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">DECK 210°</text>
+  
+  <text x="946.01" y="828.9532" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.4" fill="#39e58c" fill-opacity=".8" paint-order="stroke" stroke="#060a11" stroke-width="3">DECK 330°</text>
+</g>
+
+<g class="layer-labels">
+  <text x="600" y="38" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" letter-spacing="3" fill="#8aa0c4" fill-opacity=".8">SHATTER YARD · TOP-DOWN PLAN</text>
+  <g transform="translate(62 62)">
+    <circle r="19" fill="none" stroke="#8aa0c4" stroke-opacity=".35" stroke-width="1"/>
+    <path d="M 0 10 L 0 -8 M -4 -3 L 0 -9 L 4 -3" fill="none" stroke="#8aa0c4" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="-25" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#8aa0c4" fill-opacity=".8">N</text>
+  </g>
+  <g transform="translate(62 1122)">
+    <line x1="0" y1="0" x2="185" y2="0" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.2"/>
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.2"/>
+    <line x1="185" y1="-4" x2="185" y2="4" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.2"/>
+    <text x="0" y="18" font-family="'JetBrains Mono', monospace" font-size="10.5" letter-spacing="1.5" fill="#8aa0c4" fill-opacity=".75">10 M</text>
+  </g>
+  <text x="1138" y="1122" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10.5" letter-spacing="1.5" fill="#8aa0c4" fill-opacity=".7">80 PROPS · 51 M ACROSS</text>
+</g>
+
+<rect width="1200" height="1200" rx="26" fill="url(#vignette)" pointer-events="none"/>
 </svg>

@@ -4,3 +4,6 @@
 Thumbs.db
 node_modules/
 /tmp/
+
+# local site preview pid
+site/.server.pid

@@ -1,0 +1,135 @@
+// Small repo/site consistency check. Run from the repo root:
+//   bun site/tools/check.mjs
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const read = (p) => readFileSync(join(root, p), "utf8");
+const readIf = (p) => (existsSync(join(root, p)) ? read(p) : "");
+let failed = 0;
+const ok = (label, pass, detail = "") => {
+  console.log(`${pass ? "PASS" : "FAIL"}  ${label}${detail ? ` — ${detail}` : ""}`);
+  if (!pass) failed++;
+};
+
+// 1. README local links
+const readme = read("README.md");
+const mdLinks = [...readme.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((m) => m[1]);
+const localMd = mdLinks.filter((l) => !/^(https?:|mailto:|#)/.test(l));
+const missingMd = localMd.filter((l) => !existsSync(resolve(root, l.split("#")[0])));
+ok("README local links resolve", missingMd.length === 0, missingMd.join(", "));
+
+// 2. Site local assets and anchors
+const html = read("site/public/index.html");
+const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+const missingAnchors = [...new Set(anchors)].filter((a) => !ids.has(a));
+ok("site anchors resolve", missingAnchors.length === 0, missingAnchors.join(", "));
+
+const assetRefs = [...html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)].map((m) => m[1]);
+const missingAssets = [...new Set(assetRefs)].filter((p) => !existsSync(join(root, "site/public", p)));
+ok("site asset references exist", missingAssets.length === 0, missingAssets.join(", "));
+
+// 3. Placement table counts
+const verse = read("Verse/ReloadRumble/rr_arena.verse");
+const rows = [...verse.matchAll(/placement\{Part := arena_part\.(\w+)/g)].map((m) => m[1]);
+const counts = rows.reduce((a, p) => ((a[p] = (a[p] ?? 0) + 1), a), {});
+const expected = { Wall: 40, PlatformPlate: 9, Ramp: 4, Deck: 3, Cover: 9, EdgeCover: 6, Tower: 3, LaneGuide: 6 };
+ok("placement rows total 80", rows.length === 80, String(rows.length));
+ok("placement part counts", Object.entries(expected).every(([p, n]) => counts[p] === n), JSON.stringify(counts));
+ok("arena has the LaneGuide part", verse.includes("LaneGuide") && verse.includes("BuildLaneGuides"));
+
+// 4. Generated maps (site + repo artifact)
+const mapChecks = (label, map) => {
+  const layerCount = (name) => (map.match(new RegExp(`class="layer-${name}"`, "g")) || []).length;
+  ok(`${label} has all eight layers`, ["walls", "platform", "ramps", "cover", "edge", "towers", "lanes", "spawns"].every((l) => layerCount(l) === 1));
+  ok(`${label} has 40 wall parts`, (map.match(/data-tip="Wall container/g) || []).length === 40);
+  ok(`${label} has 9 platform plates`, (map.match(/data-tip="Platform plate/g) || []).length === 9);
+  ok(`${label} has 4 ramps`, (map.match(/data-tip="Ramp/g) || []).length === 4);
+  ok(`${label} has 9 cover + 6 edge`, (map.match(/data-tip="Cover container/g) || []).length === 9 && (map.match(/data-tip="Edge cover/g) || []).length === 6);
+  ok(`${label} has 3 towers`, (map.match(/data-tip="Oil-rig tower/g) || []).length === 3);
+  ok(`${label} has 6 spawn pads`, (map.match(/data-tip="Spawn pad/g) || []).length === 6);
+  ok(`${label} has 6 lane guides`, (map.match(/data-tip="Lane guide/g) || []).length === 6);
+  ok(`${label} says 80 props`, map.includes("80 props") || map.includes("80 PROPS"));
+};
+mapChecks("site map", read("site/public/arena-map.svg"));
+mapChecks("repo map", readIf("assets/map_course.svg"));
+
+// 5. Deploy manifest
+const manifest = JSON.parse(read("site/manifest.json"));
+ok("manifest module type is esm", manifest.modules?.[0]?.type === "esm");
+ok("manifest assets directory", manifest.assetsDirectory === "public");
+ok("manifest entrypoint exists", existsSync(join(root, "site", manifest.entrypoint)));
+
+// 6. README facts
+ok("README says 80 props", /\b80\b/.test(readme) && /props/i.test(readme));
+ok("README links the live site", readme.includes("https://reloadrumble-ky4zxb.freebuff.site"));
+const stale74 = readme
+  .split("\n")
+  .filter(
+    (line) =>
+      /\b74\b/.test(line) &&
+      !/last live|last 74-prop|last build|previous|history|old build|before this|live device still has|1\.0/i.test(line),
+  );
+ok("README has no stale 74 claim", stale74.length === 0, stale74.join(" | "));
+ok("README has no stale catwalk claim", !/catwalk/i.test(readme));
+
+// 7. New feature names and tuning in the gameplay file
+const game = readIf("Verse/ReloadRumble/reload_rumble.verse");
+const features = [
+  "HOT ZONE",
+  "PracticeMode",
+  "PracticeTier",
+  "RematchEnabled",
+  "RematchDelaySeconds",
+  "HotZoneSeconds",
+  "CAREER",
+  "RAMP AHEAD",
+  "RECAP",
+  "REMATCH",
+  "5 SECONDS",
+];
+const missingFeatures = features.filter((f) => !game.includes(f));
+ok("gameplay has the new features", missingFeatures.length === 0, missingFeatures.join(", "));
+ok("gameplay has the leader cue", game.includes("TAKES THE LEAD") || game.includes("LEADER"));
+
+// 8. New docs, publish pack and smoke test
+const files = [
+  "docs/ARENA_ALIGNMENT.md",
+  "docs/PUBLISH_PACK.md",
+  "docs/PLAYTEST.md",
+  "docs/ONBOARDING.md",
+  "publish/thumbnail.svg",
+  "tools/smoke.js",
+  "assets/map_course.svg",
+];
+const missingFiles = files.filter((p) => !existsSync(join(root, p)));
+ok("new docs and files exist", missingFiles.length === 0, missingFiles.join(", "));
+
+const playtest = readIf("docs/PLAYTEST.md");
+ok("playtest has the 3-player and 80/80 checks", /3-player/i.test(playtest) && playtest.includes("80/80"));
+const onboarding = readIf("docs/ONBOARDING.md");
+ok("onboarding has the reload and tier rules", /reload/i.test(onboarding) && /tier/i.test(onboarding));
+const publish = readIf("docs/PUBLISH_PACK.md");
+ok("publish pack names Epic", /epic/i.test(publish));
+const alignment = readIf("docs/ARENA_ALIGNMENT.md");
+ok("alignment doc names the lane guides", /lane guide/i.test(alignment) || alignment.includes("LaneGuide"));
+const thumb = readIf("publish/thumbnail.svg");
+ok("thumbnail is an SVG", thumb.includes("<svg"));
+
+const smoke = readIf("tools/smoke.js");
+ok(
+  "smoke test has dry-run and live markers",
+  smoke.includes("--dry-run") && smoke.includes("80/80") && smoke.includes("RELOAD RUMBLE started"),
+);
+
+// 9. Site content for the new state
+ok("site says 80 props", /\b80\b/.test(html) && /props/i.test(html));
+ok("site has the lane layer chip", html.includes('data-layer="lanes"'));
+ok("site names HOT ZONE", html.includes("HOT ZONE"));
+ok("site names Solo Lab", /solo lab/i.test(html));
+ok("site says compile pending", /compile pending/i.test(html));
+
+console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");
+process.exit(failed ? 1 : 0);

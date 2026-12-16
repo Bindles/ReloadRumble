@@ -1,12 +1,14 @@
 # Shatter Yard - level design spec
 
-Shatter Yard is the arena for **Reload Rumble**, a 3-player free-for-all in UEFN. This spec is the design contract for the live map `ReloadRumble_Built`. It quotes the live project, the Verse source and the task board. The placement table in `Verse/ReloadRumble/rr_arena.verse` is the single source of truth for the 74 props.
+Shatter Yard is the arena for **Reload Rumble**, a 3-player free-for-all in UEFN. This spec is the design contract for the repo 1.1 map `ReloadRumble_Built`. It quotes the live project, the Verse source and the task board. The placement table in `Verse/ReloadRumble/rr_arena.verse` is the single source of truth for the 80 props.
+
+> **Repo 1.1 status (2026-12-16): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design; the new code is not compiled or live yet. The 3-player match is still pending.
 
 Live project: `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`. Content root `fd151410-25c8-423e-8388-58c1fba598bf`. Map `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built`. Template: UEFN FirstIsland.
 
 ## 1. Overview and pillars
 
-Shatter Yard is a 51 m octagon yard cut into 3 equal lanes. Three players start on three spawn decks 120 degrees apart. A raised reload platform sits in the middle. Cover rings the platform, and a low route runs between the cover and the wall.
+Shatter Yard is a 51 m octagon yard cut into 3 equal lanes. Three players start on three spawn decks 120 degrees apart. A raised reload platform sits in the middle. Cover rings the platform, and a low route runs between the cover and the wall. Six lane-guide plates connect the two off-axis decks to the nearest ramps.
 
 The mode is built around one idea: **every kill reloads you**. A kill restores full health and shield and grants a fresh copy of your current-tier weapon. The arena must make that loop fast to read and fair to enter from any lane.
 
@@ -18,6 +20,7 @@ Design pillars:
 4. **Sightlines with breaks.** Three towers at 1650 cm sit between the spawn lanes and block the view from the center down each lane. The middle cannot watch the whole outer band for free.
 5. **No dead space.** Cover sits on a ring, not in the middle, so the platform stays open and the ring stays busy. Edge cover fills the outer band that would otherwise be empty.
 6. **One table, one plan.** Every prop is one row in `Placements`. The builder loops over the rows. There is no second list of X/Y positions in the code, so the code and the plan cannot disagree.
+7. **A clear path to the ramp.** The north deck lines up with the north ramp. The south-west and north-west decks are 30 degrees off the west and east ramps, so six lane-guide plates paint a red path from each deck to the nearest ramp.
 
 The map plan is in [assets/map_course.svg](../assets/map_course.svg). The course walkthrough is in [docs/MAP_COURSE.md](MAP_COURSE.md).
 
@@ -33,13 +36,18 @@ These rules come from `Verse/ReloadRumble/reload_rumble.verse` and the live `RR_
 - **Catch-up:** if a player is more than 6 kills behind the leader, they spawn with the gun for 6 kills behind. A short `CATCH-UP` banner shows. The score does not change. `CatchUpKills = 6`.
 - **Spawn protection:** 2 seconds of invulnerability after spawn. `SpawnProtectionSeconds = 2`.
 - **Respawn:** individual respawn after 3 seconds. The island setting is `RespawnTime = 3.0`, `RespawnWaveType = None` (Individual), `SpawnLimit` blank (no cap).
-- **Yard Events:** enabled. The first event starts at 45 seconds, then one every 75 seconds after the previous event ends. `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`.
+- **Yard Events:** enabled. The first event starts at 45 seconds, then one every 75 seconds after the previous event ends. One of three events is chosen at random. `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`.
   - **Golden Gun:** every player gets the top gun for 20 seconds. `GoldenGunSeconds = 20`.
   - **Double Reload:** every kill counts 2 for 30 seconds. `DoubleReloadSeconds = 30`.
-  - A `YARD EVENT INCOMING` banner shows 3 seconds before the event starts.
+  - **HOT ZONE:** kills on the center platform count 2 for 25 seconds. `HotZoneSeconds = 25`. A kill counts if the killer is on the platform (X/Y within +/-620 cm, Z > 120).
+  - A `YARD EVENT INCOMING` banner shows 3 seconds before the event starts. A `5 SECONDS` banner shows before the event ends.
+- **Solo Lab:** `PracticeMode = true` turns off the timer, events and win condition, and grants `PracticeTier` (0-4) on spawn. `PracticeTier = 4` is tier 5. The board shows a practice banner with the tier and `NO TIMER`. A lone tester can start immediately; there is no lobby wait. AI targets are not included; add a Guard Spawner in UEFN for targets.
+- **Match recap and rematch:** at match end the banner shows a per-player recap (score, best streak, revenges, max tier). With `RematchEnabled = true`, the same session resets scores and the timer after `RematchDelaySeconds = 8`; the island does not reload. With it off, the End Game device fires after 3.5 seconds.
+- **Career stats:** session wins, kills and best streak are tracked and shown in a `CAREER` line 6 seconds into the next match (when there is career data). They reset when the island session ends; there is no persistence.
+- **Onboarding:** the match-start banner adds `TIER UP EVERY 3 KILLS`; a `RAMP AHEAD` banner points to the lane guides 10 seconds into the match.
 - **Overtime:** if time expires with a tie, the next elimination wins. If nobody scores for 2 more minutes, the top score wins. A still-tied match is a draw.
 - **Last standing:** if a match that had 2 or more players drops to 1 player, that player wins.
-- **Callouts:** first blood, match point, revenge, kill streak at 3 or more, 60/30/10 second warnings, player-left banner, win banner with the match-best streak.
+- **Callouts:** first blood, match point, revenge, kill streak at 3 or more, 60/30/10 second warnings, player-left banner, win banner with the match-best streak, leader banner, event 5-second warning, low-health cue, ramp hint, recap and career lines.
 - **Respawn safety net:** if the island does not bring a player back, Verse force-spawns them after 6 seconds.
 
 ## 3. Map geometry and dimensions
@@ -61,11 +69,12 @@ All distances are centimeters from the `RR_Arena` device at (0, 0, 0). Yaw is de
 | Cover ring | 9 containers at 1250 cm out, with the 4 ramp mouths open |
 | Edge cover | 6 containers at 2100 cm out, at the gaps between decks |
 | Towers | 3 at 1650 cm out, at 30, 150 and 270 degrees |
+| Lane guides | 6 plates, 3 per off-axis deck, from the SW/NW decks to the west/east ramps |
 
 Vertical layout on the live map:
 
 - The yard floor is a 13 x 13 grid of `SM_FORT_Floors_Generic_BasicTile_C` actors named `YardFloor_ix_iy`. Tiles are 512 cm apart, centers from -3072 to 3072 on X and Y, at Z = 0. The top surface is **Z = 8**. The grid covers +/-3328 cm, well past the wall ring at 2587 cm.
-- `RR_Arena` sits at Z = 0. Wall container bases sit at Z = 0 (8 cm into the floor; top at Z = 293.4). Cover and tower bases sit at Z = 0. Deck plate tops sit at Z = 10. The center platform top sits at Z = 128. Ramp tops sit at Z = 128. The platform is 120 cm above the floor.
+- `RR_Arena` sits at Z = 0. Wall container bases sit at Z = 0 (8 cm into the floor; top at Z = 293.4). Cover and tower bases sit at Z = 0. Deck plate tops sit at Z = 10. The center platform top sits at Z = 128. Ramp tops sit at Z = 128. The platform is 120 cm above the floor. The six lane-guide plates sit at Z = 0, top Z = 8, flush with the floor.
 - The 6 spawn pads sit at Z = 10, on the deck plate tops. Each pad has a paired `FortPlayerStartCreative` actor.
 - The logic devices (`RR_Game`, the 5 granters, the remover, both HUDs, the timer and the end game) sit at Z = -500, under the floor.
 
@@ -81,12 +90,12 @@ placement{Part := arena_part.Wall, X := 2587.0, Y := -1040.0, Yaw := 90.0}
 
 | Field | Meaning |
 | --- | --- |
-| `Part` | `Wall`, `PlatformPlate`, `Deck`, `Ramp`, `Cover`, `EdgeCover` or `Tower`. It picks the asset, the Z height and the on/off switch. |
+| `Part` | `Wall`, `PlatformPlate`, `Deck`, `Ramp`, `Cover`, `EdgeCover`, `Tower` or `LaneGuide`. It picks the asset, the Z height and the on/off switch. |
 | `X`, `Y` | Position in cm from the device |
 | `Yaw` | Facing in degrees, counter-clockwise, with 0 on +X |
 | `Pitch` | Tilt in degrees. 0 for every row. |
 
-The table has **74 rows** in total:
+The table has **80 rows** in total:
 
 | Part | Rows |
 | --- | --- |
@@ -97,21 +106,25 @@ The table has **74 rows** in total:
 | Cover | 9 |
 | EdgeCover | 6 |
 | Tower | 3 |
-| **Total** | **74** |
+| LaneGuide | 6 |
+| **Total** | **80** |
 
-The seven part counts sum to 74. The wall ring is 8 sides x 5 containers. The platform is 3 x 3 plates. The cover ring is 9 props on the 1250 cm ring, with the 4 ramp mouths open. The edge cover is 6 props at the deck gaps. There is no separate rim wall; the container ring is the wall.
+The eight part counts sum to 80. The wall ring is 8 sides x 5 containers. The platform is 3 x 3 plates. The cover ring is 9 props on the 1250 cm ring, with the 4 ramp mouths open. The edge cover is 6 props at the deck gaps. The lane guides are 6 plates, 3 per off-axis deck. There is no separate rim wall; the container ring is the wall.
 
 The table sets spacing, not prop size: 520 cm between wall containers and 350 cm between platform plates. The builder does not scale a prop. The container is 595.5 cm long, so the 520 cm rows overlap by about 75.5 cm at every joint. The ring is sealed; there are no seams to slip through.
 
 At match start the log quotes the table:
 
 ```
-RR ARENA: 74/74 props placed. Course ready.
+RR ARENA: 80/80 props placed. Course ready.
 RR ARENA: table: 40 wall, 9 platform, 4 ramp.
 RR ARENA: table: 3 deck, 9 cover, 6 edge, 3 tower.
+RR ARENA: table: 6 lane guide.
 ```
 
-If the first number is not 74, one prop failed to spawn. Read the warning above it. If the table counts do not match this page, check the table first.
+This is the expected 1.1 log after the next compile. The last live build (2026-12-15) printed `74/74` and the two table lines without the lane guide count.
+
+If the first number is not 80, one prop failed to spawn. Read the warning above it. If the table counts do not match this page, check the table first. The last live build printed 74/74; that is the older build, not the 1.1 table.
 
 ## 5. Spawn pads and decks
 
@@ -137,7 +150,7 @@ Deck geometry:
 - Each pad is 150 cm from the deck center along the deck's long axis, so both pads sit inside the 512 cm plate.
 - The island uses `SpawnLocation = SpawnPads` and `SpawnPadSelection = Random`.
 - The deck-to-deck line is open, about 33 m. Spawn protection covers the first 2 seconds, so a deck is not a free kill. The low route under the line is the way to break a player who holds it.
-- The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. Every lane can reach a ramp in a few steps.
+- The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps. Six `LaneGuide` plates (3 per deck) run from the deck edge to the ramp mouth at Z = 0 (top Z = 8), so the path is visible under the player's feet. The live pad-yaw option is in [docs/ARENA_ALIGNMENT.md](ARENA_ALIGNMENT.md). Every lane can reach a ramp in a few steps.
 
 ## 6. Prop assets and art direction
 
@@ -150,6 +163,7 @@ All five assets are playset prop item definitions under `/CR_Legacy/Playsets/Pla
 | `RampAsset` | `PPID_CR_Legacy_SM_FloorBigRampSplit_02` | `SM_FloorBigRampSplit_02` | 512 x 512 x 208 |
 | `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 |
 | `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 |
+| `LaneGuide` | `PPID_CR_Legacy_Apollo_Barn_Roof_Metal_Floor` | `Apollo_Barn_Roof_Metal_Floor` | 512 x 512 x 16 |
 
 Tuning on the live `RR_Arena`:
 
@@ -162,10 +176,11 @@ Tuning on the live `RR_Arena`:
 | `CoverCenterZ` | 0 | The container pivots at its base |
 | `DeckCenterZ` | 2 | The deck plate top is Z = 10, level with the pads |
 | `TowerCenterZ` | 0 | The tower pivots at its base |
+| `LaneCenterZ` | 0 | The lane-guide plate top is Z = 8, flush with the floor |
 
-All seven `Build*` switches are true: `BuildWalls`, `BuildCenter`, `BuildRamps`, `BuildSpawnDecks`, `BuildCover`, `BuildEdgeCover`, `BuildTowers`.
+All eight `Build*` switches are true: `BuildWalls`, `BuildCenter`, `BuildRamps`, `BuildSpawnDecks`, `BuildCover`, `BuildEdgeCover`, `BuildTowers`, `BuildLaneGuides`.
 
-Art direction: the yard is a hard, industrial yard. The shipping container is the wall, the low cover and the edge cover; it reads as a solid block and gives the ring a single material. The barn roof metal floor is a solid red tile plate, so the platform and decks are visibly walkable. The oil rig tower is the tall sightline blocker. The floor grid uses the same family of Fortnite floor tiles, so the yard reads as one built place rather than props on a blank plane.
+Art direction: the yard is a hard, industrial yard. The shipping container is the wall, the low cover and the edge cover; it reads as a solid block and gives the ring a single material. The barn roof metal floor is a solid red tile plate, so the platform and decks are visibly walkable. The lane guides reuse that plate, so the path reads as the same red metal as the decks and platform. The oil rig tower is the tall sightline blocker. The floor grid uses the same family of Fortnite floor tiles, so the yard reads as one built place rather than props on a blank plane.
 
 Prop notes:
 
@@ -173,6 +188,7 @@ Prop notes:
 - The platform plate is 512 x 512 x 16 cm with its origin on its local -Y edge, so the mesh spans local Y 0..512. Centered rows use Y = center - 256.
 - The cover container is 293.4 cm tall, so it is low cover you can stand behind, not a wall. The tower is 770.7 cm tall and blocks the lane sightline.
 - The ramp is 512 x 512 x 208 cm with its origin on the low edge. Its high edge top is 200 cm above the actor. `RampCenterZ = -72` puts the high edge at Z = 128. The visible ramp starts where the wedge meets the floor at Z = 8 (about 217 cm from its low edge) and rises 120 cm over 295 cm.
+- The lane-guide plate is the same 512 x 512 x 16 cm plate as the deck. Three plates per off-axis deck overlap to form a 512 cm wide path. The plate origin is on its local -Y edge, so the rows use Y = center - 256.
 - The builder does not scale props. If an asset is replaced, pick one close to the listed size or the spacing will open gaps.
 
 ## 7. Device manifest and wiring
@@ -203,7 +219,9 @@ All Verse devices are in the live map. The logic devices are at Z = -500, under 
 | `MatchTimer` | `MatchTimer` |
 | `EndGameDevice` | `EndGame` |
 
-Rule fields are the Verse defaults: `EliminationsToWin = 15`, `MatchLengthSeconds = 480`, `SpawnProtectionSeconds = 2`, `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`, `CatchUpKills = 6`, `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`, `GoldenGunSeconds = 20`, `DoubleReloadSeconds = 30`.
+Rule fields are the Verse defaults: `EliminationsToWin = 15`, `MatchLengthSeconds = 480`, `SpawnProtectionSeconds = 2`, `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`, `CatchUpKills = 6`, `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`, `GoldenGunSeconds = 20`, `DoubleReloadSeconds = 30`, `HotZoneSeconds = 25`, `PracticeMode = false`, `PracticeTier = 4`, `RematchEnabled = true`, `RematchDelaySeconds = 8`.
+
+The 1.1 features use the existing HUD, timer and End Game devices; no new device is required. Solo Lab AI targets need a Guard Spawner, which is not in the repo.
 
 Loadout devices:
 
@@ -297,15 +315,27 @@ Banner text:
 - Golden Gun: `GOLDEN GUN   EVERYONE GETS THE TOP GUN`
 - Double Reload: `DOUBLE RELOAD   EVERY KILL COUNTS 2`
 - Event over: `EVENT OVER   BACK TO YOUR OWN GUN`
+- HOT ZONE: `HOT ZONE   PLATFORM KILLS COUNT 2`
+- HOT ZONE over: `HOT ZONE OVER   BACK TO NORMAL`
+- Event 5 seconds: `{Event}   5 SECONDS`
+- Leader: `{Player} TAKES THE LEAD`
+- Match start (1.1): `FIRST TO {Goal}   EVERY KILL RELOADS YOU   TIER UP EVERY 3 KILLS`
+- Ramp hint: `RAMP AHEAD   FOLLOW THE RED PATH`
+- Practice: `PRACTICE   TIER {Tier}/5   NO TIMER`
+- Recap: `RECAP   {A} {ScoreA} T{TierA} BEST {StreakA} REV {RevA}   |   ...`
+- Career: `CAREER   {A} {WinsA}W {KillsA}K BEST {BestA}   |   ...`
 
-Gun names in the kill banner: tier 1 `PISTOL`, tier 2 `SMG`, tier 3 `SHOTGUN`, tier 4 `RIFLE`, tier 5 `PUMP`. The event tag is `GOLDEN GUN` or `DOUBLE RELOAD`; otherwise it is empty.
+The 1.1 banner text is in `reload_rumble.verse`; the exact wording is compile pending. The names above are the contract.
+
+Gun names in the kill banner: tier 1 `PISTOL`, tier 2 `SMG`, tier 3 `SHOTGUN`, tier 4 `RIFLE`, tier 5 `PUMP`. The event tag is `GOLDEN GUN`, `DOUBLE RELOAD` or `HOT ZONE`; otherwise it is empty.
 
 Feedback rules:
 
 - The board uses `DisplayTime = 3.0` on the device, but Verse sets the display time on every `Show` call. The board is shown with `DisplayTime := 0.0` so it stays until the next refresh.
-- The banner display times from `reload_rumble.verse`: 6.0 for match start; 4.0 for first blood, Golden Gun and Double Reload; 3.5 for revenge; 3.0 for kill and match point, join, leave, catch-up, the 60/30/10 second warnings and event over; 2.5 for inbound event warning, victim down and streak; 5.0 for overtime; and 0.0 for the win/draw banner.
-- The board has no sound. The banner uses the default `Message - Important` cue.
+- The banner display times from `reload_rumble.verse`: 6.0 for match start and the practice start; 4.0 for first blood, Golden Gun and Double Reload; 3.5 for revenge; 3.0 for kill and match point, join, leave, catch-up, the 60/30/10 second warnings, event over and the ramp hint; 2.5 for inbound event warning, victim down, streak, leader and event 5-second warning; 1.5 for the low-health cue; 5.0 for overtime; and 0.0 for the win/draw banner, recap, career, rematch and practice board.
+- The board has no sound. The banner uses the default `Message - Important` cue; kill banners use the same HUD cue, so there is no dedicated kill-confirm sound.
 - The two devices must stay on different layers. If they share a layer, the board and the banner replace each other.
+- The 1.1 banners use short display times; the recap stays until the rematch or the end. Check `reload_rumble.verse` for the exact values after the next compile.
 
 ## 10. Acceptance tests and log lines
 
@@ -313,16 +343,20 @@ Boot test (passed on the live map):
 
 1. Build Verse. `BuildAll` returns `[]` and `GetLastBuildDiagnostics` returns `[]`.
 2. Validate `GameFeatureData` and the map. Expected: 2 checked, 2 valid, 0 invalid, 1 warning. The warning is the UEFN 44.00 `Override not permitted by the Verse access specifier (Internal)` bug for `@editable` fields. It is not a map error.
-3. Start a session with `bun tools/uefn_mcp.js session start`. Read the output with `bun tools/uefn_mcp.js verse`; it prints the latest run by default (`--all` prints full history). The latest run must show exactly these lines, in this order:
+3. Start a session with `bun tools/uefn_mcp.js session start`. Read the output with `bun tools/uefn_mcp.js verse`; it prints the latest run by default (`--all` prints full history). The 1.1 latest run must show these lines, in this order:
 
 ```
-RR ARENA: 74/74 props placed. Course ready.
+RR ARENA: 80/80 props placed. Course ready.
 RR ARENA: table: 40 wall, 9 platform, 4 ramp.
 RR ARENA: table: 3 deck, 9 cover, 6 edge, 3 tower.
+RR ARENA: table: 6 lane guide.
 RELOAD RUMBLE started. First to 15 eliminations.
 ```
 
+The last live build (2026-12-15) printed `74/74` and the two table lines without the lane guide count. That is the older build.
+
 4. The latest run must not contain `no spawners wired`, `wire 5 Item Granters` or `a prop did not spawn`.
+5. Run `bun tools/smoke.js --dry-run` for the repo checks. When the MCP is back, `bun tools/smoke.js` starts a session, checks the `80/80` log and stops it.
 
 Live checks already passed (solo session):
 
@@ -356,19 +390,32 @@ Match checks (not yet run with 3 live players):
 8. Timer: set `MatchLengthSeconds` and the Timer `duration` to 60 for the test. A unique leader wins at time up; a tie goes to overtime; a still-tied match is a draw. Set both back to 480.
 9. Last standing: with 2 or more players joined, have all but one leave. The remaining player wins.
 10. Win: the win banner shows the score and the match-best streak, then the End Game device fires after 3.5 seconds.
+11. HOT ZONE: set `FirstEventSeconds = 10`; wait for the HOT ZONE banner. Kill on the platform: score +2. Kill off the platform: score +1. Set `FirstEventSeconds` back to 45.
+12. Solo Lab: set `PracticeMode = true` and `PracticeTier = 4`; launch. The board shows a practice banner with tier 5 and `NO TIMER`; no timer or events; the player holds the pump. Set `PracticeMode` back to false.
+13. Recap and rematch: finish a match. The recap shows score, best streak, revenges and max tier. After 8 seconds the scores reset and the timer restarts. Set `RematchEnabled = false` to test the End Game path.
+14. Career: 6 seconds into the next match, the `CAREER` line shows the session wins, kills and best streak.
+15. Lane guides: walk from the south-west and north-west decks. The red path leads to the west and east ramps.
+16. Onboarding: the match-start banner includes `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds.
+17. Game feel: take damage below 30% health; `LOW HEALTH FIND COVER` shows once per spawn. The leader banner shows when the top score moves.
 
 ## 11. Known limits and risks
 
-1. **UEFN 44.00 validation warning.** Every `@editable` field with a value and no explicit access specifier logs `Override not permitted by the Verse access specifier (Internal)` on save and validation. This is a reported 44.00 editor bug. The live session proves the values apply: 74/74 props and no wiring warnings. Do not remove the overrides.
+1. **UEFN 44.00 validation warning.** Every `@editable` field with a value and no explicit access specifier logs `Override not permitted by the Verse access specifier (Internal)` on save and validation. This is a reported 44.00 editor bug. The last live session proves the values apply: 74/74 props (last live build) and no wiring warnings. Do not remove the overrides.
 2. **Timer duration.** The Timer's classic `Duration` option only offers presets and has no 480 s entry. The live map sets `duration = 480` on the actor property. If the device is reset to a preset, the visible clock will not match `MatchLengthSeconds`. Set it back to 480.
-3. **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so aim left or right for a ramp. This is a layout choice, not a bug; every lane can reach a ramp in a few steps.
+3. **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so follow the six lane-guide plates to the west or east ramp. The optional pad-yaw change is in [docs/ARENA_ALIGNMENT.md](ARENA_ALIGNMENT.md).
 4. **Ramp fit.** The ramp is 512 x 512 x 208 cm. `RampCenterZ = -72` aligns its high edge with the platform at Z = 128. A live walk climbed from Z 85 to Z 205 on the platform. If the ramp is replaced, re-check the top and the bottom step.
 5. **Prop pivots.** `WallCenterZ`, `CoverCenterZ`, `DeckCenterZ` and `TowerCenterZ` are set for the live assets' base pivots. The platform plate and ramp have edge pivots, which the table rows account for. A different asset with a center pivot will float or sink. Check the pivot before changing an asset.
 6. **No live 3-player match test yet.** The boot log, HUD, events, clock, draw and ramp checks passed in a solo session. Kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been run with 3 live players. Run the match checks in section 10 before publishing.
 7. **Template cleanup.** The FirstIsland mall, shooting range and template devices were removed (82 actors). The 13 x 13 floor grid replaces the template floor. `GridPlane1` .. `GridPlane4` remain under the floor. Do not delete the grid planes or the floor grid without replacing the ground.
 8. **Floor coverage.** The floor grid covers +/-3328 cm. The wall ring is at 2587 cm, so the playable yard is fully covered. Points beyond the grid are outside the arena and are not part of the design.
-9. **Prop budget.** The 74 runtime props plus the 169 floor tiles are small for UEFN, but the floor grid is static level geometry. If the island budget changes, check the prop count before adding more.
+9. **Prop budget.** The 80 runtime props plus the 169 floor tiles are small for UEFN, but the floor grid is static level geometry. If the island budget changes, check the prop count before adding more.
 10. **Device placement.** The logic devices are at Z = -500 under the floor. Do not move them into the play space. The spawn pads are the only devices at play height.
+11. **Game-feel is HUD-only.** The 1.1 pass adds the low-health text, leader banner, event 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+11. **Repo 1.1 is compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, recap/rematch, career and onboarding are in the repo but not compiled or live. The UEFN MCP is offline.
+12. **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. AI guard or dummy targets need a live Guard Spawner and are a next step.
+13. **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
+14. **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
+15. **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 
 ## 12. Handoff links
 
@@ -380,5 +427,11 @@ Match checks (not yet run with 3 live players):
 - [TASKS.md](../TASKS.md) - the card board and the live wiring facts.
 - [Verse/ReloadRumble/rr_arena.verse](../Verse/ReloadRumble/rr_arena.verse) - the placement table and the builder.
 - [Verse/ReloadRumble/reload_rumble.verse](../Verse/ReloadRumble/reload_rumble.verse) - the game manager.
+- [docs/PLAYTEST.md](PLAYTEST.md) - the 3-player acceptance checklist.
+- [docs/ONBOARDING.md](ONBOARDING.md) - the first-spawn rules and accessibility notes.
+- [docs/PUBLISH_PACK.md](PUBLISH_PACK.md) - the Epic publish checklist and pack links.
+- [docs/ARENA_ALIGNMENT.md](ARENA_ALIGNMENT.md) - the lane guides and the live pad-yaw option.
+- [publish/](../publish/) - the thumbnail, island copy and trailer script.
+- [GitHub](https://github.com/Bindles/ReloadRumble) - the source repository.
 
 This spec is the design contract. If the map and this page disagree, check the live project and `TASKS.md` first, then update this page and the docs in the same change.
