@@ -25,7 +25,7 @@ The pack for the Epic Creator Portal. The repo is **1.1.0**; the last live build
 | Target publish | 1.1.0 |
 | New arena total | 80 props: 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide |
 | New gameplay | HOT ZONE, Solo Lab, low-health cue, recap, rematch, session career, onboarding, leader and 5-second cues, lane guides |
-| Compile | Pending. The UEFN MCP is offline. |
+| Compile | Pending. The UEFN MCP is offline; retried 2026-12-16 with no connection. |
 | 3-player test | Pending. No second client in the workspace. |
 
 ## Island code
@@ -108,7 +108,7 @@ Check the current portal labels and limits; the form changes. The order below is
 - [ ] Replace `compile pending` and `3-player test pending` with the verified result.
 - [x] Commit the final tree to <https://github.com/Bindles/ReloadRumble>.
 - [x] Deploy the site preview and check it: <https://reloadrumble-ky4zxb-preview.freebuff.site>.
-- [ ] Deploy production and publish it after the live gates.
+- [x] Deploy the site to production and check it: <https://reloadrumble-ky4zxb.freebuff.site> (2026-12-16; 1.1 content, compile pending labels).
 
 ## Do not publish until
 
@@ -124,7 +124,7 @@ Check the current portal labels and limits; the form changes. The order below is
 
 ## Known limits
 
-- **Compile pending.** The 1.1 Verse has not been compiled. The last live build is 1.0.0 at 74/74.
+- **Compile pending.** The 1.1 Verse has not been compiled. The last live build is 1.0.0 at 74/74. The UEFN MCP is still offline (retried 2026-12-16).
 - **3-player test pending.** The core loop has not been observed with three players.
 - **Career is session-only.** No backend, no persistent leaderboard.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. Add a Guard Spawner manually for targets.

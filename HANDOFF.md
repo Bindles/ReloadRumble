@@ -17,6 +17,7 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | GameFeatureData | `/fd151410-25c8-423e-8388-58c1fba598bf/GameFeatureData` |
 | Template | UEFN FirstIsland (44.00) |
 | MCP base | `http://127.0.0.1:8000/mcp` |
+| Last MCP attempt (2026-12-16) | Offline: `info` could not connect, port 8000 was closed, no UEFN process was running; the live smoke test failed at `session start`. |
 | Verse build | `BuildAll` returned `[]`, diagnostics empty |
 | Validation | 2 checked, 2 valid, 0 invalid, 1 known warning (see Known limits) |
 | Session | Last live build: `RR ARENA: 74/74 props placed. Course ready.`, two table count lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
@@ -25,6 +26,7 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | Repo 1.1 props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
 | Repo 1.1 status | Compile pending; UEFN MCP offline |
 | GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
+| Site | Production 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. `ReloadRumble_old` is kept as history. Never use either as the live project. Do not edit RapidHub.
 
@@ -178,7 +180,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 | 11 Site | site agent | `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, `site/README.md` | done |
 | 12 GitHub | Buffy | GitHub repo, git history | done |
 
-Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble); `git status` is clean. The UEFN compile, the 3-player match and the Epic publish remain pending.
+Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble); `git status` is clean. The 1.1 site is deployed to production and preview with compile-pending labels. The UEFN compile, the 3-player match and the Epic publish remain pending.
 
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 

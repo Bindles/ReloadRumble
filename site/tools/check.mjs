@@ -74,6 +74,10 @@ const stale74 = readme
   );
 ok("README has no stale 74 claim", stale74.length === 0, stale74.join(" | "));
 ok("README has no stale catwalk claim", !/catwalk/i.test(readme));
+const staleProduction = /production (waits|still serves)|production deploy is pending/i;
+ok("README has no stale production claim", !staleProduction.test(readme));
+const siteReadme = readIf("site/README.md");
+ok("site README has no stale production claim", siteReadme.length > 0 && !staleProduction.test(siteReadme));
 
 // 7. New feature names and tuning in the gameplay file
 const game = readIf("Verse/ReloadRumble/reload_rumble.verse");

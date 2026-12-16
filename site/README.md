@@ -2,15 +2,15 @@
 
 The public site for ReloadRumble and Shatter Yard. It is a static site: hand-written HTML, CSS and JavaScript, self-hosted fonts, one generated SVG map, and a small Cloudflare Worker that serves the assets.
 
-Production (last live 74-prop build): https://reloadrumble-ky4zxb.freebuff.site
-Preview (repo 1.1): https://reloadrumble-ky4zxb-preview.freebuff.site
+Production (1.1 site; last live game build 74 props): https://reloadrumble-ky4zxb.freebuff.site
+Preview (1.1 site check): https://reloadrumble-ky4zxb-preview.freebuff.site
 Source: https://github.com/Bindles/ReloadRumble
 
 ## Status
 
 - Repo 1.1: 80 arena props, eight part types, six lane guides, HOT ZONE, Solo Lab, recap/rematch, session career stats and onboarding.
-- Last live build: 74/74 props, solo session. The UEFN MCP is offline, so the new Verse is not compiled and the 3-player match is still pending.
-- The 1.1 site source and preview say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`; production still serves the last live 74-prop build until the production deploy. Do not change those labels until the live checks pass.
+- Last live build: 74/74 props, solo session. The UEFN MCP is still offline (retried 2026-12-16), so the new Verse is not compiled and the 3-player match is still pending.
+- The 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass.
 - The repo pill reads `REPO CHECKS PASS` when `bun site/tools/check.mjs` passes.
 
 ## What is here
@@ -62,7 +62,7 @@ The site is deployed with the Sites tool from `site/manifest.json`:
 - static assets in `public/`
 - no SPA fallback
 
-Deploy to preview first, check the URL, then deploy production and publish it. The 1.1 preview is deployed at <https://reloadrumble-ky4zxb-preview.freebuff.site> and checked; production waits for the live gates. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
+Deploy to preview first, check the URL, then deploy production and publish it. The 1.1 site is deployed to preview at <https://reloadrumble-ky4zxb-preview.freebuff.site> and to production at <https://reloadrumble-ky4zxb.freebuff.site> (2026-12-16), both with compile-pending labels. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
 
 ## Checks
 

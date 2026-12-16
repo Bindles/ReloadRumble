@@ -6,7 +6,7 @@
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props and the 1.1 features. The UEFN MCP is offline, so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props and the 1.1 features. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16), so the new code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 
@@ -97,7 +97,7 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
 | New features | HOT ZONE, Solo Lab, low-health cue, recap/rematch, session career, onboarding, lane guides |
-| UEFN MCP | Offline; no compile or session |
+| UEFN MCP | Offline; compile and live smoke retried 2026-12-16, no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
 | GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
@@ -237,15 +237,15 @@ All ten follow-ups have repo work or a ready checklist. The UEFN compile, the 3-
 | 9 | One-command smoke test and generated map | `tools/smoke.js` and both maps; dry-run available |
 | 10 | Onboarding and accessibility | [docs/ONBOARDING.md](docs/ONBOARDING.md) and the match-start banner; compile pending |
 
-The full list is on the [1.1 site roadmap](https://reloadrumble-ky4zxb-preview.freebuff.site/#roadmap).
+The full list is on the [1.1 site roadmap](https://reloadrumble-ky4zxb.freebuff.site/#roadmap).
 
 ## Website
 
-Production **https://reloadrumble-ky4zxb.freebuff.site** serves the last live 74-prop build. The 1.1 site (80 props, HOT ZONE, compile pending) is deployed to preview at **https://reloadrumble-ky4zxb-preview.freebuff.site**. It is a static site with a generated top-down map, a tier explorer, a simulated HUD, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
+Production **https://reloadrumble-ky4zxb.freebuff.site** serves the 1.1 site (80 props, HOT ZONE, Solo Lab, compile pending) as of 2026-12-16. The preview at **https://reloadrumble-ky4zxb-preview.freebuff.site** holds the same 1.1 page and is the check before a release. It is a static site with a generated top-down map, a tier explorer, a simulated HUD, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
 
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
-- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 1.1 content is in `site/` and the preview; the production deploy is pending.
+- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 1.1 site is in production and preview; the game build is still compile pending.
 
 ## Notes
 

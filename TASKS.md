@@ -25,10 +25,11 @@ The old `ReloadRumble` folder is the first attempt and fails local validation. T
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
 | New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides |
-| UEFN MCP | Offline; no compile or session |
+| UEFN MCP | Offline; compile and live smoke retried 2026-12-16, no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
 | GitHub | https://github.com/Bindles/ReloadRumble |
+| Site | Production 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site |
 
 ### Validation warning (known, not a failure)
 
@@ -229,7 +230,7 @@ The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the 
   - `X := 1250.0, Y := -493.0`
 - New gameplay names: `HOT ZONE` (platform kills count 2 for 25 s), `PracticeMode` / `PracticeTier` (Solo Lab), `MATCH RECAP`, `REMATCH`, `CAREER`, `RAMP AHEAD`, `LEADER`, `5 SECONDS`.
 - New tuning fields: `HotZoneSeconds = 25`, `PracticeMode = false`, `PracticeTier = 4`, `RematchEnabled = true`, `RematchDelaySeconds = 8`.
-- Status rule: the new repo code is not compiled. The last live build was 74/74; the repo now has 80 props. The site and docs must say "compile pending" and "3-player test pending".
+- Status rule: the new repo code is not compiled. The last live build was 74/74; the repo now has 80 props. The site and docs must say "compile pending" and "3-player test pending". The production and preview sites serve the 1.1 page with those labels.
 - GitHub: `https://github.com/Bindles/ReloadRumble`.
 
 ### Card 6 - Gameplay (Buffy)
@@ -280,6 +281,7 @@ The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the 
 - Deliverable: `https://github.com/Bindles/ReloadRumble` with the final tree.
 - Acceptance: the repo exists; the final commit contains the new code, docs, site and publish pack.
 - Delivered: [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) main; the 1.1 delivery commit is `d5091a5` (38 files) and the working tree is clean.
+- Site delivery: production https://reloadrumble-ky4zxb.freebuff.site and preview https://reloadrumble-ky4zxb-preview.freebuff.site serve the 1.1 site with compile-pending labels (2026-12-16).
 
 ## Rules for every card
 
