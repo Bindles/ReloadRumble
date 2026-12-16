@@ -237,15 +237,15 @@ All ten follow-ups have repo work or a ready checklist. The UEFN compile, the 3-
 | 9 | One-command smoke test and generated map | `tools/smoke.js` and both maps; dry-run available |
 | 10 | Onboarding and accessibility | [docs/ONBOARDING.md](docs/ONBOARDING.md) and the match-start banner; compile pending |
 
-The full list is on the [site roadmap](https://reloadrumble-ky4zxb.freebuff.site/#roadmap).
+The full list is on the [1.1 site roadmap](https://reloadrumble-ky4zxb-preview.freebuff.site/#roadmap).
 
 ## Website
 
-The site is live at **https://reloadrumble-ky4zxb.freebuff.site**. It is a static site with a generated top-down map, a tier explorer, a simulated HUD, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
+Production **https://reloadrumble-ky4zxb.freebuff.site** serves the last live 74-prop build. The 1.1 site (80 props, HOT ZONE, compile pending) is deployed to preview at **https://reloadrumble-ky4zxb-preview.freebuff.site**. It is a static site with a generated top-down map, a tier explorer, a simulated HUD, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
 
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
-- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 1.1 content is in `site/`; the integrator deploys it after the checks.
+- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 1.1 content is in `site/` and the preview; the production deploy is pending.
 
 ## Notes
 

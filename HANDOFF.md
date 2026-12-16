@@ -166,7 +166,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 | 4 Integration | Buffy | `TASKS.md`, git history | done |
 | 5 Polish pass | Buffy | `Verse/ReloadRumble/*.verse`, live UEFN project, all docs, `assets/map_course.svg` | done |
 
-### Wave 6 (in progress)
+### Wave 6 (done in repo)
 
 | Card | Owner | Owns (write) | Status |
 | --- | --- | --- | --- |
@@ -176,7 +176,9 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 | 9 Tooling | tooling agent | `tools/smoke.js`, `site/tools/build_map.mjs`, `site/tools/check.mjs`, `assets/map_course.svg` | done |
 | 10 Docs | docs agent | `README.md`, `TASKS.md`, `HANDOFF.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `docs/ARENA_AND_PUBLISH.md` | done |
 | 11 Site | site agent | `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, `site/README.md` | done |
-| 12 GitHub | Buffy | GitHub repo, git history | in progress |
+| 12 GitHub | Buffy | GitHub repo, git history | done |
+
+Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble); `git status` is clean. The UEFN compile, the 3-player match and the Epic publish remain pending.
 
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 

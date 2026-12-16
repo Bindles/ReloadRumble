@@ -106,8 +106,9 @@ Check the current portal labels and limits; the form changes. The order below is
 - [ ] Update the live status in [../README.md](../README.md), [../HANDOFF.md](../HANDOFF.md), [../TASKS.md](../TASKS.md) and [../site/public/index.html](../site/public/index.html).
 - [ ] Add the island code and the publish date.
 - [ ] Replace `compile pending` and `3-player test pending` with the verified result.
-- [ ] Commit the final tree to <https://github.com/Bindles/ReloadRumble>.
-- [ ] Deploy the site preview, check it, then deploy production.
+- [x] Commit the final tree to <https://github.com/Bindles/ReloadRumble>.
+- [x] Deploy the site preview and check it: <https://reloadrumble-ky4zxb-preview.freebuff.site>.
+- [ ] Deploy production and publish it after the live gates.
 
 ## Do not publish until
 

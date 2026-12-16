@@ -203,7 +203,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at
 - Live checks passed: spawn on a deck facing center (pad 5 yaw 154.5, pad 1 yaw 274.5), full health and shield, 10 m walk, `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` (weapon icon changed), `ONE MINUTE LEFT`, `30 SECONDS LEFT`, `TIME UP DRAW`, match ended `CanStart`, ramp climb from Z 85 to Z 205 on the platform, and a straight walk from the north deck up the north ramp (Z 112.8 → 205.2).
 - Not verified: a live 3-player match (kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, late join). No second client is available.
 
-## Wave 6 - follow-up delivery (parallel)
+## Wave 6 - follow-up delivery (parallel, done in repo)
 
 The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the repo is implemented and statically checked; the live compile and the 3-player match are pending. Do not claim the new code is live.
 
@@ -215,7 +215,7 @@ The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the 
 | 9 Tooling | tooling agent | `tools/smoke.js`, `site/tools/build_map.mjs`, `site/tools/check.mjs`, `assets/map_course.svg` | done |
 | 10 Docs | docs agent | `README.md`, `TASKS.md`, `HANDOFF.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `docs/ARENA_AND_PUBLISH.md` | done |
 | 11 Site | site agent | `site/public/index.html`, `site/public/styles.css`, `site/public/app.js`, `site/README.md` | done |
-| 12 GitHub | Buffy | GitHub repo, git history | in progress |
+| 12 GitHub | Buffy | GitHub repo, git history | done |
 
 ### Wave 6 contract
 
@@ -279,6 +279,7 @@ The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the 
 - Owns: the GitHub repo and the git history.
 - Deliverable: `https://github.com/Bindles/ReloadRumble` with the final tree.
 - Acceptance: the repo exists; the final commit contains the new code, docs, site and publish pack.
+- Delivered: [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) main; the 1.1 delivery commit is `d5091a5` (38 files) and the working tree is clean.
 
 ## Rules for every card
 
