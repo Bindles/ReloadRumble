@@ -36,5 +36,6 @@ const server = Bun.serve({
   },
 });
 
-await Bun.write(join(import.meta.dir, "..", ".server.pid"), String(process.pid));
+const pidFile = process.env.SITE_PID_FILE || join(import.meta.dir, "..", ".server.pid");
+await Bun.write(pidFile, String(process.pid));
 console.log(`ReloadRumble site: http://127.0.0.1:${server.port} (pid ${process.pid})`);

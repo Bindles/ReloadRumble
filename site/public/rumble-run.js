@@ -8,6 +8,9 @@
   const rrRoot = $("#rumbleRun");
   if (!rrRoot) return;
 
+  const rrVitals = rrRoot.querySelector(".rr-vitals");
+  const rrRows = $$(".rr-row", rrRoot).map((row) => ({ row, key: row.dataset.rrPlayer }));
+
   const rrKill = $("#rrKill");
   const rrReset = $("#rrReset");
   const rrBanner = $("#rrBanner");
@@ -97,12 +100,17 @@
     return found;
   };
   const rrDisplayTier = () => (rr.event?.id === "GOLDEN GUN" ? RR_TOP_TIER : rrTierFor(rr.score));
+  const rrText = (el, text) => {
+    if (el && el.textContent !== text) el.textContent = text;
+  };
   const rrSetBar = (el, value) => {
-    if (el) el.style.setProperty("--v", `${Math.max(0, Math.min(100, value))}%`);
+    if (!el) return;
+    const next = `${Math.max(0, Math.min(100, value))}%`;
+    if (el.style.getPropertyValue("--v") !== next) el.style.setProperty("--v", next);
   };
   const rrSetBanner = (kicker, text, mode = "") => {
-    if (rrKicker) rrKicker.textContent = kicker;
-    if (rrBannerText) rrBannerText.textContent = text;
+    rrText(rrKicker, kicker);
+    rrText(rrBannerText, text);
     rrBanner?.classList.toggle("is-event", mode === "event");
     rrBanner?.classList.toggle("is-win", mode === "win");
     rrBanner?.classList.toggle("is-loss", mode === "loss");
@@ -114,65 +122,62 @@
     }
   };
   const rrFlashReload = () => {
-    if (reduceMotion) return;
-    const vitals = rrRoot.querySelector(".rr-vitals");
-    if (!vitals) return;
-    vitals.classList.remove("is-flash");
-    void vitals.offsetWidth;
-    vitals.classList.add("is-flash");
+    if (reduceMotion || !rrVitals) return;
+    rrVitals.classList.remove("is-flash");
+    void rrVitals.offsetWidth;
+    rrVitals.classList.add("is-flash");
   };
   const rrUpdateEventLine = () => {
     if (!rrEvent) return;
+    let text;
     if (rr.event) {
       const left = Math.max(0, rr.eventEndsAt - rr.elapsed);
-      rrEvent.textContent = `${rr.event.id} · ${Math.ceil(left)}s`;
+      text = `${rr.event.id} · ${Math.ceil(left)}s`;
     } else if (rr.running && !rr.ended) {
       const until = Math.max(0, rr.eventNextAt - rr.elapsed);
-      rrEvent.textContent = until <= 3.1 ? "YARD EVENT INCOMING" : "NO EVENT · YARD QUIET";
+      text = until <= 3.1 ? "YARD EVENT INCOMING" : "NO EVENT · YARD QUIET";
     } else {
-      rrEvent.textContent = "NO EVENT · YARD QUIET";
+      text = "NO EVENT · YARD QUIET";
     }
+    rrText(rrEvent, text);
     rrEvent.parentElement?.classList.toggle("is-live", Boolean(rr.event));
   };
   const rrRender = () => {
     const remaining = Math.max(0, RR_TIME - rr.elapsed);
-    if (rrTimer) rrTimer.textContent = rrClock(remaining);
-    if (rrScore) rrScore.textContent = rrPad(rr.score);
-    if (rrVanta) rrVanta.textContent = rrPad(rr.vanta);
-    if (rrKilo) rrKilo.textContent = rrPad(rr.kilo);
+    rrText(rrTimer, rrClock(remaining));
+    rrText(rrScore, rrPad(rr.score));
+    rrText(rrVanta, rrPad(rr.vanta));
+    rrText(rrKilo, rrPad(rr.kilo));
     rrSetBar(rrYouBar, (rr.score / RR_GOAL) * 100);
     rrSetBar(rrVantaBar, (rr.vanta / RR_GOAL) * 100);
     rrSetBar(rrKiloBar, (rr.kilo / RR_GOAL) * 100);
     const top = Math.max(rr.score, rr.vanta, rr.kilo);
-    $$(".rr-row", rrRoot).forEach((row) => {
-      const key = row.dataset.rrPlayer;
+    rrRows.forEach(({ row, key }) => {
       const value = key === "you" ? rr.score : key === "vanta" ? rr.vanta : rr.kilo;
       row.classList.toggle("is-leader", top > 0 && value === top);
     });
     const tier = rrDisplayTier();
-    if (rrTier) rrTier.textContent = `TIER ${tier.tier} / 5`;
-    if (rrGun) rrGun.textContent = tier.name;
-    if (rrStreak) {
-      const word = rr.streak >= 8 ? " · ON A RAMPAGE" : rr.streak >= 5 ? " · UNSTOPPABLE" : rr.streak >= 3 ? " · ON FIRE" : "";
-      rrStreak.textContent = `STREAK ${rr.streak}${word}`;
-    }
-    if (rrCareer) rrCareer.textContent = `${rr.career.wins}W · ${rr.career.kills}K · BEST ${rr.career.best}`;
+    rrText(rrTier, `TIER ${tier.tier} / 5`);
+    rrText(rrGun, tier.name);
+    const word = rr.streak >= 8 ? " · ON A RAMPAGE" : rr.streak >= 5 ? " · UNSTOPPABLE" : rr.streak >= 3 ? " · ON FIRE" : "";
+    rrText(rrStreak, `STREAK ${rr.streak}${word}`);
+    rrText(rrCareer, `${rr.career.wins}W · ${rr.career.kills}K · BEST ${rr.career.best}`);
     const onPlatform = rr.pos === "platform";
     rrPitch?.classList.toggle("is-platform", onPlatform);
     rrPitch?.classList.toggle("is-hot", rr.event?.id === "HOT ZONE");
-    if (rrPositionLabel) rrPositionLabel.textContent = `YOU · ${onPlatform ? "PLATFORM" : "FLOOR"}`;
-    rrYouMarker?.setAttribute("cy", onPlatform ? "92" : "144");
+    rrText(rrPositionLabel, `YOU · ${onPlatform ? "PLATFORM" : "FLOOR"}`);
+    const markerY = onPlatform ? "92" : "144";
+    if (rrYouMarker && rrYouMarker.getAttribute("cy") !== markerY) rrYouMarker.setAttribute("cy", markerY);
     rrFloor?.classList.toggle("is-on", !onPlatform);
-    rrFloor?.setAttribute("aria-pressed", String(!onPlatform));
+    if (rrFloor && rrFloor.getAttribute("aria-pressed") !== String(!onPlatform)) rrFloor.setAttribute("aria-pressed", String(!onPlatform));
     rrPlatform?.classList.toggle("is-on", onPlatform);
-    rrPlatform?.setAttribute("aria-pressed", String(onPlatform));
-    if (rrHint) {
-      rrHint.textContent = rr.event?.id === "HOT ZONE"
-        ? onPlatform
-          ? "HOT ZONE live: platform kills count 2."
-          : "HOT ZONE live: switch to Platform for 2 points."
-        : "Platform kills count 2 during HOT ZONE.";
-    }
+    if (rrPlatform && rrPlatform.getAttribute("aria-pressed") !== String(onPlatform)) rrPlatform.setAttribute("aria-pressed", String(onPlatform));
+    const hint = rr.event?.id === "HOT ZONE"
+      ? onPlatform
+        ? "HOT ZONE live: platform kills count 2."
+        : "HOT ZONE live: switch to Platform for 2 points."
+      : "Platform kills count 2 during HOT ZONE.";
+    rrText(rrHint, hint);
     const ready = !rr.running || rr.ended || rr.elapsed >= rr.reloadReadyAt;
     const reloading = rr.running && !rr.ended && !ready;
     // Show the hit during the reload, then snap back to full. Reduced-motion
@@ -182,19 +187,22 @@
     if (rrKill) {
       rrKill.classList.toggle("is-reloading", reloading);
       rrKill.classList.toggle("is-over", rr.ended);
-      rrKill.setAttribute("aria-disabled", String(rr.ended || reloading));
-      rrKill.textContent = rr.ended ? "Match over" : reloading ? "Reloading..." : "Eliminate";
+      const disabled = String(rr.ended || reloading);
+      if (rrKill.getAttribute("aria-disabled") !== disabled) rrKill.setAttribute("aria-disabled", disabled);
+      rrText(rrKill, rr.ended ? "Match over" : reloading ? "Reloading..." : "Eliminate");
     }
     if (rrReloadFill) {
       let progress = 0;
       if (rr.running && !rr.ended) {
         progress = ready ? 100 : Math.min(100, Math.max(0, ((rr.elapsed - (rr.reloadReadyAt - RR_RELOAD)) / RR_RELOAD) * 100));
       }
-      rrReloadFill.style.width = `${progress}%`;
+      const width = `${progress}%`;
+      if (rrReloadFill.style.width !== width) rrReloadFill.style.width = width;
     }
     if (rrReset) {
-      rrReset.textContent = rr.ended ? "Rematch" : "Reset";
-      rrReset.setAttribute("aria-label", rr.ended ? "Rematch the arcade demo" : "Reset the arcade demo");
+      rrText(rrReset, rr.ended ? "Rematch" : "Reset");
+      const label = rr.ended ? "Rematch the arcade demo" : "Reset the arcade demo";
+      if (rrReset.getAttribute("aria-label") !== label) rrReset.setAttribute("aria-label", label);
     }
     rrUpdateEventLine();
   };
@@ -217,7 +225,7 @@
     rr.eventWarned = false;
     rr.nextVantaAt = RR_RIVAL_SPEED.vanta;
     rr.nextKiloAt = RR_RIVAL_SPEED.kilo;
-    rrRoot.querySelector(".rr-vitals")?.classList.remove("is-flash");
+    rrVitals?.classList.remove("is-flash");
     if (rrRecap) rrRecap.hidden = true;
     rrSetBanner("READY", "Press ELIMINATE to start the 45-second sprint.");
     rrRender();

@@ -365,6 +365,19 @@ The 2026-12-17 follow-up asks for a lot of detailed environment work. The UEFN M
 
 Wave 10 is complete in the repo (2026-12-17). The generated plan now has a plan-only environment dressing layer with 8 cool wall floodlights, 4 warm platform beacons, 3 red tower beacons, 3 green deck strips, hazard aprons, a wall safety line, a cable trench, 8 drain grates, 4 manholes, 18 puddles, 6 oil stains, 4 tire skid pairs, painted arrows, container doors, lock rods, vents, rust, stencil IDs, tower guy wires and backdrop stacks. The lane plates sit under the cover containers, with the teal route overlay on top. The east and west ramp labels sit clear of the cover containers, and the map card notes that dressing is plan-only art. The site adds a Dressing chip and an Environment Pass strip. `docs/ENVIRONMENT_ART.md` records the full UEFN build plan. Both SVGs still have 80 placement rows, eight gameplay layers and the same hover data. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
 
+## Performance and test pass (repo pass, live gates still pending)
+
+The 2026-12-17 follow-up asks for performance optimizations and testing. The UEFN MCP is still offline, so this pass changes the site, the map builder, the tests and the docs only. No Verse, prop, rule, tunable or device changes.
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 25 Performance pass | Buffy | `site/tools/build_map.mjs`, `site/public/arena-map.svg`, `assets/map_course.svg`, `site/public/app.js`, `site/public/rumble-run.js`, `site/public/index.html`, `site/public/styles.css`, `site/worker.js`, `site/tools/serve.mjs` | done in repo |
+| 26 Tests, docs and checks | Buffy | `tests/**`, `docs/PERFORMANCE.md`, `tools/smoke.js`, `site/tools/check.mjs`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md` | done in repo |
+
+### Performance and test pass closeout
+
+The performance pass is complete in the repo (2026-12-17). The plan SVG now shares 7 symbols across 173 `<use>` references: 249,693 to 185,168 bytes (-25.8%), 2,432 to 1,995 elements (-18.0%), with the same 80 rows, layers, labels and dressing counts. The site loads the map only near the viewport or on a layer control click, batches scroll, glow, tooltip and spotlight work into animation frames, caches HUD and Rumble Run rows, guards unchanged DOM writes and prioritizes the hero image. The Worker caches fonts and images for a day and keeps five-minute caching for SVG, CSS and JS. A new `tests/` suite has 22 tests for map data and budgets, generator match, site source, Worker headers and the local server; `tools/smoke.js --dry-run` runs it with `check.mjs`. The measured numbers, budgets and browser checks are in `docs/PERFORMANCE.md`. The UEFN MCP is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending, and in-game performance is not measured.
+
 ## Rules for every card
 
 - One owner per path. Do not write outside `Owns`.

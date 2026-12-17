@@ -142,6 +142,7 @@ Keep the sky and fog cool. Do not add a second warm key light in the outer band;
 - **Light budget.** 8 wall floods, 4 platform beacons, 3 tower beacons and 3 deck strips. Use static lights and no dynamic shadows.
 - **Prop budget.** Check the island prop count before adding backdrop stacks. The 80 gameplay props and 169 floor tiles are the baseline.
 - **No gameplay change.** Dressing must not change health, damage, spawn, scoring, events, timers or the 3-player match flow.
+- **Plan performance.** Repeated plan dressing uses 7 shared symbols and 173 `<use>` references; the site loads the plan only near the viewport. See [docs/PERFORMANCE.md](PERFORMANCE.md) for the size and element budgets.
 
 ## 10. Acceptance checks
 

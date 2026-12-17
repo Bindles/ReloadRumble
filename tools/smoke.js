@@ -38,6 +38,11 @@ const repoChecks = () => {
   if (checkRun.stderr) process.stderr.write(checkRun.stderr);
   ok("site/tools/check.mjs", checkRun.status === 0, `exit ${checkRun.status}`);
 
+  const testRun = run(["test"], 120000);
+  if (testRun.stdout) process.stdout.write(testRun.stdout);
+  if (testRun.stderr) process.stderr.write(testRun.stderr);
+  ok("bun test suite", testRun.status === 0, `exit ${testRun.status}`);
+
   for (const [label, file] of [
     ["site map", siteMap],
     ["repo map", repoMap],

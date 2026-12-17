@@ -6,7 +6,7 @@
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). A repo-only performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching, worker cache headers and a `bun test` suite; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 
@@ -104,6 +104,7 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 | Wave 8 match flow | Late-join reset, generation-guarded event cleanup, guarded streak and leader banners (Verse, compile pending) |
 | Wave 9 level look | Illustrated plan SVG, site map frame, palette art notes (site source, not deployed) |
 | Wave 10 environment | Plan-only dressing layer (floodlights, hazard paint, drains, puddles, container wear, backdrop), site environment strip, UEFN environment art spec (site source, not deployed) |
+| Performance and tests | Lazy map load, 7 SVG symbols (173 `<use>`), animation-frame event batching, cached Rumble Run rows, worker cache headers, 22 Bun tests ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)) |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16, checked again 2026-12-17 with no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -134,7 +135,7 @@ UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)
 
 The live project is already built and wired. The repo 1.1 + Waves 7-8 code is compile pending; the Wave 10 environment art is plan-only. To work on it:
 
-0. Check the repo without UEFN: `bun tools/smoke.js --dry-run`.
+0. Check the repo without UEFN: `bun tools/smoke.js --dry-run` (runs the consistency check and `bun test`). Run `bun test` alone for the map, site and server tests.
 1. Open `ReloadRumble_Built` in UEFN from the path above.
 2. Read [HANDOFF.md](HANDOFF.md) for the MCP commands. The short version:
    - `bun tools/uefn_mcp.js info` checks the live project.
@@ -183,10 +184,12 @@ Keep the tier values below `EliminationsToWin`. The 1.1 fields are in the repo; 
 | `Verse/ReloadRumble/rr_arena.verse` | Builds Shatter Yard at match start; 80-row `Placements` table |
 | `site/` | The published website (static HTML/CSS/JS, generated map, worker) |
 | `tools/uefn_mcp.js` | Bun MCP client: sync Verse, build, validate, session, setprops, place |
-| `tools/smoke.js` | One-command smoke test: `--dry-run` for the repo, live mode for the session |
+| `tools/smoke.js` | One-command smoke test: `--dry-run` for the repo (checks plus `bun test`), live mode for the session |
+| `tests/` | Bun test suite: map data and budgets, site source, Worker headers, local server |
 | `publish/` | Publish pack: thumbnail (SVG source + 1920x1080 PNG), island copy, trailer script |
 | `docs/LEVEL_DESIGN_SPEC.md` | Full Shatter Yard design spec (12 sections) |
 | `docs/ENVIRONMENT_ART.md` | Environment art pass: zones, lighting, decals, container wear and UEFN build plan |
+| `docs/PERFORMANCE.md` | Performance pass, measured results, test suite and budgets |
 | `docs/BUILD_IN_UEFN.md` | Live-project workflow, device tables, settings, manual fallback |
 | `docs/MAP_COURSE.md` | Map layout, props, floor, Z tuning, spawn pads, wiring |
 | `docs/ARENA_ALIGNMENT.md` | Deck-to-ramp alignment: lane guides and the live pad-yaw option |
@@ -204,6 +207,7 @@ Keep the tier values below `EliminationsToWin`. The 1.1 fields are in the repo; 
 
 - [Level design spec](docs/LEVEL_DESIGN_SPEC.md) — the design contract for Shatter Yard.
 - [Environment art](docs/ENVIRONMENT_ART.md) — the environment dressing plan and UEFN build steps.
+- [Performance and testing](docs/PERFORMANCE.md) — measured optimizations, test suite and budgets.
 - [Map course](docs/MAP_COURSE.md) — the layout, placement table, props and Z tuning.
 - [Build in UEFN](docs/BUILD_IN_UEFN.md) — the live workflow and the manual fallback.
 - [Playtest](docs/PLAYTEST.md) — the 3-player acceptance checklist.
@@ -275,6 +279,7 @@ Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 202
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
 - Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-16 1.1 site is in production and preview; the Wave 7-10 site source is not deployed yet. The game build is still compile pending.
+- Performance and tests: `bun test` runs 22 tests; `bun tools/smoke.js --dry-run` runs them with the consistency check. The map is lazy-loaded near the viewport; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Notes
 

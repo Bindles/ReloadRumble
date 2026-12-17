@@ -79,31 +79,63 @@ const arcPath = (r, a0, a1) => {
 };
 
 // Shared door, lock-rod, vent, rust and stencil detail for every container.
+// The repeated geometry lives once in <defs>; each container uses a <use>.
 const containerDressing = ({ light, id, idClass, vent, rust, ventOpacity, rustOpacity, idOpacity = ".55" }) => `
       <g class="dressing" aria-hidden="true" pointer-events="none">
-        <g class="door">
-          <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="${light}" fill-opacity=".05" stroke="${light}" stroke-opacity=".14" stroke-width=".6"/>
-          <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".38" stroke-width="1.1"/>
-          <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".38" stroke-width="1.1"/>
-          <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".42"/>
-          <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".42"/>
-          <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="${light}" fill-opacity=".5"/>
-        </g>
-${vent ? `<g class="vent"><rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="${light}" stroke-opacity="${ventOpacity}" stroke-width=".6"/><path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" stroke="${light}" stroke-opacity="${ventOpacity}" stroke-width=".6"/></g>` : ""}
-${rust ? `<g class="rust"><path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" stroke="${light}" stroke-opacity="${rustOpacity}" stroke-width="1.3" stroke-linecap="round"/></g>` : ""}
+        <use class="door" href="#doorSym" color="${light}"/>
+${vent ? `<use class="vent" href="#ventSym" color="${light}" stroke-opacity="${ventOpacity}"/>` : ""}
+${rust ? `<use class="rust" href="#rustSym" color="${light}" stroke-opacity="${rustOpacity}"/>` : ""}
         <text x="${-hw + 9}" y="${-hh + 13}" class="sy-mono ${idClass}" font-size="6.2" font-weight="600" letter-spacing=".35" fill="${light}" fill-opacity="${idOpacity}">${id}</text>
       </g>`;
 
+// Reusable SVG symbols for the repeated container and floor dressing.
+const dressingSymbols = `
+  <g id="ribsSym"><path d="${ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6)}" fill="none"/></g>
+  <g id="doorSym">
+    <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/>
+    <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="currentColor" stroke-opacity=".38" stroke-width="1.1"/>
+    <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="currentColor" stroke-opacity=".38" stroke-width="1.1"/>
+    <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="currentColor" fill-opacity=".42"/>
+    <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="currentColor" fill-opacity=".42"/>
+    <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="currentColor" fill-opacity=".5"/>
+  </g>
+  <g id="ventSym">
+    <rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="currentColor" stroke-width=".6"/>
+    <path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" fill="none" stroke="currentColor" stroke-width=".6"/>
+  </g>
+  <g id="rustSym">
+    <path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+  <g id="drainSym">
+    <rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/>
+    <path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" fill="none" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/>
+    <circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/>
+    <circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/>
+  </g>
+  <g id="manholeSym">
+    <circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/>
+    <circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/>
+    <path d="M -8 0 H 8 M 0 -8 V 8" fill="none" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/>
+    <circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/>
+    <circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/>
+    <circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/>
+  </g>
+  <g id="backdropSym">
+    <rect x="-46" y="-17" width="92" height="34" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".16" stroke-width="1"/>
+    <rect x="-38" y="-29" width="76" height="24" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".12" stroke-width="1"/>
+    <path d="M -30 -17 V 17 M -22 -17 V 17 M -14 -17 V 17 M -6 -17 V 17 M 2 -17 V 17 M 10 -17 V 17 M 18 -17 V 17 M 26 -17 V 17 M 34 -17 V 17" fill="none" stroke="#7fa6ff" stroke-opacity=".08" stroke-width=".8"/>
+    <circle cx="34" cy="-24" r="2.2" fill="#ff5a4d" fill-opacity=".8"/>
+  </g>`;
+
 // ---------- wall ring: corrugated copper containers ----------
 const wall = (r, i) => {
-  const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
   const fill = i % 3 === 1 ? "wallFillB" : i % 3 === 2 ? "wallFillC" : "wallFillA";
   return `
   <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
     <g transform="translate(${px(r.x)} ${py(r.y)}) rotate(${-r.yaw})">
       <rect x="${-hw + 2}" y="${-hh + 4}" width="${wallW}" height="${wallH}" rx="4" fill="#000" fill-opacity=".46"/>
       <rect x="${-hw}" y="${-hh}" width="${wallW}" height="${wallH}" rx="4" fill="url(#${fill})" stroke="#ff7a4d" stroke-opacity=".74" stroke-width="1.25"/>
-      <path d="${ribs}" stroke="#ffb693" stroke-opacity=".18" stroke-width=".8"/>
+      <use class="ribs" href="#ribsSym" stroke="#ffb693" stroke-opacity=".18" stroke-width=".8"/>
       <rect x="${-hw + 3}" y="${-hh + 3}" width="${wallW - 6}" height="${wallH - 6}" rx="2" fill="none" stroke="#ffd4be" stroke-opacity=".12" stroke-width=".7"/>
       <rect x="${-hw + 5}" y="${-hh + 2.2}" width="${wallW - 10}" height="2.4" rx="1.2" fill="#ffd9c4" fill-opacity=".28"/>
       <rect x="${hw - 8.5}" y="${-hh + 6}" width="2" height="${wallH - 12}" rx="1" fill="#ff6a3d" fill-opacity=".45"/>
@@ -182,7 +214,6 @@ const ramp = (r) => {
 
 // ---------- cover and edge cover containers ----------
 const cover = (r, edge, i) => {
-  const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
   const stroke = edge ? "#7d93b3" : "#9db8dc";
   const light = edge ? "#c6dcff" : "#dbe9ff";
   const fill = edge ? "url(#edgeFill)" : "url(#coverFill)";
@@ -195,7 +226,7 @@ const cover = (r, edge, i) => {
     <g transform="translate(${px(r.x)} ${py(r.y)}) rotate(${-r.yaw})">
       <rect x="${-hw + 2}" y="${-hh + 4}" width="${wallW}" height="${wallH}" rx="4" fill="#000" fill-opacity=".44"/>
       <rect x="${-hw}" y="${-hh}" width="${wallW}" height="${wallH}" rx="4" fill="${fill}" stroke="${stroke}" stroke-opacity="${edge ? ".46" : ".68"}" stroke-width="1.15"/>
-      <path d="${ribs}" stroke="#c6dcff" stroke-opacity="${edge ? ".1" : ".15"}" stroke-width=".8"/>
+      <use class="ribs" href="#ribsSym" stroke="#c6dcff" stroke-opacity="${edge ? ".1" : ".15"}" stroke-width=".8"/>
       <rect x="${-hw + 3}" y="${-hh + 3}" width="${wallW - 6}" height="${wallH - 6}" rx="2" fill="none" stroke="#dbe9ff" stroke-opacity=".1" stroke-width=".7"/>
       <rect x="${-hw + 5}" y="${-hh + 2.2}" width="${wallW - 10}" height="2.2" rx="1.1" fill="#e4efff" fill-opacity="${edge ? ".16" : ".24"}"/>
       <rect x="${-hw + 7}" y="${-hh + 9}" width="2" height="${wallH - 18}" rx="1" fill="${stroke}" fill-opacity=".45"/>
@@ -363,12 +394,7 @@ const floorDressing = `
   ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
     const x = CX + sx * 450;
     const y = CY + sy * 370;
-    return `<g class="backdrop" transform="translate(${x} ${y}) rotate(${sx * sy > 0 ? 45 : -45})" opacity=".55">
-      <rect x="-46" y="-17" width="92" height="34" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".16" stroke-width="1"/>
-      <rect x="-38" y="-29" width="76" height="24" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".12" stroke-width="1"/>
-      <path d="M -30 -17 V 17 M -22 -17 V 17 M -14 -17 V 17 M -6 -17 V 17 M 2 -17 V 17 M 10 -17 V 17 M 18 -17 V 17 M 26 -17 V 17 M 34 -17 V 17" stroke="#7fa6ff" stroke-opacity=".08" stroke-width=".8"/>
-      <circle cx="34" cy="-24" r="2.2" fill="#ff5a4d" fill-opacity=".8"/>
-    </g>`;
+    return `<use class="backdrop" href="#backdropSym" transform="translate(${x} ${y}) rotate(${sx * sy > 0 ? 45 : -45})" opacity=".55"/>`;
   }).join("")}
   ${[
     { x: CX, y: py(1158), horizontal: true },
@@ -395,11 +421,11 @@ const floorDressing = `
   ${Array.from({ length: 8 }, (_, k) => {
     const deg = 22.5 + k * 45;
     const p = pt(2320, deg);
-    return `<g class="drain" transform="translate(${p.x} ${p.y}) rotate(${-(deg + 90)})"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g>`;
+    return `<use class="drain" href="#drainSym" transform="translate(${p.x} ${p.y}) rotate(${-(deg + 90)})"/>`;
   }).join("")}
   ${[45, 135, 225, 315].map((deg) => {
     const p = pt(1750, deg);
-    return `<g class="manhole" transform="translate(${p.x} ${p.y})"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g>`;
+    return `<use class="manhole" href="#manholeSym" transform="translate(${p.x} ${p.y})"/>`;
   }).join("")}
   ${[
     [-2150, 800, 24, 13, 25], [2150, 800, 23, 12, -20], [-2150, -800, 22, 12, 15], [2150, -800, 25, 13, -30],
@@ -623,6 +649,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" wid
     <stop offset="1" stop-color="#ff5a4d" stop-opacity="0"/>
   </radialGradient>
   ${floodDefs.join("")}
+${dressingSymbols}
   <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
     <feGaussianBlur stdDeviation="4" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -810,22 +837,26 @@ ${legendSvg}
 </g>
 </svg>`;
 
+export { rows, counts, expected, W, CX, CY, S, px, py, len, esc, pt, octagonAt, arcPath, seeded, svg };
+
 const siteOut = join(repo, "site", "public", "arena-map.svg");
 const assetOut = join(repo, "assets", "map_course.svg");
-if (process.argv.includes("--check")) {
-  const norm = (s) => s.replace(/\r\n/g, "\n");
-  const siteNow = norm(existsSync(siteOut) ? readFileSync(siteOut, "utf8") : "");
-  const assetNow = norm(existsSync(assetOut) ? readFileSync(assetOut, "utf8") : "");
-  if (siteNow !== svg || assetNow !== svg) {
-    console.error("map check failed: committed SVGs do not match the generator output");
-    process.exit(1);
+if (import.meta.main) {
+  if (process.argv.includes("--check")) {
+    const norm = (s) => s.replace(/\r\n/g, "\n");
+    const siteNow = norm(existsSync(siteOut) ? readFileSync(siteOut, "utf8") : "");
+    const assetNow = norm(existsSync(assetOut) ? readFileSync(assetOut, "utf8") : "");
+    if (siteNow !== svg || assetNow !== svg) {
+      console.error("map check failed: committed SVGs do not match the generator output");
+      process.exit(1);
+    }
+    console.log("map check passed: both SVGs match the generator output");
+  } else {
+    mkdirSync(join(repo, "assets"), { recursive: true });
+    writeFileSync(siteOut, svg);
+    writeFileSync(assetOut, svg);
+    console.log(`wrote ${siteOut}`);
+    console.log(`wrote ${assetOut}`);
+    console.log(`rows ${rows.length}: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
   }
-  console.log("map check passed: both SVGs match the generator output");
-} else {
-  mkdirSync(join(repo, "assets"), { recursive: true });
-  writeFileSync(siteOut, svg);
-  writeFileSync(assetOut, svg);
-  console.log(`wrote ${siteOut}`);
-  console.log(`wrote ${assetOut}`);
-  console.log(`rows ${rows.length}: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
 }

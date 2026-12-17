@@ -14,22 +14,50 @@
   const glow = $(".cursor-glow");
   const heroImg = $(".hero-bg img");
 
-  const onScroll = () => {
+  // Coalesce scroll reads and style writes into one animation frame.
+  let scrollTicking = false;
+  let lastScrollPct = -1;
+  let headerScrolled = null;
+  const applyScroll = () => {
+    scrollTicking = false;
     const y = window.scrollY;
-    header?.classList.toggle("scrolled", y > 12);
+    const scrolled = y > 12;
+    if (scrolled !== headerScrolled) {
+      headerScrolled = scrolled;
+      header?.classList.toggle("scrolled", scrolled);
+    }
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollBar) scrollBar.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+    if (scrollBar) {
+      const pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
+      if (Math.abs(pct - lastScrollPct) >= 0.05) {
+        lastScrollPct = pct;
+        scrollBar.style.width = `${pct.toFixed(2)}%`;
+      }
+    }
     if (heroImg && !reduceMotion && y < window.innerHeight * 1.2) {
-      heroImg.style.transform = `translateY(${y * 0.08}px) scale(1.04)`;
+      heroImg.style.transform = `translateY(${(y * 0.08).toFixed(2)}px) scale(1.04)`;
     }
   };
+  const onScroll = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(applyScroll);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  applyScroll();
 
   if (glow && !reduceMotion) {
+    let glowX = 0;
+    let glowY = 0;
+    let glowFrame = 0;
+    const moveGlow = () => {
+      glowFrame = 0;
+      glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+    };
     window.addEventListener("pointermove", (e) => {
-      glow.style.left = `${e.clientX}px`;
-      glow.style.top = `${e.clientY}px`;
+      glowX = e.clientX;
+      glowY = e.clientY;
+      if (!glowFrame) glowFrame = requestAnimationFrame(moveGlow);
     }, { passive: true });
   }
 
@@ -94,7 +122,11 @@
   const hudKicker = $("#hudKicker");
   const hudBannerText = $("#hudBannerText");
   const hudEvent = $("#hudEvent");
-  const hudRows = $$(".hud-row");
+  const hudRows = $$(".hud-row").map((row) => ({
+    row,
+    kills: row.querySelector(".hud-kills"),
+    bar: row.querySelector(".hud-bar i"),
+  }));
   let hudIndex = 0;
   const renderHud = (state) => {
     if (hudClock) hudClock.textContent = state.clock;
@@ -103,10 +135,12 @@
     if (hudEvent) hudEvent.textContent = state.event;
     hudBanner?.classList.toggle("is-event", state.eventMode);
     const max = Math.max(...state.scores);
-    hudRows.forEach((row, i) => {
+    hudRows.forEach(({ row, kills, bar }, i) => {
       const score = state.scores[i] ?? 0;
-      row.querySelector(".hud-kills").textContent = String(score).padStart(2, "0");
-      row.querySelector(".hud-bar i").style.setProperty("--v", `${(score / 15) * 100}%`);
+      const text = String(score).padStart(2, "0");
+      if (kills && kills.textContent !== text) kills.textContent = text;
+      const pct = `${(score / 15) * 100}%`;
+      if (bar && bar.style.getPropertyValue("--v") !== pct) bar.style.setProperty("--v", pct);
       row.classList.toggle("is-leader", score === max && max > 0);
     });
   };
@@ -185,12 +219,19 @@
   // Chips are data-driven: walls, platform, ramps, cover, edge, lanes, towers, spawns.
   const chips = $$(".chip[data-layer]");
 
-  const hideTooltip = () => { if (tooltip) tooltip.hidden = true; };
+  let lastTip = "";
+  const hideTooltip = () => {
+    lastTip = "";
+    if (tooltip && !tooltip.hidden) tooltip.hidden = true;
+  };
   const showTooltip = (event, tip) => {
     if (!tooltip || !mapWrap) return;
+    if (tip !== lastTip) {
+      lastTip = tip;
+      tooltip.textContent = tip;
+    }
+    if (tooltip.hidden) tooltip.hidden = false;
     const rect = mapWrap.getBoundingClientRect();
-    tooltip.textContent = tip;
-    tooltip.hidden = false;
     tooltip.style.left = `${event.clientX - rect.left}px`;
     tooltip.style.top = `${event.clientY - rect.top}px`;
   };
@@ -203,18 +244,32 @@
 
   const wireMap = () => {
     if (!mapHost) return;
-    mapHost.addEventListener("pointermove", (e) => {
-      const part = e.target.closest?.(".map-part");
-      if (part?.dataset.tip) showTooltip(e, part.dataset.tip);
+    let pointer = null;
+    let pointerFrame = 0;
+    const processPointer = () => {
+      pointerFrame = 0;
+      const ev = pointer;
+      pointer = null;
+      if (!ev) return;
+      const part = ev.target.closest?.(".map-part");
+      if (part?.dataset.tip) showTooltip(ev, part.dataset.tip);
       else hideTooltip();
+    };
+    mapHost.addEventListener("pointermove", (e) => {
+      pointer = e;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(processPointer);
+    }, { passive: true });
+    mapHost.addEventListener("pointerleave", () => {
+      pointer = null;
+      hideTooltip();
     });
-    mapHost.addEventListener("pointerleave", hideTooltip);
     mapHost.addEventListener("pointerdown", (e) => {
       const part = e.target.closest?.(".map-part");
       if (part?.dataset.tip) showTooltip(e, part.dataset.tip);
     });
   };
 
+  let loadMapNow = null;
   const setLayer = (chip, on) => {
     const layer = chip.dataset.layer;
     chip.classList.toggle("is-on", on);
@@ -223,24 +278,53 @@
   };
 
   chips.forEach((chip) => {
-    chip.addEventListener("click", () => setLayer(chip, !chip.classList.contains("is-on")));
+    chip.addEventListener("click", () => {
+      loadMapNow?.();
+      setLayer(chip, !chip.classList.contains("is-on"));
+    });
   });
-  mapReset?.addEventListener("click", () => chips.forEach((chip) => setLayer(chip, true)));
+  mapReset?.addEventListener("click", () => {
+    loadMapNow?.();
+    chips.forEach((chip) => setLayer(chip, true));
+  });
 
   if (mapHost) {
-    fetch("/arena-map.svg")
-      .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.text(); })
-      .then((svg) => {
-        mapHost.innerHTML = svg;
-        const node = mapHost.querySelector("svg");
-        node?.setAttribute("aria-hidden", "false");
-        wireMap();
-        requestAnimationFrame(centerMap);
-        setTimeout(centerMap, 250);
-      })
-      .catch(() => {
-        mapHost.innerHTML = '<img src="/arena-map.svg" alt="Top-down plan of Shatter Yard" width="1200" height="1200">';
-      });
+    let mapStarted = false;
+    const loadMap = () => {
+      if (mapStarted) return;
+      mapStarted = true;
+      mapHost.setAttribute("aria-busy", "true");
+      fetch("/arena-map.svg")
+        .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.text(); })
+        .then((svg) => {
+          mapHost.innerHTML = svg;
+          const node = mapHost.querySelector("svg");
+          node?.setAttribute("aria-hidden", "false");
+          wireMap();
+          mapHost.removeAttribute("aria-busy");
+          requestAnimationFrame(centerMap);
+          setTimeout(centerMap, 250);
+        })
+        .catch(() => {
+          mapHost.innerHTML = '<img src="/arena-map.svg" alt="Top-down plan of Shatter Yard" width="1200" height="1200" decoding="async">';
+          mapHost.removeAttribute("aria-busy");
+        });
+    };
+    loadMapNow = loadMap;
+    // The plan is 185 KB of SVG. Load it only when the yard is near the viewport.
+    if ("IntersectionObserver" in window) {
+      const mapObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          mapObserver.disconnect();
+          loadMap();
+          break;
+        }
+      }, { rootMargin: "500px 0px" });
+      mapObserver.observe(mapHost);
+    } else {
+      loadMap();
+    }
   }
 
   let mapResizeTimer;
@@ -308,11 +392,20 @@
   /* ---------- spotlight cards ---------- */
   if (!reduceMotion) {
     $$(".spot").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
+      let x = 0;
+      let y = 0;
+      let frame = 0;
+      const apply = () => {
+        frame = 0;
         const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
+        card.style.setProperty("--mx", `${x - rect.left}px`);
+        card.style.setProperty("--my", `${y - rect.top}px`);
+      };
+      card.addEventListener("pointermove", (e) => {
+        x = e.clientX;
+        y = e.clientY;
+        if (!frame) frame = requestAnimationFrame(apply);
+      }, { passive: true });
     });
   }
 

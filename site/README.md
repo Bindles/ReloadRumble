@@ -10,7 +10,7 @@ Source: https://github.com/Bindles/ReloadRumble
 
 - Repo 1.1 + Waves 7-10: 80 arena props, eight part types, six lane guides, HOT ZONE, Solo Lab, recap/rematch, session career stats and onboarding. Wave 7 adds the Rumble Run arcade demo to the page and the Verse has SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE HUD callouts. Wave 8 hardens the match flow, Wave 9 rebuilds the generated plan as a lit, poster-style design view and frames the site map card, and Wave 10 adds the plan-only environment dressing layer, the Dressing chip and the Environment Pass strip.
 - Last live build: 74/74 props, solo session. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17), so the new Verse is not compiled and the 3-player match is still pending.
-- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7-10 site source adds **Rumble Run**, the illustrated plan, the map frame and the environment dressing layer and strip; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page.
+- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7-10 site source adds **Rumble Run**, the illustrated plan, the map frame and the environment dressing layer and strip; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page. The 2026-12-17 performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching, worker cache headers and a 22-test Bun suite; see [docs/PERFORMANCE.md](../docs/PERFORMANCE.md).
 - The repo pill reads `REPO CHECKS PASS` when `bun site/tools/check.mjs` passes.
 
 ## What is here
@@ -30,8 +30,9 @@ manifest.json            deploy manifest for Sites
 site.json                site id and URLs
 tools/build_map.mjs      rebuilds the illustrated arena-map.svg from rr_arena.verse
 tools/fetch_fonts.mjs    downloads the latin variable woff2 files and writes fonts.css
-tools/check.mjs          checks repo/site consistency, map art, layers and environment dressing, Wave 7 markers and the thumbnail PNG
-tools/serve.mjs          local preview server on 127.0.0.1:4173
+tools/check.mjs          checks repo/site consistency, map art, symbols, layers and environment dressing, Wave 7 markers and the thumbnail PNG
+tools/serve.mjs          local preview server on 127.0.0.1:4173 (supports SITE_PORT and SITE_PID_FILE)
+tests/                   Bun tests for map data and budgets, site source, Worker headers and the local server
 ```
 
 ## Local preview
@@ -53,7 +54,7 @@ The map is not hand-drawn. It reads the 80 rows from `Verse/ReloadRumble/rr_aren
 bun site/tools/build_map.mjs
 ```
 
-The generator writes `site/public/arena-map.svg` and the repo copy `assets/map_course.svg`. The plan uses the palette in the art notes: copper walls, an amber platform, steel-blue cover, violet towers, green spawns and teal lanes. The six `LaneGuide` plates are drawn in `layer-lanes` under the cover containers, with a plan-only teal route overlay in `layer-route`; in play the plates use the red floor metal. The plan-only environment dressing layer adds floodlights, hazard paint, drains, puddles, container wear and backdrop stacks; it is not in the 80-prop table. The full environment plan is in `../docs/ENVIRONMENT_ART.md`.
+The generator writes `site/public/arena-map.svg` and the repo copy `assets/map_course.svg`. The plan uses the palette in the art notes: copper walls, an amber platform, steel-blue cover, violet towers, green spawns and teal lanes. The six `LaneGuide` plates are drawn in `layer-lanes` under the cover containers, with a plan-only teal route overlay in `layer-route`; in play the plates use the red floor metal. The plan-only environment dressing layer adds floodlights, hazard paint, drains, puddles, container wear and backdrop stacks; it is not in the 80-prop table. The full environment plan is in `../docs/ENVIRONMENT_ART.md`. Repeated dressing uses 7 symbols and 173 `<use>` references, and the page loads the map only near the viewport; the numbers and limits are in `../docs/PERFORMANCE.md`.
 
 ## Deploy
 
@@ -68,11 +69,12 @@ Deploy to preview first, check the URL, then deploy production and publish it. T
 ## Checks
 
 ```bash
+bun test
 bun site/tools/check.mjs
 bun tools/smoke.js --dry-run
 ```
 
-`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame, legend and dressing key, the environment dressing layer and full counts, the generator match, the Dressing chip and Environment Pass strip, the environment art doc, the deploy manifest, the Rumble Run demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `smoke.js --dry-run` checks the repo without UEFN; the live mode waits for the UEFN MCP.
+`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame, legend and dressing key, the environment dressing layer and full counts, the reusable symbols, the generator match, the Dressing chip and Environment Pass strip, the hero and lazy-map markers, the environment and performance docs, the deploy manifest, the Rumble Run demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `bun test` runs the map, site and server suite (22 tests) with size, node and asset budgets. `smoke.js --dry-run` runs both without UEFN; the live mode waits for the UEFN MCP.
 
 ## Notes
 

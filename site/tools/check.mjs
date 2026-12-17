@@ -76,7 +76,8 @@ const mapChecks = (label, map) => {
   ok(`${label} has the floor dressing`, dressingCount("flood") === 8 && dressingCount("drain") === 8 && dressingCount("manhole") === 4 && dressingCount("puddle") === 18 && dressingCount("skid") === 4 && dressingCount("backdrop") === 4);
   ok(`${label} has the container dressing`, (map.match(/wall-id/g) || []).length === 40 && (map.match(/cover-id/g) || []).length === 15 && dressingCount("door") === 55);
   ok(`${label} has the beacons and deck strips`, (map.match(/platform-beacon/g) || []).length === 4 && (map.match(/tower-beacon/g) || []).length === 3 && dressingCount("deck-strip") === 3);
-  ok(`${label} has the full dressing set`, dressingCount("platform-grate") === 4 && dressingCount("platform-hazard") === 4 && dressingCount("tower-ring") === 3 && dressingCount("guy") === 3 && dressingCount("hazard-apron") === 4 && dressingCount("platform-corner") === 4 && dressingCount("wall-line") === 1 && dressingCount("cable-trench") === 1 && dressingCount("flow-arrow") === 4 && dressingCount("ramp-hazard") === 4 && dressingCount("ramp-posts") === 4 && dressingCount("vent") === 19 && dressingCount("rust") === 28 && dressingCount("oil") === 6 && dressingCount("spawn-arrow") === 3);
+  ok(`${label} has the full dressing set`, dressingCount("platform-grate") === 4 && dressingCount("platform-hazard") === 4 && dressingCount("tower-ring") === 3 && dressingCount("guy") === 3 && dressingCount("hazard-apron") === 4 && dressingCount("platform-corner") === 4 && dressingCount("wall-line") === 1 && dressingCount("cable-trench") === 1 && dressingCount("flow-arrow") === 4 && dressingCount("ramp-hazard") === 4 && dressingCount("ramp-posts") === 4 && dressingCount("ribs") === 55 && dressingCount("vent") === 19 && dressingCount("rust") === 28 && dressingCount("oil") === 6 && dressingCount("spawn-arrow") === 3);
+  ok(`${label} reuses symbols for repeated dressing`, (map.match(/<use /g) || []).length === 173 && ["ribsSym", "doorSym", "ventSym", "rustSym", "drainSym", "manholeSym", "backdropSym"].every((id) => map.includes(`id="${id}"`)));
   ok(`${label} has the dressing key`, map.includes('class="dressing-key"') && ["DRESSING", "Floodlight", "Beacon", "Drain", "Puddle", "Wear", "Backdrop"].every((n) => map.includes(`>${n}</text>`)));
   ok(`${label} has the lane route overlay`, dressingCount("layer-route") === 1);
   ok(`${label} hides decorative dressing from screen readers`, (map.match(/class="dressing" aria-hidden="true"/g) || []).length === 63 && (map.match(/class="layer-dressing" aria-hidden="true"/g) || []).length === 2 && (map.match(/class="layer-route" aria-hidden="true"/g) || []).length === 1);
@@ -177,12 +178,16 @@ ok(
 const files = [
   "docs/ARENA_ALIGNMENT.md",
   "docs/ENVIRONMENT_ART.md",
+  "docs/PERFORMANCE.md",
   "docs/PUBLISH_PACK.md",
   "docs/PLAYTEST.md",
   "docs/ONBOARDING.md",
   "publish/thumbnail.svg",
   "tools/smoke.js",
   "assets/map_course.svg",
+  "tests/map.test.mjs",
+  "tests/site.test.mjs",
+  "tests/server.test.mjs",
 ];
 const missingFiles = files.filter((p) => !existsSync(join(root, p)));
 ok("new docs and files exist", missingFiles.length === 0, missingFiles.join(", "));
@@ -198,6 +203,9 @@ ok("alignment doc names the lane guides", /lane guide/i.test(alignment) || align
 const envArt = readIf("docs/ENVIRONMENT_ART.md");
 ok("environment art doc has the zones and UEFN plan", /Center platform/.test(envArt) && /UEFN build plan/.test(envArt) && /plan-only/i.test(envArt));
 ok("README links the environment art doc", readme.includes("docs/ENVIRONMENT_ART.md"));
+const perfDoc = readIf("docs/PERFORMANCE.md");
+ok("performance doc has the budgets and test commands", /budget/i.test(perfDoc) && perfDoc.includes("bun test") && /lazy/i.test(perfDoc));
+ok("README links the performance doc", readme.includes("docs/PERFORMANCE.md"));
 const thumb = readIf("publish/thumbnail.svg");
 ok("thumbnail is an SVG", thumb.includes("<svg"));
 
@@ -212,6 +220,8 @@ ok("site says 80 props", /\b80\b/.test(html) && /props/i.test(html));
 ok("site has the lane layer chip", html.includes('data-layer="lanes"'));
 ok("site has the dressing layer chip", html.includes('data-layer="dressing"'));
 ok("site has the environment pass strip", html.includes("ENVIRONMENT PASS") && html.includes("env-strip"));
+ok("site hero image is prioritized", html.includes('fetchpriority="high"') && html.includes('decoding="async"'));
+ok("site lazy-loads the plan map", read("site/public/app.js").includes("IntersectionObserver") && read("site/public/app.js").includes("loadMapNow = loadMap"));
 ok("site names HOT ZONE", html.includes("HOT ZONE"));
 ok("site names Solo Lab", /solo lab/i.test(html));
 ok("site says compile pending", /compile pending/i.test(html));
