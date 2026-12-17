@@ -5,7 +5,7 @@ Copy for the Epic Creator Portal. Version **1.1.0-repo**. The last live build is
 - Site: <https://reloadrumble-ky4zxb.freebuff.site>
 - GitHub: <https://github.com/Bindles/ReloadRumble>
 - Publish checklist: [docs/PUBLISH_PACK.md](../docs/PUBLISH_PACK.md)
-- Thumbnail: [publish/thumbnail.svg](thumbnail.svg)
+- Thumbnail: [publish/thumbnail.svg](thumbnail.svg) · [publish/thumbnail.png](thumbnail.png) (1920x1080 export)
 - Trailer script: [publish/trailer-script.md](trailer-script.md)
 
 ## Title
@@ -52,7 +52,7 @@ First to 15 eliminations or eight minutes. A tie at time up goes to overtime: th
 
 Solo Lab is a no-timer, no-events practice mode with a chosen weapon tier, so one player can warm up movement and gunplay. A lone tester can start immediately; AI targets need a live Guard Spawner. After a match, the recap shows each player's score, best streak, revenges and top tier. Rematch resets the scores and the clock in the same session, and the session career line tracks wins, kills and best streak. Career stats are session-only.
 
-**New in 1.1 (repo, compile pending):** HOT ZONE, Solo Lab, match recap, same-session rematch, session career stats, onboarding banner, low-health, leader and five-second event cues, and six lane-guide plates from the off-axis decks to the nearest ramps.
+**New in 1.1 (repo, compile pending):** HOT ZONE, Solo Lab, match recap, same-session rematch, session career stats, onboarding banner, low-health, leader and five-second event cues, SHUTDOWN and streak milestone callouts, and six lane-guide plates from the off-axis decks to the nearest ramps.
 
 ## Tags
 
@@ -102,7 +102,9 @@ Controls are the Fortnite defaults. Building, harvesting and fall damage are off
 | Rematch | Resets scores and clock after 8 s in the same session | Repo; compile pending |
 | Career | Session wins, kills and best streak | Repo; compile pending |
 | Onboarding | Match-start rules banner and `RAMP AHEAD` hint at 10 s | Repo; compile pending |
-| Game feel | Low-health cue, leader banner, five-second warning, ramp hint and kill banner | Repo; compile pending |
+| Game feel | Low-health cue, leader banner, five-second warning, ramp hint, kill banner, SHUTDOWN and streak milestone callouts | Repo; compile pending |
+| SHUTDOWN | Eliminate a player on a 3+ kill streak; the kill banner starts with SHUTDOWN | Repo; compile pending |
+| Streak milestones | 3-4 kills: ON FIRE; 5-7: UNSTOPPABLE; 8+: ON A RAMPAGE | Repo; compile pending |
 | Lane guides | Six plates from the SW/NW decks to the nearest ramps | Repo; compile pending |
 | 80 props | 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide | Repo; compile pending |
 
@@ -112,7 +114,7 @@ Controls are the Fortnite defaults. Building, harvesting and fall damage are off
 - **3-player match pending.** Kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw, recap, rematch and late join have not been observed with three players.
 - **Career is session-only.** There is no backend and no persistent leaderboard. A new session starts the career at zero.
 - **Solo Lab has no AI targets yet.** It is a no-timer, no-events warm-up with a chosen tier. Add a Guard Spawner manually if you want targets.
-- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, SHUTDOWN and streak milestone callouts. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
 - **The lane guides are new.** They need the 1.1 compile and a live walk check before publish.
 
 ## Do not publish until

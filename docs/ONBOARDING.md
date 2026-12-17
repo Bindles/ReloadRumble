@@ -60,6 +60,7 @@ The HUD must not rely on red versus green. The current cues use text and geometr
 - **Tier:** the kill banner says `TIER 3/5 SHOTGUN`. The tier is a number and a gun name, not a color.
 - **Leader:** the leader cue is the text `{PLAYER} TAKES THE LEAD`. The board uses names and numbers.
 - **Events:** the event banner names the event: `GOLDEN GUN`, `DOUBLE RELOAD`, `HOT ZONE`. The five-second warning says `5 SECONDS`.
+- **Streaks:** the streak cues are text: `ON FIRE` at 3, `UNSTOPPABLE` at 5 and `ON A RAMPAGE` at 8. Ending a player's 3+ streak shows `SHUTDOWN`.
 - **Lane guides:** the six guide plates are raised geometry, not a color-only path. They are visible from the deck and lead to the ramp.
 - **Score:** the board shows names and numbers. The goal is `TO 15`.
 - **Recap:** the recap shows score, best streak, revenges and top tier as text.
@@ -71,7 +72,7 @@ Do not add a cue that is only a red/green flash. If a new cue uses color, pair i
 
 - The HUD event banner uses the `Message - Important` sound. It is on by default; kill banners use the same sound.
 - A dedicated kill-confirm sound is **not** implemented. Do not rely on audio for the kill confirmation; the banner and the scoreboard are the confirmation.
-- The low-health cue (`LOW HEALTH FIND COVER`) is a text banner. The leader cue is the `TAKES THE LEAD` banner, not a crown or aura. HOT ZONE has no platform glow.
+- The low-health cue (`LOW HEALTH FIND COVER`) is a text banner. The leader cue is the `TAKES THE LEAD` banner, not a crown or aura. HOT ZONE has no platform glow. The `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE` cues are text banners with no extra sound.
 - If you play with sound off, the game is still readable: every event and every kill has a text banner.
 
 ## Accessibility settings
@@ -115,9 +116,9 @@ Solo Lab is the practice mode:
 
 ## Known limits
 
-- **Compile pending.** The 1.1 onboarding banner and the lane guides are in the repo, not in a compiled build. The last live build is 1.0.0 at 74/74.
+- **Compile pending.** The 1.1 onboarding banner, the lane guides and the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts are in the repo, not in a compiled build. The last live build is 1.0.0 at 74/74. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
 - **3-player test pending.** The onboarding has not been read by three new players in a live match.
 - **Career is session-only.** The career line resets with a new session.
-- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks.
 - **The lane guides are new.** Walk them on all three decks before the match test.
 - **The three-rule card is copy, not a device.** Put it on the island page and the loading screen; the in-game banner is shorter.

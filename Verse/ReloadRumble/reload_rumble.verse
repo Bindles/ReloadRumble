@@ -23,7 +23,9 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 #
 #  Extra callouts
 #  - REVENGE when you kill the player who last killed you.
-#  - Kill streak banner at 3 or more kills in a row (you do not die between).
+#  - Kill streak banner at 3 or more kills in a row (you do not die between):
+#    ON FIRE at 3, UNSTOPPABLE at 5, ON A RAMPAGE at 8.
+#  - SHUTDOWN when you end a victim's 3+ kill streak.
 #  - Banners at 60, 30 and 10 seconds left.
 #  - Player-left banner. If only one player is left, that player wins.
 #  - The board shows the goal. The win banner shows the best streak.
@@ -61,6 +63,8 @@ KillText<localizes>(Killer:agent, Victim:agent, Score:int, Goal:int, Tier:int, G
 
 FirstBloodKillText<localizes>(Killer:agent, Victim:agent, Score:int, Goal:int, Tier:int, Gun:string, Tag:string) : message = "FIRST BLOOD   {Killer} ELIMINATED {Victim}   {Score}/{Goal}   TIER {Tier}/5 {Gun}   RELOADED {Tag}"
 
+ShutdownKillText<localizes>(Killer:agent, Victim:agent, Score:int, Goal:int, Tier:int, Gun:string, Tag:string) : message = "SHUTDOWN   {Killer} ELIMINATED {Victim}   {Score}/{Goal}   TIER {Tier}/5 {Gun}   RELOADED {Tag}"
+
 WentDownText<localizes>(Victim:agent) : message = "{Victim} IS DOWN   RESPAWNING"
 
 MatchPointText<localizes>(Killer:agent) : message = "{Killer} IS ONE KILL FROM VICTORY"
@@ -82,6 +86,10 @@ CatchUpText<localizes>(Player:agent, Tier:int) : message = "{Player} CATCH-UP   
 RevengeText<localizes>(Killer:agent, Victim:agent) : message = "REVENGE   {Killer} ELIMINATED {Victim}"
 
 StreakText<localizes>(Killer:agent, Streak:int) : message = "{Killer} IS ON FIRE   {Streak} IN A ROW"
+
+UnstoppableText<localizes>(Killer:agent, Streak:int) : message = "{Killer} IS UNSTOPPABLE   {Streak} IN A ROW"
+
+RampageText<localizes>(Killer:agent, Streak:int) : message = "{Killer} IS ON A RAMPAGE   {Streak} IN A ROW"
 
 PlayerLeftText<localizes>(Player:agent) : message = "{Player} LEFT THE FIGHT"
 
@@ -584,9 +592,9 @@ reload_rumble_device := class(creative_device):
         else:
             0
 
-    # True when the killer was the last player to kill the victim.
+    # True when the victim was the last player to kill the killer.
     IsRevenge(Killer:agent, Victim:agent)<transacts> : logic =
-        if (LastKiller[Victim] = Killer):
+        if (LastKiller[Killer] = Victim):
             true
         else:
             false
@@ -606,7 +614,12 @@ reload_rumble_device := class(creative_device):
     ShowStreak(Agent:agent, Streak:int, Tick:int)<suspends> : void =
         Sleep(4.5)
         if (MatchRunning?, KillTick = Tick):
-            EventHud.Show(StreakText(Agent, Streak), ?DisplayTime := 2.5)
+            if (Streak >= 8):
+                EventHud.Show(RampageText(Agent, Streak), ?DisplayTime := 2.5)
+            else if (Streak >= 5):
+                EventHud.Show(UnstoppableText(Agent, Streak), ?DisplayTime := 2.5)
+            else:
+                EventHud.Show(StreakText(Agent, Streak), ?DisplayTime := 2.5)
 
     # Banner: who killed whom, the reload, the score, the tier and the gun.
     ShowKillBanner(Killer:agent, Victim:agent, Score:int) : void =
@@ -619,6 +632,8 @@ reload_rumble_device := class(creative_device):
             EventHud.Show(FirstBloodKillText(Killer, Victim, Score, ScoreCap(), Tier, Gun, Tag), ?DisplayTime := 4.0)
         else if (not PracticeMode?, Score = EliminationsToWin - 1):
             EventHud.Show(MatchPointText(Killer), ?DisplayTime := 3.0)
+        else if (GetStreak(Victim) >= 3):
+            EventHud.Show(ShutdownKillText(Killer, Victim, Score, ScoreCap(), Tier, Gun, Tag), ?DisplayTime := 3.0)
         else:
             EventHud.Show(KillText(Killer, Victim, Score, ScoreCap(), Tier, Gun, Tag), ?DisplayTime := 3.0)
 

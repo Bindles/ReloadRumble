@@ -37,6 +37,7 @@
         <span class="brand-word">RELOAD<span>RUMBLE</span></span>
       </a>
       <nav class="site-nav" id="siteNav" aria-label="Sections">
+        <a href="#play">Play</a>
         <a href="#loop">Loop</a>
         <a href="#arsenal">Arsenal</a>
         <a href="#events">Events</a>
@@ -65,11 +66,11 @@
           <h1 class="hero-title reveal">RELOAD<br><span class="grad-text">RUMBLE</span></h1>
           <p class="hero-lede reveal">Every kill reloads you. <strong>Shatter Yard</strong> is a 51-metre octagon that builds itself from 80 props. Five weapon tiers. Three yard events. One winner.</p>
           <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#yard">
-              Enter Shatter Yard
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a class="btn btn-primary" href="#play">
+              Play Rumble Run
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5-9-5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-ghost" href="#loop">How it plays</a>
+            <a class="btn btn-ghost" href="#yard">Enter Shatter Yard</a>
           </div>
           <ul class="hero-meta reveal">
             <li><strong>80</strong><span>props</span></li>
@@ -170,10 +171,111 @@
       </div>
     </section>
 
+    <section class="section play-section" id="play" aria-labelledby="playTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">02 / RUMBLE RUN</p>
+          <h2 id="playTitle">Try the loop. <em>Feel the rumble.</em></h2>
+          <p class="section-lede">A 45-second arcade sprint built from the same rules: every kill reloads you, every three kills climbs the ladder, and the yard throws an event into the fight. It is a simulation, not the UEFN build. The real 1.1 build is still compile pending.</p>
+        </div>
+
+        <div class="rr-shell glass reveal" id="rumbleRun" role="group" aria-label="Rumble Run simulated arcade demo">
+          <div class="rr-topbar">
+            <span class="rr-demo-tag"><i aria-hidden="true"></i> SIMULATED ARCADE DEMO · NOT GAMEPLAY FOOTAGE</span>
+            <div class="rr-clock" aria-label="Demo clock">
+              <span class="mono-label">CLOCK</span>
+              <strong id="rrTimer">0:45</strong>
+            </div>
+          </div>
+
+          <div class="rr-grid">
+            <div class="rr-scoreboard">
+              <div class="rr-board-head"><span class="mono-label">SCOREBOARD</span><span class="mono-label">FIRST TO 15</span></div>
+              <div class="rr-row is-you" data-rr-player="you">
+                <span class="rr-name">YOU</span>
+                <span class="rr-bar"><i id="rrYouBar" style="--v:0%"></i></span>
+                <span class="rr-score" id="rrScore">00</span>
+              </div>
+              <div class="rr-row" data-rr-player="vanta">
+                <span class="rr-name">VANTA</span>
+                <span class="rr-bar"><i id="rrVantaBar" style="--v:0%"></i></span>
+                <span class="rr-score" id="rrVanta">00</span>
+              </div>
+              <div class="rr-row" data-rr-player="kilo">
+                <span class="rr-name">KILO</span>
+                <span class="rr-bar"><i id="rrKiloBar" style="--v:0%"></i></span>
+                <span class="rr-score" id="rrKilo">00</span>
+              </div>
+
+              <div class="rr-loadout">
+                <div class="rr-loadout-top">
+                  <span class="rr-tier" id="rrTier">TIER 1 / 5</span>
+                  <span class="rr-streak" id="rrStreak">STREAK 0</span>
+                </div>
+                <strong class="rr-gun" id="rrGun">Pistol</strong>
+                <div class="rr-vitals">
+                  <div class="rr-vital"><span class="mono-label">HEALTH</span><span class="rr-vital-bar"><i id="rrHealth" style="--v:100%"></i></span></div>
+                  <div class="rr-vital"><span class="mono-label">SHIELD</span><span class="rr-vital-bar"><i id="rrShield" style="--v:100%"></i></span></div>
+                </div>
+              </div>
+
+              <div class="rr-event-line"><span class="rr-event-dot" aria-hidden="true"></span><span id="rrEvent">NO EVENT · YARD QUIET</span></div>
+              <div class="rr-career"><span class="mono-label">SESSION CAREER</span><span id="rrCareer">0W · 0K · BEST 0</span></div>
+            </div>
+
+            <div class="rr-arena">
+              <div class="rr-pitch" id="rrPitch" aria-hidden="true">
+                <svg viewBox="0 0 240 176">
+                  <polygon points="120,8 198,40 224,98 190,152 120,168 50,152 16,98 42,40" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+                  <path d="M120 8v46M42 40l46 48M198 40l-46 48M50 152l38-56M190 152l-38-56" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                  <rect class="rr-zone" x="88" y="66" width="64" height="50" rx="6" fill="rgba(56,232,255,0.08)" stroke="currentColor" stroke-width="1.2"/>
+                  <text x="120" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" opacity="0.7">HOT ZONE</text>
+                  <circle cx="120" cy="144" r="8" fill="currentColor" opacity="0.25"/>
+                  <circle cx="60" cy="54" r="5" fill="currentColor" opacity="0.4"/>
+                  <circle cx="180" cy="54" r="5" fill="currentColor" opacity="0.4"/>
+                  <circle id="rrYouMarker" cx="120" cy="144" r="4" fill="#05070c" stroke="#eef4fc" stroke-width="1.5"/>
+                </svg>
+                <span class="rr-pitch-label" id="rrPositionLabel">YOU · FLOOR</span>
+              </div>
+
+              <div class="rr-banner" id="rrBanner" role="status" aria-live="polite">
+                <span class="rr-banner-kicker" id="rrKicker">READY</span>
+                <strong class="rr-banner-text" id="rrBannerText">Press ELIMINATE to start the 45-second sprint.</strong>
+              </div>
+
+              <div class="rr-reload-track" aria-hidden="true"><i id="rrReloadFill"></i></div>
+
+              <div class="rr-controls">
+                <button class="btn btn-primary rr-kill" id="rrKill" type="button">Eliminate</button>
+                <button class="rr-reset" id="rrReset" type="button">Reset</button>
+              </div>
+
+              <div class="rr-options">
+                <span class="mono-label">FIGHT FROM</span>
+                <div class="rr-toggle" role="group" aria-label="Fight position">
+                  <button class="rr-toggle-btn is-on" id="rrFloor" type="button" data-rr-pos="floor" aria-pressed="true">Floor</button>
+                  <button class="rr-toggle-btn" id="rrPlatform" type="button" data-rr-pos="platform" aria-pressed="false">Platform</button>
+                </div>
+                <span class="rr-hint" id="rrHint">Platform kills count 2 during HOT ZONE.</span>
+              </div>
+
+              <div class="rr-recap" id="rrRecap" hidden>
+                <span class="mono-label" id="rrRecapTitle">MATCH RECAP</span>
+                <p id="rrRecapText"></p>
+                <p class="rr-recap-career" id="rrRecapCareer"></p>
+              </div>
+
+              <p class="rr-fine">Arcade demo with compressed timing. It is not the UEFN build. The real 1.1 build is still compile pending; the last live build was 74/74.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt" id="arsenal">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">02 / THE ARSENAL</p>
+          <p class="kicker">03 / THE ARSENAL</p>
           <h2>Five tiers. <em>One ladder.</em></h2>
           <p class="section-lede">Everyone starts on the same pistol. Kills move you up. There is no loadout menu, no rarity roll, no luck — only the next elimination.</p>
         </div>
@@ -249,7 +351,7 @@
     <section class="section" id="events">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">03 / YARD EVENTS</p>
+          <p class="kicker">04 / YARD EVENTS</p>
           <h2>The yard changes <em>the rules.</em></h2>
           <p class="section-lede">One random event at 45 seconds, then one every 75 seconds after the last one ends. Three events in the pool. A three-second warning hits the HUD first.</p>
         </div>
@@ -298,7 +400,7 @@
     <section class="section section-alt" id="yard">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">04 / THE ARENA</p>
+          <p class="kicker">05 / THE ARENA</p>
           <h2>Shatter <em>Yard.</em></h2>
           <p class="section-lede">A 51-metre octagon cut into three equal lanes. It builds itself at match start from one 80-row table in Verse — no hand-placed arena props.</p>
         </div>
@@ -364,7 +466,7 @@
     <section class="section" id="flow">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">05 / MATCH FLOW</p>
+          <p class="kicker">06 / MATCH FLOW</p>
           <h2>Eight minutes. <em>One winner.</em></h2>
           <p class="section-lede">The clock is the pressure. Events break the rhythm. Overtime decides a tie. Then the recap and a rematch.</p>
         </div>
@@ -416,6 +518,8 @@
               <span class="callout reveal"><b>MATCH POINT</b> one kill from victory</span>
               <span class="callout reveal"><b>REVENGE</b> kill your last killer</span>
               <span class="callout reveal"><b>ON FIRE</b> 3+ kills in a row</span>
+              <span class="callout reveal"><b>SHUTDOWN</b> end a 3+ kill streak</span>
+              <span class="callout reveal"><b>UNSTOPPABLE</b> 5 in a row; RAMPAGE at 8</span>
               <span class="callout reveal"><b>CATCH-UP</b> six behind the leader</span>
               <span class="callout reveal"><b>WINNER</b> score + best streak</span>
               <span class="callout reveal"><b>HOT ZONE</b> platform kills count 2</span>
@@ -442,7 +546,7 @@
     <section class="section section-alt" id="tech">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">06 / UNDER THE HOOD</p>
+          <p class="kicker">07 / UNDER THE HOOD</p>
           <h2>One table. <em>Two devices.</em></h2>
           <p class="section-lede">The arena is code. The game manager is code. The repo is ready; the UEFN compile is the next gate.</p>
         </div>
@@ -560,7 +664,7 @@
     <section class="section" id="roadmap">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">07 / DELIVERY</p>
+          <p class="kicker">08 / DELIVERY</p>
           <h2>Delivered. <em>Pending live.</em></h2>
           <p class="section-lede">All ten follow-ups have repo work or a ready checklist. The UEFN compile, the 3-player acceptance match and the Epic publish are the remaining live gates.</p>
         </div>
@@ -649,6 +753,7 @@
       </div>
       <div class="footer-col">
         <span class="mono-label">EXPLORE</span>
+        <a href="#play">Rumble Run</a>
         <a href="#loop">The loop</a>
         <a href="#arsenal">The arsenal</a>
         <a href="#events">Yard events</a>

@@ -135,5 +135,30 @@ ok("site names HOT ZONE", html.includes("HOT ZONE"));
 ok("site names Solo Lab", /solo lab/i.test(html));
 ok("site says compile pending", /compile pending/i.test(html));
 
+// 10. Wave 7 fun and polish markers
+const demoIds = ["play", "rumbleRun", "rrKill", "rrReset", "rrBanner", "rrScore", "rrTier"];
+const missingDemoIds = demoIds.filter((id) => !html.includes(`id="${id}"`));
+ok("site has the Rumble Run markers", missingDemoIds.length === 0, missingDemoIds.join(", "));
+const appJs = readIf("site/public/app.js");
+const appWired = appJs.includes("rrKill") && appJs.includes("rrReset");
+ok(
+  "app.js wires the Rumble Run controls",
+  appWired,
+  appWired ? "" : appJs ? "missing rrKill or rrReset" : "missing site/public/app.js",
+);
+const wave7Callouts = ["ShutdownKillText", "UnstoppableText", "RampageText"];
+const wave7Words = ["SHUTDOWN", "UNSTOPPABLE", "ON A RAMPAGE"];
+const missingCallouts = [...wave7Callouts, ...wave7Words].filter((name) => !game.includes(name));
+ok("gameplay has the Wave 7 callouts", missingCallouts.length === 0, missingCallouts.join(", "));
+const thumbPngPath = join(root, "publish/thumbnail.png");
+const thumbPng = existsSync(thumbPngPath) ? readFileSync(thumbPngPath) : null;
+const pngSig = thumbPng ? thumbPng.subarray(0, 8).toString("hex") : "";
+const pngWidth = thumbPng && thumbPng.length >= 24 ? thumbPng.readUInt32BE(16) : 0;
+const pngHeight = thumbPng && thumbPng.length >= 24 ? thumbPng.readUInt32BE(20) : 0;
+ok("thumbnail PNG exists with PNG signature", pngSig === "89504e470d0a1a0a", pngSig || "missing");
+ok("thumbnail PNG is 1920x1080", pngWidth === 1920 && pngHeight === 1080, `${pngWidth}x${pngHeight}`);
+ok("README mentions Rumble Run", /rumble run/i.test(readme));
+ok("site README mentions Rumble Run", /rumble run/i.test(siteReadme));
+
 console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");
 process.exit(failed ? 1 : 0);

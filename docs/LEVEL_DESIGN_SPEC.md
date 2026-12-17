@@ -2,7 +2,7 @@
 
 Shatter Yard is the arena for **Reload Rumble**, a 3-player free-for-all in UEFN. This spec is the design contract for the repo 1.1 map `ReloadRumble_Built`. It quotes the live project, the Verse source and the task board. The placement table in `Verse/ReloadRumble/rr_arena.verse` is the single source of truth for the 80 props.
 
-> **Repo 1.1 status (2026-12-16): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design; the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Wave 7 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design and the Wave 7 HUD callouts; the new code is not compiled or live yet. The 3-player match is still pending.
 
 Live project: `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`. Content root `fd151410-25c8-423e-8388-58c1fba598bf`. Map `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built`. Template: UEFN FirstIsland.
 
@@ -47,7 +47,7 @@ These rules come from `Verse/ReloadRumble/reload_rumble.verse` and the live `RR_
 - **Onboarding:** the match-start banner adds `TIER UP EVERY 3 KILLS`; a `RAMP AHEAD` banner points to the lane guides 10 seconds into the match.
 - **Overtime:** if time expires with a tie, the next elimination wins. If nobody scores for 2 more minutes, the top score wins. A still-tied match is a draw.
 - **Last standing:** if a match that had 2 or more players drops to 1 player, that player wins.
-- **Callouts:** first blood, match point, revenge, kill streak at 3 or more, 60/30/10 second warnings, player-left banner, win banner with the match-best streak, leader banner, event 5-second warning, low-health cue, ramp hint, recap and career lines.
+- **Callouts:** first blood, match point, revenge, kill streak (`ON FIRE` at 3-4, `UNSTOPPABLE` at 5-7, `ON A RAMPAGE` at 8+), `SHUTDOWN` when ending a victim's 3+ streak, 60/30/10 second warnings, player-left banner, win banner with the match-best streak, leader banner, event 5-second warning, low-health cue, ramp hint, recap and career lines. The Wave 7 callouts are HUD-only and add no devices or tunables.
 - **Respawn safety net:** if the island does not bring a player back, Verse force-spawns them after 6 seconds.
 
 ## 3. Map geometry and dimensions
@@ -301,7 +301,10 @@ Banner text:
 - Match point: `{Killer} IS ONE KILL FROM VICTORY`
 - Victim down: `{Victim} IS DOWN   RESPAWNING`
 - Revenge: `REVENGE   {Killer} ELIMINATED {Victim}`
-- Streak: `{Killer} IS ON FIRE   {Streak} IN A ROW`
+- Shutdown: `SHUTDOWN   {Killer} ELIMINATED {Victim}   {Score}/{Goal}   TIER {Tier}/5 {Gun}   RELOADED {Tag}` (when the victim had a 3+ streak; revenge, first blood and match point keep precedence)
+- Streak 3-4: `{Killer} IS ON FIRE   {Streak} IN A ROW`
+- Streak 5-7: `{Killer} IS UNSTOPPABLE   {Streak} IN A ROW`
+- Streak 8+: `{Killer} IS ON A RAMPAGE   {Streak} IN A ROW`
 - Catch-up: `{Player} CATCH-UP   TIER {Tier}/5`
 - Join: `{Player} JOINED THE FIGHT`
 - Leave: `{Player} LEFT THE FIGHT`
@@ -325,14 +328,14 @@ Banner text:
 - Recap: `RECAP   {A} {ScoreA} T{TierA} BEST {StreakA} REV {RevA}   |   ...`
 - Career: `CAREER   {A} {WinsA}W {KillsA}K BEST {BestA}   |   ...`
 
-The 1.1 banner text is in `reload_rumble.verse`; the exact wording is compile pending. The names above are the contract.
+The 1.1 and Wave 7 banner text is in `reload_rumble.verse`; the exact wording is compile pending. The names above are the contract.
 
 Gun names in the kill banner: tier 1 `PISTOL`, tier 2 `SMG`, tier 3 `SHOTGUN`, tier 4 `RIFLE`, tier 5 `PUMP`. The event tag is `GOLDEN GUN`, `DOUBLE RELOAD` or `HOT ZONE`; otherwise it is empty.
 
 Feedback rules:
 
 - The board uses `DisplayTime = 3.0` on the device, but Verse sets the display time on every `Show` call. The board is shown with `DisplayTime := 0.0` so it stays until the next refresh.
-- The banner display times from `reload_rumble.verse`: 6.0 for match start and the practice start; 4.0 for first blood, Golden Gun and Double Reload; 3.5 for revenge; 3.0 for kill and match point, join, leave, catch-up, the 60/30/10 second warnings, event over and the ramp hint; 2.5 for inbound event warning, victim down, streak, leader and event 5-second warning; 1.5 for the low-health cue; 5.0 for overtime; and 0.0 for the win/draw banner, recap, career, rematch and practice board.
+- The banner display times from `reload_rumble.verse`: 6.0 for match start and the practice start; 4.0 for first blood, Golden Gun and Double Reload; 3.5 for revenge; 3.0 for kill (including SHUTDOWN) and match point, join, leave, catch-up, the 60/30/10 second warnings, event over and the ramp hint; 2.5 for inbound event warning, victim down, streak, leader and event 5-second warning; 1.5 for the low-health cue; 5.0 for overtime; and 0.0 for the win/draw banner, recap, career, rematch and practice board.
 - The board has no sound. The banner uses the default `Message - Important` cue; kill banners use the same HUD cue, so there is no dedicated kill-confirm sound.
 - The two devices must stay on different layers. If they share a layer, the board and the banner replace each other.
 - The 1.1 banners use short display times; the recap stays until the rematch or the end. Check `reload_rumble.verse` for the exact values after the next compile.
@@ -384,7 +387,7 @@ Match checks (not yet run with 3 live players):
 2. First kill: `FIRST BLOOD ...` banner; killer at full health and shield with a fresh pistol; victim respawns at a random pad after 3 seconds; board updates.
 3. At 3 kills: tier 2, `SMG`, fresh SMG. At 6: tier 3, `SHOTGUN`. At 9: tier 4, `RIFLE`. At 12: tier 5, `PUMP`.
 4. Revenge: kill the player who last killed you; the `REVENGE` banner shows.
-5. Streak: 3 kills in a row without dying; `... IS ON FIRE 3 IN A ROW` shows after the kill banner.
+5. Streak: 3 kills in a row without dying; `... IS ON FIRE 3 IN A ROW` shows after the kill banner. At 5 in a row, `UNSTOPPABLE` shows; at 8, `ON A RAMPAGE` shows.
 6. Catch-up: a player 6 or more kills behind the leader spawns with the gun for 6 kills behind, sees the catch-up banner, and keeps their own score.
 7. Events: set `FirstEventSeconds = 10` and `EventGapSeconds = 25` for the test. After 10 seconds the `YARD EVENT INCOMING` banner shows; 3 seconds later Golden Gun or Double Reload starts. Set both values back to 45 and 75.
 8. Timer: set `MatchLengthSeconds` and the Timer `duration` to 60 for the test. A unique leader wins at time up; a tie goes to overtime; a still-tied match is a draw. Set both back to 480.
@@ -397,6 +400,7 @@ Match checks (not yet run with 3 live players):
 15. Lane guides: walk from the south-west and north-west decks. The red path leads to the west and east ramps.
 16. Onboarding: the match-start banner includes `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds.
 17. Game feel: take damage below 30% health; `LOW HEALTH FIND COVER` shows once per spawn. The leader banner shows when the top score moves.
+18. Shutdown: end a player who has a 3+ kill streak; the kill banner starts `SHUTDOWN ...`. First blood and match point keep precedence.
 
 ## 11. Known limits and risks
 
@@ -410,12 +414,12 @@ Match checks (not yet run with 3 live players):
 8. **Floor coverage.** The floor grid covers +/-3328 cm. The wall ring is at 2587 cm, so the playable yard is fully covered. Points beyond the grid are outside the arena and are not part of the design.
 9. **Prop budget.** The 80 runtime props plus the 169 floor tiles are small for UEFN, but the floor grid is static level geometry. If the island budget changes, check the prop count before adding more.
 10. **Device placement.** The logic devices are at Z = -500 under the floor. Do not move them into the play space. The spawn pads are the only devices at play height.
-11. **Game-feel is HUD-only.** The 1.1 pass adds the low-health text, leader banner, event 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-11. **Repo 1.1 is compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, recap/rematch, career and onboarding are in the repo but not compiled or live. The UEFN MCP is offline.
-12. **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. AI guard or dummy targets need a live Guard Spawner and are a next step.
-13. **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
-14. **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
-15. **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
+11. **Game-feel is HUD-only.** The 1.1 and Wave 7 passes add the low-health text, leader banner, event 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+12. **Repo 1.1 and Wave 7 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, recap/rematch, career, onboarding and the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts are in the repo but not compiled or live. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
+13. **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. AI guard or dummy targets need a live Guard Spawner and are a next step.
+14. **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
+15. **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
+16. **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 
 ## 12. Handoff links
 

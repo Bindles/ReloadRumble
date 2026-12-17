@@ -19,6 +19,7 @@ The gate to publish. The boot log, HUD, events, clock, draw and ramp checks pass
 | New arena | 80 props: 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide |
 | Compile | Pending. The UEFN MCP is offline. |
 | 3-player test | Pending. No second client in the workspace. |
+| HUD callouts | SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE in repo; compile pending |
 | Test build | The 1.1 build after a clean compile and validate |
 
 ## Preconditions
@@ -181,19 +182,25 @@ A check passes only when every expected result in its section happens. A partial
 **Do**
 
 1. A eliminates B.
-2. B respawns and eliminates A.
-3. A respawns and gets three eliminations without dying.
-4. Let the match end and read the win banner.
+2. B respawns and eliminates A. Wait for the banner.
+3. A respawns and eliminates B three times without dying. Wait for each streak banner.
+4. C eliminates A while A has a 3+ kill streak. C must not be the player A last killed, so the kill takes the normal kill-banner path and not the revenge path.
+5. A respawns and scores five eliminations without dying. Wait for the streak banner after the fifth kill.
+6. Continue with A to eight eliminations without dying. Wait for the streak banner after the eighth kill.
+7. Let the match end and read the win banner.
 
 **Expect**
 
 - B's kill on A shows `REVENGE B ELIMINATED A`.
 - A's third consecutive kill shows `A IS ON FIRE 3 IN A ROW` after the kill banner.
-- A's streak resets to 0 when A dies.
+- A's streak resets to 0 when C eliminates A.
+- C's kill on A shows a `SHUTDOWN C ELIMINATED A` kill banner with C's score, tier, gun and reload tag. It replaces the normal kill banner, unless the kill is revenge, first blood or match point.
+- A's fifth consecutive kill shows `A IS UNSTOPPABLE 5 IN A ROW` after the kill banner; the streak banner reads `ON FIRE` at 3-4 kills.
+- A's eighth consecutive kill shows `A IS ON A RAMPAGE 8 IN A ROW` after the kill banner; the streak banner reads `UNSTOPPABLE` at 5-7 kills.
 - The win banner shows the match-best streak.
 - The streak banner does not show for a kill that lands after a newer kill (the tick guard).
 
-**Fail if:** revenge does not show, the streak counts across deaths, or the win banner shows the wrong best streak.
+**Fail if:** revenge does not show, the streak counts across deaths, the `ON FIRE`, `UNSTOPPABLE` or `ON A RAMPAGE` milestone is missing or wrong, `SHUTDOWN` is missing when a 3+ streak is ended, or the win banner shows the wrong best streak.
 
 ## 7. Yard events, including HOT ZONE
 
@@ -300,7 +307,7 @@ A check passes only when every expected result in its section happens. A partial
 - **The 1.1 code is not compiled.** The last live build is 1.0.0 at 74/74. The 80/80 log line is the first gate.
 - **Career is session-only.** There is no persistent leaderboard.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start without a lobby wait. Add a Guard Spawner for targets.
-- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, SHUTDOWN and streak milestone callouts. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
 - **The lane guides are new.** Walk them on all three decks before the match test.
 - **The event pool is random.** Three events across two matches is the minimum; a full pass needs at least one of each type.
 - **The test is the publish gate.** Do not publish on a partial pass.

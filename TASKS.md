@@ -19,17 +19,17 @@ This board is the contract for the work. Every card has one owner and one file s
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
 
-## Repo 1.1 status (2026-12-16, compile pending)
+## Repo 1.1 + Wave 7 status (2026-12-17, compile pending)
 
 | Item | Value |
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides |
-| UEFN MCP | Offline; compile and live smoke retried 2026-12-16, no connection |
+| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo |
+| UEFN MCP | Offline; compile and live smoke retried 2026-12-16; checked again 2026-12-17, no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
 | GitHub | https://github.com/Bindles/ReloadRumble |
-| Site | Production 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site |
+| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; Wave 7 Rumble Run demo is in the site source and not deployed |
 
 ### Validation warning (known, not a failure)
 
@@ -74,6 +74,7 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases sit at
 - `MatchTimer` = `MatchTimer`; `EndGameDevice` = `EndGame`.
 - Rule fields are the Verse defaults: `EliminationsToWin = 15`, `MatchLengthSeconds = 480`, `SpawnProtectionSeconds = 2`, `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`, `CatchUpKills = 6`, `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`, `GoldenGunSeconds = 20`, `DoubleReloadSeconds = 30`.
 - Repo 1.1 adds `HotZoneSeconds = 25`, `PracticeMode = false`, `PracticeTier = 4`, `RematchEnabled = true`, `RematchDelaySeconds = 8`. These are not set on the live device yet. The six `LaneGuide` plates are runtime props in the repo table; the last live build has no lane guides.
+- Wave 7 adds no fields or devices: `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE` use the existing `HUD_Event` device.
 
 ### Loadout devices
 
@@ -282,6 +283,33 @@ The user asked to implement all ten follow-ups. The UEFN MCP is offline, so the 
 - Acceptance: the repo exists; the final commit contains the new code, docs, site and publish pack.
 - Delivered: [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) main; the 1.1 delivery commit is `d5091a5` (38 files) and the working tree is clean.
 - Site delivery: production https://reloadrumble-ky4zxb.freebuff.site and preview https://reloadrumble-ky4zxb-preview.freebuff.site serve the 1.1 site with compile-pending labels (2026-12-16).
+
+## Wave 7 - fun and polish (repo pass, live gates still pending)
+
+The 2026-12-17 request: finish and polish ReloadRumble, then use the vendored parallel-delivery skill for a fun pass. The UEFN MCP is still unreachable, so this wave changes the repo only. Keep every compile-pending and 3-player-pending label. Do not claim the 1.1 code is live. Do not push, deploy or publish without a new request.
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 13 Site arcade | site agent | `site/public/index.html`, `site/public/app.js`, `site/public/styles.css` | done in repo |
+| 14 Gameplay juice | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done in repo (includes `IsRevenge` fix) |
+| 15 Docs polish | docs agent | `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/ONBOARDING.md`, `docs/PUBLISH_PACK.md` | done in repo |
+| 16 Publish copy | publish agent | `publish/island-copy.md`, `publish/trailer-script.md`, `docs/PLAYTEST.md` | done in repo |
+| 17 Checks | tooling agent | `site/tools/check.mjs`, `tools/smoke.js` | done in repo |
+| 18 Publish PNG | Buffy | `publish/thumbnail.png` | done in repo |
+
+### Wave 7 contract
+
+- **Site arcade (Card 13):** Add a `#play` section with a working, labelled arcade demo called `Rumble Run`. Exact anchors and IDs: section `id="play"`, root `id="rumbleRun"`, action `id="rrKill"`, reset/rematch `id="rrReset"`, banner `id="rrBanner"`, score `id="rrScore"`, tier `id="rrTier"`; keep `id="play"` in the nav and link it from the hero. Use only local assets and existing CSS tokens. The demo is simulated, not gameplay footage.
+  - Demo rules: 45 s match; three players YOU, VANTA, KILO; first to 15; rivals score on staggered timers; elimination has a short reload cooldown that visibly resets health and shield; tier ladder 3/6/9/12 matches the real weapon names; streak callouts at 3 (ON FIRE), 5 (UNSTOPPABLE) and 8 (ON A RAMPAGE); first random Yard Event (Golden Gun, Double Reload or HOT ZONE) at 10 s with a 3 s inbound warning, then 14 s after the previous ends; Double Reload counts 2; HOT ZONE counts 2 only when the platform/floor control is on Platform; Golden Gun shows the top gun. End at 15 kills, rival 15, or 45 s: show win/loss/draw banner and a recap. Rematch resets the match and keeps session career wins, kills and best streak across rematches.
+  - Keyboard and screen-reader friendly; no color-only cues; reduced-motion safe; no external requests; keep all existing sections, anchors, labels and the compile-pending wording. Label it `SIMULATED ARCADE DEMO · NOT GAMEPLAY FOOTAGE`.
+- **Gameplay juice (Card 14):** Add HUD-only callouts in `reload_rumble.verse`: `UnstoppableText` at streak 5-7, `RampageText` at streak 8+, and `ShutdownKillText` when the victim had a streak of 3 or more before the kill. Keep FirstBlood and MatchPoint precedence. Do not change rules, tunables, devices, prop counts or the 80-row arena. No new Verse APIs beyond patterns already in the file.
+- **Publish PNG (Card 18):** Export `publish/thumbnail.svg` to `publish/thumbnail.png` at 1920x1080, keeping the source SVG and the concept-art label.
+- **Docs (Cards 15-16):** Document the Rumble Run demo, the new callouts, the PNG export and the Wave 7 cards. Keep 80 props, 18 tunables, `last live 74/74`, `compile pending`, `3-player test pending` and `Epic publish pending` accurate. Do not say the updated site is deployed.
+- **Checks (Card 17):** `site/tools/check.mjs` must check the site demo markers (`#play`, `#rumbleRun`, `#rrKill`, `#rrReset`, app.js hooks), the new Verse callout names, and the PNG export. `tools/smoke.js` must keep `--dry-run` offline-safe and add a Wave 7 repo check. Do not change live session behavior.
+
+### Wave 7 closeout
+
+Wave 7 is complete in the repo (2026-12-17). The six cards above are done in repo: the site source has the simulated Rumble Run demo, the Verse has the SHUTDOWN / UNSTOPPABLE / ON A RAMPAGE callouts, `publish/thumbnail.png` is exported at 1920x1080, and the docs, publish copy and checks are refreshed. The integrator also fixed `IsRevenge`: it now checks `LastKiller[Killer] = Victim`, so REVENGE shows when you eliminate the player who last eliminated you. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The site source is not deployed; production shows the 2026-12-16 1.1 page. The compile, live smoke, 3-player match and Epic publish remain pending, and all compile-pending and 3-player-pending labels stay.
 
 ## Rules for every card
 

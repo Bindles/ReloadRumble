@@ -4,9 +4,9 @@ ReloadRumble is a 3-player free-for-all UEFN mode. The map is **Shatter Yard**: 
 
 The task board is [TASKS.md](TASKS.md). It is the contract for ownership and status. Read it before you change anything. Working rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> **Repo 1.1 status (2026-12-16): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props and the 1.1 features. The UEFN MCP is offline, so the new code is not compiled or live. The 3-player match is still pending.
+> **Repo 1.1 + Wave 7 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features and the Wave 7 fun pass (Rumble Run site demo, SHUTDOWN/UNSTOPPABLE/ON A RAMPAGE callouts, thumbnail PNG). The UEFN MCP is offline (checked again 2026-12-17), so the new code is not compiled or live. The 3-player match is still pending.
 
-## State at a glance (last live build 2026-12-15; repo 1.1 2026-12-16)
+## State at a glance (last live build 2026-12-15; repo 1.1 + Wave 7 2026-12-17)
 
 | Item | Value |
 | --- | --- |
@@ -17,16 +17,16 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | GameFeatureData | `/fd151410-25c8-423e-8388-58c1fba598bf/GameFeatureData` |
 | Template | UEFN FirstIsland (44.00) |
 | MCP base | `http://127.0.0.1:8000/mcp` |
-| Last MCP attempt (2026-12-16) | Offline: `info` could not connect, port 8000 was closed, no UEFN process was running; the live smoke test failed at `session start`. |
+| Last MCP attempt (2026-12-17) | Offline: `bun tools/uefn_mcp.js info` could not connect. The 2026-12-16 retry also found port 8000 closed, no UEFN process, and the live smoke test failed at `session start`. |
 | Verse build | `BuildAll` returned `[]`, diagnostics empty |
 | Validation | 2 checked, 2 valid, 0 invalid, 1 known warning (see Known limits) |
 | Session | Last live build: `RR ARENA: 74/74 props placed. Course ready.`, two table count lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings. |
 | Arena floor | 169 `YardFloor_ix_iy` tiles, 13 x 13 grid, top surface Z = 8 |
 | Template cleanup | Mall, shooting range, target dummies, billboards, lights, template devices and template spawn pad removed (82 actors) |
 | Repo 1.1 props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| Repo 1.1 status | Compile pending; UEFN MCP offline |
+| Repo 1.1 + Wave 7 status | Compile pending; UEFN MCP offline. Wave 7 repo pass (site Rumble Run demo, callouts, thumbnail PNG, docs, checks) is in the tree; site source is not deployed. |
 | GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
-| Site | Production 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site |
+| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; Wave 7 Rumble Run demo is in the site source and not deployed. |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. `ReloadRumble_old` is kept as history. Never use either as the live project. Do not edit RapidHub.
 
@@ -45,7 +45,7 @@ The old `ReloadRumble` folder is the first attempt and fails local validation. `
 | [docs/PLAYTEST.md](docs/PLAYTEST.md) | 3-player acceptance checklist |
 | [docs/ONBOARDING.md](docs/ONBOARDING.md) | First-spawn rules and accessibility |
 | [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) | Epic publish checklist and pack links |
-| [publish/](publish/) | Thumbnail, island copy, trailer script |
+| [publish/](publish/) | Thumbnail (SVG source + 1920x1080 PNG), island copy, trailer script |
 | [assets/map_course.svg](assets/map_course.svg) | Top-down plan of Shatter Yard |
 | [Verse/ReloadRumble/rr_arena.verse](Verse/ReloadRumble/rr_arena.verse) | Arena builder device, 80-row `Placements` table |
 | [Verse/ReloadRumble/reload_rumble.verse](Verse/ReloadRumble/reload_rumble.verse) | Game manager device |
@@ -75,7 +75,8 @@ Run from the repo root. `bun` is the Bun runtime (in Freebuff Desktop use `"$FRE
 | `bun tools/smoke.js --dry-run` | Checks the repo counts, docs, site and map without UEFN |
 | `bun tools/smoke.js` | Starts a session, checks the `80/80` log and stops it (live; needs the MCP) |
 | `bun site/tools/build_map.mjs` | Rebuilds `site/public/arena-map.svg` and `assets/map_course.svg` from the 80-row table |
-| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts and map |
+| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts, Wave 7 demo markers, callouts and thumbnail PNG |
+| `bun site/tools/serve.mjs` | Serves the site locally at `http://127.0.0.1:4173` (try `/#play`) |
 
 Environment:
 
@@ -182,6 +183,19 @@ With the floor top at Z = 8 and the device at Z = 0: wall container bases at Z =
 
 Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble); `git status` is clean. The 1.1 site is deployed to production and preview with compile-pending labels. The UEFN compile, the 3-player match and the Epic publish remain pending.
 
+### Wave 7 (2026-12-17, repo pass)
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 13 Site arcade | site agent | `site/public/index.html`, `site/public/app.js`, `site/public/styles.css` | done in repo |
+| 14 Gameplay juice | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done in repo |
+| 15 Docs polish | docs agent | `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/ONBOARDING.md`, `docs/PUBLISH_PACK.md` | done in repo |
+| 16 Publish copy | publish agent | `publish/island-copy.md`, `publish/trailer-script.md`, `docs/PLAYTEST.md` | done in repo |
+| 17 Checks | tooling agent | `site/tools/check.mjs`, `tools/smoke.js` | done in repo |
+| 18 Publish PNG | Buffy | `publish/thumbnail.png` | done in repo |
+
+Wave 7 is complete in the repo. It adds the simulated **Rumble Run** arcade demo to the site source, the `SHUTDOWN` (end a 3+ streak), `UNSTOPPABLE` (5-7 streak) and `ON A RAMPAGE` (8+ streak) HUD callouts, `publish/thumbnail.png` at 1920x1080, refreshed docs, publish copy and checks. It also fixes `IsRevenge` so REVENGE shows when you eliminate the player who last eliminated you. It does not change the rules, devices, 18 tunables or 80 props. The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The site source is not deployed; production shows the 2026-12-16 1.1 page. The compile, live smoke, 3-player match and Epic publish remain pending.
+
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 
 ## Safety rules
@@ -192,7 +206,7 @@ Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [
 - **One owner per path.** Read `TASKS.md`; only write paths in your card's `Owns` row. Do not touch `ReloadRumble` or `ReloadRumble_old`.
 - **Do not call mutating MCP tools from docs cards.** `write`, `setprops`, `place`, `session start/stop` and `StartSession` change the live project or session. Read-only `info`, `devices`, `validate`, `verse` and `build` are safe.
 - **No secrets in output.** The MCP tool never prints credentials. Keep it that way if you extend it.
-- **Do not claim the 1.1 code is live.** It is compile pending. The last live build is 74/74.
+- **Do not claim the 1.1 or Wave 7 code is live.** It is compile pending. The last live build is 74/74.
 - **No destructive commands.** No project reset, no deleting map actors, no `git push` / reset / deploy unless the user asks.
 
 ## Known limits
@@ -201,10 +215,11 @@ Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [
 - **Timer duration is a raw property.** The Timer device's classic `Duration` option only offers presets (no 480 s), so 480 is set on the actor's `duration` property. If the Timer is reset to a preset, set `duration` back to 480. `MatchLengthSeconds` stays 480 to match.
 - **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so follow the six lane guides to the west or east ramps. The optional pad-yaw change is in [docs/ARENA_ALIGNMENT.md](docs/ARENA_ALIGNMENT.md).
 - **No live 3-player match test yet.** The session boot log and validation pass, and a solo session runs to the draw. Kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players. Run the playtest in [docs/PLAYTEST.md](docs/PLAYTEST.md).
-- **Repo 1.1 is compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career and onboarding are in the repo but not compiled or live. The UEFN MCP is offline.
+- **Repo 1.1 and Wave 7 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding and the Wave 7 SHUTDOWN / UNSTOPPABLE / ON A RAMPAGE callouts are in the repo but not compiled or live. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start immediately. AI guard or dummy targets need a live Guard Spawner and are a next step.
 - **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
-- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Rumble Run is a simulated site demo, not deployed.** It lives in the site source and local preview; production shows the 2026-12-16 1.1 page. It is not gameplay footage.
 - **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
 - **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 - **Onboarding is in the repo.** The match-start banner adds `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds. Compile pending.
@@ -218,6 +233,7 @@ Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [
 1. Read [TASKS.md](TASKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Run `bun tools/smoke.js --dry-run` to check the repo without UEFN.
 3. When the UEFN MCP is back: `bun tools/uefn_mcp.js write`, `build`, `validate`, then `bun tools/smoke.js` (live). Expect `RR ARENA: 80/80 props placed. Course ready.`
-4. Run the 3-player playtest from [docs/PLAYTEST.md](docs/PLAYTEST.md), then use [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) for the Epic publish.
-5. Open a new card in [TASKS.md](TASKS.md) for new work. Work only inside its `Owns` paths.
-6. Run the card's narrow acceptance check, then report files changed, commands with exit codes, and what you did not verify.
+4. After approval, deploy the updated site from `site/manifest.json` (preview first, then production). Production currently shows the 2026-12-16 1.1 page; the Wave 7 Rumble Run demo is in the site source and is not deployed yet.
+5. Run the 3-player playtest from [docs/PLAYTEST.md](docs/PLAYTEST.md), then use [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) for the Epic publish.
+6. Open a new card in [TASKS.md](TASKS.md) for new work. Work only inside its `Owns` paths.
+7. Run the card's narrow acceptance check, then report files changed, commands with exit codes, and what you did not verify.

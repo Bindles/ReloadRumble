@@ -4,7 +4,7 @@
 **Status:** script only. The 1.1 build is not compiled. Capture from the compiled build when it is ready; until then, use the concept art and label it **CONCEPT ART** on screen.
 
 - Island copy: [publish/island-copy.md](island-copy.md)
-- Thumbnail: [publish/thumbnail.svg](thumbnail.svg)
+- Thumbnail: [publish/thumbnail.svg](thumbnail.svg) · [publish/thumbnail.png](thumbnail.png) (1920x1080 export)
 - Publish checklist: [docs/PUBLISH_PACK.md](../docs/PUBLISH_PACK.md)
 - Playtest: [docs/PLAYTEST.md](../docs/PLAYTEST.md)
 
@@ -51,6 +51,7 @@ Use these exact lines. Keep each caption on screen for its full shot.
 - One ramp climb: north deck straight up, or a lane guide to the west/east ramp.
 - One platform fight: high ground, drop, cover, kill.
 - One of each event: Golden Gun, Double Reload, HOT ZONE. Show the five-second warning.
+- One shutdown and streak run: eliminate a player on a 3+ streak to show `SHUTDOWN`; show `ON FIRE` at 3, `UNSTOPPABLE` at 5 and `ON A RAMPAGE` at 8.
 - One recap: score, best streak, top tier.
 - One rematch: scores reset, clock reset, arena not duplicated.
 - One career line: wins, kills, best streak.
@@ -64,5 +65,5 @@ Use these exact lines. Keep each caption on screen for its full shot.
 - **Music rights.** Use an original track or a licensed track. Keep the license file with the trailer.
 - **Export.** H.264 MP4, 1920x1080, 60 fps, AAC 320 kbps. Check the current Epic trailer spec before upload.
 - **Captions.** Burn in the eight captions. Add a subtitle track with the same lines.
-- **Thumbnail.** Use [publish/thumbnail.svg](thumbnail.svg); export a PNG at 1920x1080. If the portal asks for a different size, export a second copy and keep the SVG as the source.
+- **Thumbnail.** Use [publish/thumbnail.svg](thumbnail.svg) as the source. The 1920x1080 export is [publish/thumbnail.png](thumbnail.png). If the portal asks for a different size, export a second copy and keep the SVG as the source.
 - **Version.** Label the end card `BUILD 1.1` only after the 1.1 compile and the 3-player test pass. Until then, label it `CONCEPT ART`.

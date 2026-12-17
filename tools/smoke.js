@@ -52,6 +52,31 @@ const repoChecks = () => {
     ok(`${label} says 80 props`, svg.includes("80 props") || svg.includes("80 PROPS"));
   }
 
+  const siteHtml = existsSync(join(root, "site", "public", "index.html"))
+    ? readFileSync(join(root, "site", "public", "index.html"), "utf8")
+    : "";
+  const siteApp = existsSync(join(root, "site", "public", "app.js"))
+    ? readFileSync(join(root, "site", "public", "app.js"), "utf8")
+    : "";
+  const gameFile = existsSync(join(root, "Verse", "ReloadRumble", "reload_rumble.verse"))
+    ? readFileSync(join(root, "Verse", "ReloadRumble", "reload_rumble.verse"), "utf8")
+    : "";
+  ok(
+    "Wave 7 Rumble Run site demo exists",
+    ["play", "rumbleRun", "rrKill", "rrReset"].every((id) => siteHtml.includes(`id="${id}"`)) &&
+      siteApp.includes("rrKill") &&
+      siteApp.includes("rrReset"),
+  );
+  ok(
+    "Wave 7 gameplay callouts exist",
+    ["ShutdownKillText", "UnstoppableText", "RampageText"].every((name) => gameFile.includes(name)),
+  );
+  ok(
+    "Wave 7 revenge check uses the killer's last killer",
+    gameFile.includes("if (LastKiller[Killer] = Victim):"),
+  );
+  ok("Wave 7 thumbnail PNG exists", existsSync(join(root, "publish", "thumbnail.png")));
+
   ok("UEFN MCP client exists", existsSync(mcp));
   if (existsSync(mcp)) {
     const client = readFileSync(mcp, "utf8");

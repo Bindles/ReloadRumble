@@ -5,7 +5,7 @@ The pack for the Epic Creator Portal. The repo is **1.1.0**; the last live build
 - Site: <https://reloadrumble-ky4zxb.freebuff.site>
 - GitHub: <https://github.com/Bindles/ReloadRumble>
 - Island copy: [../publish/island-copy.md](../publish/island-copy.md)
-- Thumbnail: [../publish/thumbnail.svg](../publish/thumbnail.svg)
+- Thumbnail: [../publish/thumbnail.png](../publish/thumbnail.png) (1920x1080 export) · [../publish/thumbnail.svg](../publish/thumbnail.svg) (source)
 - Trailer script: [../publish/trailer-script.md](../publish/trailer-script.md)
 - 3-player playtest: [PLAYTEST.md](PLAYTEST.md)
 - Onboarding: [ONBOARDING.md](ONBOARDING.md)
@@ -24,8 +24,9 @@ The pack for the Epic Creator Portal. The repo is **1.1.0**; the last live build
 | Last live build | 1.0.0 (74/74 props, solo session) |
 | Target publish | 1.1.0 |
 | New arena total | 80 props: 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide |
-| New gameplay | HOT ZONE, Solo Lab, low-health cue, recap, rematch, session career, onboarding, leader and 5-second cues, lane guides |
-| Compile | Pending. The UEFN MCP is offline; retried 2026-12-16 with no connection. |
+| New gameplay | HOT ZONE, Solo Lab, low-health cue, recap, rematch, session career, onboarding, leader and 5-second cues, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE callouts |
+| Wave 7 repo pass | Rumble Run simulated arcade demo in the site source (not deployed), HUD callouts, `publish/thumbnail.png`, refreshed docs, publish copy and checks |
+| Compile | Pending. The UEFN MCP is offline; retried 2026-12-16 and checked again 2026-12-17 with no connection. |
 | 3-player test | Pending. No second client in the workspace. |
 
 ## Island code
@@ -70,7 +71,7 @@ Check the current portal labels and limits; the form changes. The order below is
 
 ### 4. Thumbnail
 
-- [ ] Export [../publish/thumbnail.svg](../publish/thumbnail.svg) to PNG at 1920x1080.
+- [x] Export [../publish/thumbnail.svg](../publish/thumbnail.svg) to PNG at 1920x1080 (done: [../publish/thumbnail.png](../publish/thumbnail.png), 2026-12-17).
 - [ ] Check the current portal size. If it asks for a different size, export a second copy and keep the SVG as the source.
 - [ ] The thumbnail says `CONCEPT ART · NOT GAMEPLAY FOOTAGE`. Keep that label; do not imply the art is a gameplay capture.
 - [ ] Check the text at small size. The title and the tagline must be readable at 320 px wide.
@@ -106,9 +107,10 @@ Check the current portal labels and limits; the form changes. The order below is
 - [ ] Update the live status in [../README.md](../README.md), [../HANDOFF.md](../HANDOFF.md), [../TASKS.md](../TASKS.md) and [../site/public/index.html](../site/public/index.html).
 - [ ] Add the island code and the publish date.
 - [ ] Replace `compile pending` and `3-player test pending` with the verified result.
-- [x] Commit the final tree to <https://github.com/Bindles/ReloadRumble>.
-- [x] Deploy the site preview and check it: <https://reloadrumble-ky4zxb-preview.freebuff.site>.
-- [x] Deploy the site to production and check it: <https://reloadrumble-ky4zxb.freebuff.site> (2026-12-16; 1.1 content, compile pending labels).
+- [x] Commit the 1.1 tree to <https://github.com/Bindles/ReloadRumble>.
+- [x] Deploy the 2026-12-16 1.1 site preview and check it: <https://reloadrumble-ky4zxb-preview.freebuff.site>.
+- [x] Deploy the 2026-12-16 1.1 site to production and check it: <https://reloadrumble-ky4zxb.freebuff.site> (1.1 content, compile pending labels).
+- [ ] Deploy the Wave 7 site source (Rumble Run) after approval. Production and preview currently show the 2026-12-16 1.1 page; the demo is not deployed yet.
 
 ## Do not publish until
 
@@ -124,11 +126,12 @@ Check the current portal labels and limits; the form changes. The order below is
 
 ## Known limits
 
-- **Compile pending.** The 1.1 Verse has not been compiled. The last live build is 1.0.0 at 74/74. The UEFN MCP is still offline (retried 2026-12-16).
+- **Compile pending.** The 1.1 and Wave 7 Verse has not been compiled. The last live build is 1.0.0 at 74/74. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17).
 - **3-player test pending.** The core loop has not been observed with three players.
 - **Career is session-only.** No backend, no persistent leaderboard.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. Add a Guard Spawner manually for targets.
-- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint and kill banner. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
+- **Rumble Run is a simulated site demo and is not deployed.** It is in the site source and local preview; production and preview show the 2026-12-16 1.1 page. It is not gameplay footage.
 - **Lane guides are new.** They need the 1.1 compile and a live walk check.
 - **The thumbnail is concept art.** It is not a gameplay capture.
 - **The island code is a placeholder.** Epic assigns the real code.
@@ -137,7 +140,8 @@ Check the current portal labels and limits; the form changes. The order below is
 
 | File | Use |
 | --- | --- |
-| [../publish/thumbnail.svg](../publish/thumbnail.svg) | Thumbnail source; export to PNG |
+| [../publish/thumbnail.svg](../publish/thumbnail.svg) | Thumbnail source (1920x1080 SVG) |
+| [../publish/thumbnail.png](../publish/thumbnail.png) | Thumbnail export at 1920x1080 (concept art) |
 | [../publish/island-copy.md](../publish/island-copy.md) | Title, descriptions, tags, bullets, content notes |
 | [../publish/trailer-script.md](../publish/trailer-script.md) | 55-second trailer shot list and captions |
 | [PLAYTEST.md](PLAYTEST.md) | 3-player acceptance checklist |
