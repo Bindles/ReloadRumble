@@ -7,6 +7,7 @@ const root = join(import.meta.dir, "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const html = read("site/public/index.html");
 const app = read("site/public/app.js");
+const engine = read("site/public/rumble-engine.js");
 const rumble = read("site/public/rumble-run.js");
 const css = read("site/public/styles.css");
 const fonts = read("site/public/fonts.css");
@@ -14,6 +15,7 @@ const fonts = read("site/public/fonts.css");
 describe("site source", () => {
   test("scripts parse", () => {
     expect(() => new Function(app)).not.toThrow();
+    expect(() => new Function(engine)).not.toThrow();
     expect(() => new Function(rumble)).not.toThrow();
   });
 
@@ -39,9 +41,15 @@ describe("site source", () => {
     expect(html).toContain('<noscript><img src="/arena-map.svg"');
   });
 
-  test("Rumble Run caches rows and guards DOM writes", () => {
+  test("Rumble Run loads the shared engine before its UI and guards DOM writes", () => {
+    expect(html).toContain('<script src="/rumble-engine.js" defer></script>');
+    expect(html.indexOf("src=\"/rumble-engine.js\"")).toBeLessThan(html.indexOf("src=\"/rumble-run.js\""));
+    expect(engine).toContain("createMatch");
+    expect(engine).toContain("RumbleEngine");
+    expect(rumble).toContain("window.RumbleEngine.createMatch");
     expect(rumble).toContain("const rrRows =");
     expect(rumble).toContain("const rrVitals =");
+    expect(rumble).toContain("engine.kill()");
     expect(rumble).toContain("const rrText =");
     expect(rumble).toContain("style.getPropertyValue(\"--v\")");
     expect((rumble.match(/\$\$\("\.rr-row", rrRoot\)/g) || []).length).toBe(1);
@@ -60,6 +68,7 @@ describe("site source", () => {
     const refs = [...html.matchAll(/(?:src|href)="\/([^"#]+)"/g)].map((m) => m[1]);
     for (const ref of new Set(refs)) expect(existsSync(join(root, "site/public", ref))).toBe(true);
     expect(app).not.toMatch(/https?:\/\//);
+    expect(engine).not.toMatch(/https?:\/\//);
     expect(rumble).not.toMatch(/https?:\/\//);
     expect(css.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "")).not.toMatch(/https?:\/\//);
   });
@@ -77,6 +86,7 @@ describe("site source", () => {
       "site/public/styles.css",
       "site/public/fonts.css",
       "site/public/app.js",
+      "site/public/rumble-engine.js",
       "site/public/rumble-run.js",
       "site/public/media/hero-900.jpg",
       "site/public/fonts/inter.woff2",
@@ -124,10 +134,11 @@ describe("worker headers", () => {
     expect(res.headers.get("permissions-policy")).toContain("camera=()");
   });
 
-  test("fonts and images cache for a day, scripts and maps for five minutes", async () => {
-    expect((await call("/fonts/inter.woff2", "font/woff2")).headers.get("cache-control")).toBe("public, max-age=86400");
-    expect((await call("/media/hero.jpg", "image/jpeg")).headers.get("cache-control")).toBe("public, max-age=86400");
+  test("unversioned static assets share the five-minute cache", async () => {
+    expect((await call("/fonts/inter.woff2", "font/woff2")).headers.get("cache-control")).toBe("public, max-age=300");
+    expect((await call("/media/hero.jpg", "image/jpeg")).headers.get("cache-control")).toBe("public, max-age=300");
     expect((await call("/arena-map.svg", "image/svg+xml")).headers.get("cache-control")).toBe("public, max-age=300");
     expect((await call("/app.js", "text/javascript")).headers.get("cache-control")).toBe("public, max-age=300");
+    expect((await call("/rumble-engine.js", "text/javascript")).headers.get("cache-control")).toBe("public, max-age=300");
   });
 });

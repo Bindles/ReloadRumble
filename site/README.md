@@ -19,7 +19,8 @@ Source: https://github.com/Bindles/ReloadRumble
 public/index.html        the page, including the Rumble Run section
 public/styles.css        the design system, layout and Rumble Run styles
 public/app.js            HUD simulation, tier explorer, map layers, reveal, counters
-public/rumble-run.js     Rumble Run arcade demo (score, events, rival timers, recap)
+public/rumble-engine.js  Rumble Run rules (match state, events, rivals, endings); shared with Bun tests
+public/rumble-run.js     Rumble Run arcade demo UI (score, events, rival timers, recap)
 public/arena-map.svg     illustrated plan generated from the Verse Placements table (80 rows, 8 part types) plus a plan-only environment dressing layer
 public/fonts.css         self-hosted font faces
 public/fonts/            Inter, Space Grotesk, JetBrains Mono (latin subsets)
@@ -74,7 +75,7 @@ bun site/tools/check.mjs
 bun tools/smoke.js --dry-run
 ```
 
-`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame, legend and dressing key, the environment dressing layer and full counts, the reusable symbols, the generator match, the Dressing chip and Environment Pass strip, the hero and lazy-map markers, the environment and performance docs, the deploy manifest, the Rumble Run demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `bun test` runs the map, site and server suite (22 tests) with size, node and asset budgets. `smoke.js --dry-run` runs both without UEFN; the live mode waits for the UEFN MCP.
+`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame, legend and dressing key, the environment dressing layer and full counts, the reusable symbols, the generator match, the Dressing chip and Environment Pass strip, the hero and lazy-map markers, the environment and performance docs, the deploy manifest, the Rumble Run demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `bun test` runs 35 tests in 5 files: the map, site and server suite with size, node and asset budgets, 12 pure Rumble Run engine tests in `tests/rumble-engine.test.mjs`, and a headless Chromium test in `tests/browser.test.mjs` that checks the visible-tab lazy load, chip load, tooltip and Rumble Run timer, reload, second kill and Reset (it skips when no Chromium, Chrome or Edge is found). `smoke.js --dry-run` runs both without UEFN; the live mode waits for the UEFN MCP.
 
 ## Notes
 

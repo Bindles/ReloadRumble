@@ -24,10 +24,8 @@ export default {
         "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       );
       headers.set("cache-control", "public, max-age=0, must-revalidate");
-    } else if (/\.(woff2|jpg|jpeg|png|webp)$/.test(url.pathname)) {
-      // Fonts and images change rarely; keep them a day for repeat visits.
-      headers.set("cache-control", "public, max-age=86400");
-    } else if (/\.(svg|css|js)$/.test(url.pathname)) {
+    } else if (/\.(woff2|jpg|jpeg|png|webp|svg|css|js)$/.test(url.pathname)) {
+      // Unversioned filenames: keep a short cache so a deploy is not stale for long.
       headers.set("cache-control", "public, max-age=300");
     }
 

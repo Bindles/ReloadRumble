@@ -1,0 +1,437 @@
+import { expect, test } from "bun:test";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const root = join(import.meta.dir, "..");
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const findByName = (dir, names, depth = 4) => {
+  if (depth < 0 || !existsSync(dir)) return null;
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+  entries.sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true }));
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isFile() && names.includes(entry.name.toLowerCase())) return full;
+    if (entry.isDirectory()) {
+      const hit = findByName(full, names, depth - 1);
+      if (hit) return hit;
+    }
+  }
+  return null;
+};
+
+const findBrowser = () => {
+  if (process.env.RR_CHROME_PATH && existsSync(process.env.RR_CHROME_PATH)) return process.env.RR_CHROME_PATH;
+  const execNames = ["chrome-headless-shell.exe", "headless_shell.exe", "chrome.exe", "chrome-headless-shell", "headless_shell", "chrome"];
+  const pwRoots = [
+    process.env.PLAYWRIGHT_BROWSERS_PATH,
+    process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, "ms-playwright"),
+    process.env.HOME && join(process.env.HOME, ".cache", "ms-playwright"),
+    process.env.HOME && join(process.env.HOME, "Library", "Caches", "ms-playwright"),
+  ].filter(Boolean);
+  for (const base of pwRoots) {
+    if (!existsSync(base)) continue;
+    let dirs = [];
+    try {
+      dirs = readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+    } catch {
+      continue;
+    }
+    dirs.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+    for (const prefix of ["chromium_headless_shell-", "chromium-"]) {
+      for (const dir of dirs.filter((name) => name.startsWith(prefix))) {
+        const hit = findByName(join(base, dir), execNames);
+        if (hit) return hit;
+      }
+    }
+  }
+  const system = [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/google-chrome",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  ];
+  return system.find((p) => existsSync(p)) || null;
+};
+
+const browserPath = findBrowser();
+const browserTest = browserPath ? test : test.skip;
+
+const startServer = async () => {
+  const pidFile = join(tmpdir(), `rr-browser-server-${process.pid}-${Date.now()}.pid`);
+  const proc = Bun.spawn([process.execPath, "site/tools/serve.mjs"], {
+    cwd: root,
+    env: { ...process.env, SITE_PORT: "0", SITE_PID_FILE: pidFile },
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  const reader = proc.stdout.getReader();
+  const decoder = new TextDecoder();
+  let out = "";
+  let port = 0;
+  const deadline = Date.now() + 8000;
+  while (Date.now() < deadline && !port) {
+    const chunk = await Promise.race([reader.read(), sleep(250).then(() => ({ value: null }))]);
+    if (chunk.value) out += decoder.decode(chunk.value);
+    const match = out.match(/http:\/\/127\.0\.0\.1:(\d+)/);
+    if (match) port = Number(match[1]);
+  }
+  if (!port) {
+    proc.kill();
+    await proc.exited.catch(() => {});
+    throw new Error(`preview server did not start: ${out}`);
+  }
+  return { proc, port, pidFile };
+};
+
+const launchBrowser = async () => {
+  const dir = mkdtempSync(join(tmpdir(), "rr-browser-"));
+  const args = [
+    "--headless",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--mute-audio",
+    "--hide-scrollbars",
+    "--window-size=1280,900",
+    "--remote-debugging-port=0",
+    `--user-data-dir=${dir}`,
+    "about:blank",
+  ];
+  if (process.platform === "linux") args.unshift("--no-sandbox", "--disable-dev-shm-usage");
+  const proc = Bun.spawn([browserPath, ...args], { stdout: "ignore", stderr: "ignore" });
+  const cleanup = async () => {
+    proc.kill();
+    await proc.exited.catch(() => {});
+    rmSync(dir, { recursive: true, force: true });
+  };
+  let devPort = 0;
+  const portFile = join(dir, "DevToolsActivePort");
+  const deadline = Date.now() + 8000;
+  while (Date.now() < deadline && !devPort) {
+    await sleep(100);
+    if (existsSync(portFile)) {
+      const n = Number(readFileSync(portFile, "utf8").split(/\r?\n/)[0]);
+      if (n) devPort = n;
+    }
+  }
+  if (!devPort) {
+    await cleanup();
+    throw new Error("browser did not open a DevTools port");
+  }
+  let page = null;
+  for (let i = 0; i < 30 && !page; i++) {
+    try {
+      const list = await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json();
+      page = list.find((target) => target.type === "page");
+    } catch {
+      // The HTTP endpoint can take a moment after the port file appears.
+    }
+    if (!page) await sleep(100);
+  }
+  if (!page) {
+    await cleanup();
+    throw new Error("browser opened no page target");
+  }
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    ws.onopen = resolve;
+    ws.onerror = () => reject(new Error("CDP websocket failed to open"));
+  });
+  let nextId = 0;
+  const pending = new Map();
+  const consoleErrors = [];
+  ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message));
+      else resolve(msg.result);
+      return;
+    }
+    if (msg.method === "Runtime.consoleAPICalled" && msg.params.type === "error") {
+      consoleErrors.push(msg.params.args.map((a) => a.value ?? a.description ?? "").join(" "));
+    } else if (msg.method === "Runtime.exceptionThrown") {
+      consoleErrors.push(msg.params.exceptionDetails?.exception?.description || msg.params.exceptionDetails?.text || "exception");
+    } else if (msg.method === "Log.entryAdded" && msg.params.entry?.level === "error") {
+      consoleErrors.push(msg.params.entry.text || "log error");
+    }
+  };
+  const send = (method, params = {}) =>
+    new Promise((resolve, reject) => {
+      const id = ++nextId;
+      pending.set(id, { resolve, reject });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  const evaluate = async (expression) => {
+    const result = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    if (result.exceptionDetails) {
+      throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text || "evaluation failed");
+    }
+    return result.result?.value;
+  };
+  const close = async () => {
+    ws.close();
+    await cleanup();
+  };
+  return { send, evaluate, consoleErrors, close };
+};
+
+browserTest(
+  "headless Chromium: lazy map, chip load, tooltip, Rumble Run timer and reset",
+  async () => {
+    expect(browserPath).toBeTruthy();
+    let server = null;
+    let browser = null;
+    try {
+      server = await startServer();
+      const base = `http://127.0.0.1:${server.port}`;
+      browser = await launchBrowser();
+      const { send, evaluate, consoleErrors } = browser;
+      await send("Page.enable");
+      await send("Runtime.enable");
+      await send("Log.enable");
+
+      const navigate = async (url, marker) => {
+        await send("Page.navigate", { url });
+        const deadline = Date.now() + 8000;
+        while (Date.now() < deadline) {
+          await sleep(100);
+          const state = await evaluate(`({ ready: document.readyState, href: location.href })`).catch(() => null);
+          if (state && state.href.includes(marker) && state.ready === "complete") {
+            await sleep(400);
+            return;
+          }
+        }
+        throw new Error(`navigation timed out: ${url}`);
+      };
+      const waitFor = async (expression, timeout = 4000) => {
+        const deadline = Date.now() + timeout;
+        while (Date.now() < deadline) {
+          const value = await evaluate(expression).catch(() => null);
+          if (value) return value;
+          await sleep(100);
+        }
+        throw new Error(`timed out waiting for: ${expression}`);
+      };
+
+      // 1. Chip click loads the lazy map at the top of the page.
+      await navigate(`${base}/?v=browser-chip-test`, "browser-chip-test");
+      const top = await evaluate(`({
+        vis: document.visibilityState,
+        mapSvg: !!document.querySelector("#arenaMap svg"),
+        mapRequested: performance.getEntriesByType("resource").some((e) => e.name.includes("/arena-map.svg")),
+        nodes: document.querySelector("#arenaMap svg")?.querySelectorAll("*").length || 0
+      })`);
+      expect(top).toEqual({ vis: "visible", mapSvg: false, mapRequested: false, nodes: 0 });
+
+      await evaluate(`document.querySelector('.chip[data-layer="dressing"]').click()`);
+      await waitFor(`!!document.querySelector("#arenaMap svg")`, 5000);
+      await sleep(200);
+      const loaded = await evaluate(`({
+        nodes: document.querySelectorAll("#arenaMap svg *").length,
+        uses: document.querySelectorAll("#arenaMap svg use").length,
+        busy: document.querySelector("#arenaMap").getAttribute("aria-busy"),
+        requested: performance.getEntriesByType("resource").filter((e) => e.name.includes("/arena-map.svg")).length,
+        hidden: document.querySelector("#arenaMap").classList.contains("hide-dressing"),
+        pressed: document.querySelector('.chip[data-layer="dressing"]').getAttribute("aria-pressed"),
+        display: getComputedStyle(document.querySelector("#arenaMap .layer-dressing")).display
+      })`);
+      expect(loaded).toEqual({ nodes: 1994, uses: 173, busy: null, requested: 1, hidden: true, pressed: "false", display: "none" });
+
+      await evaluate(`document.querySelector("#mapReset").click()`);
+      const restored = await evaluate(`({
+        hidden: document.querySelector("#arenaMap").classList.contains("hide-dressing"),
+        pressed: document.querySelector('.chip[data-layer="dressing"]').getAttribute("aria-pressed"),
+        display: getComputedStyle(document.querySelector("#arenaMap .layer-dressing")).display
+      })`);
+      expect(restored.hidden).toBe(false);
+      expect(restored.pressed).toBe("true");
+      expect(restored.display).not.toBe("none");
+
+      const wall = await evaluate(`(() => {
+        const part = document.querySelector('#arenaMap .map-part[data-tip^="Wall container"]');
+        part.scrollIntoView({ block: "center" });
+        const rect = part.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, tip: part.dataset.tip };
+      })()`);
+      await sleep(150);
+      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: wall.x, y: wall.y, pointerType: "mouse" });
+      await waitFor(`!document.querySelector("#mapTooltip").hidden`, 2000);
+      const tip = await evaluate(`({
+        hidden: document.querySelector("#mapTooltip").hidden,
+        text: document.querySelector("#mapTooltip").textContent,
+        left: document.querySelector("#mapTooltip").style.left
+      })`);
+      expect(tip.hidden).toBe(false);
+      expect(tip.text).toBe(wall.tip);
+      expect(tip.left.endsWith("px")).toBe(true);
+      await evaluate(`document.querySelector("#arenaMap").dispatchEvent(new PointerEvent("pointerleave"))`);
+      await sleep(100);
+      expect(await evaluate(`document.querySelector("#mapTooltip").hidden`)).toBe(true);
+
+      // 2. A fresh page load gets the IntersectionObserver path: no map at top, map after scroll.
+      await navigate(`${base}/?v=browser-io-test`, "browser-io-test");
+      await sleep(700);
+      const ioTop = await evaluate(`({
+        vis: document.visibilityState,
+        mapSvg: !!document.querySelector("#arenaMap svg"),
+        mapRequested: performance.getEntriesByType("resource").some((e) => e.name.includes("/arena-map.svg"))
+      })`);
+      expect(ioTop).toEqual({ vis: "visible", mapSvg: false, mapRequested: false });
+
+      await evaluate(`(() => {
+        const el = document.querySelector("#arenaMap");
+        window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 400));
+      })()`);
+      await waitFor(`!!document.querySelector("#arenaMap svg")`, 5000);
+      await sleep(200);
+      const ioLoaded = await evaluate(`({
+        vis: document.visibilityState,
+        requested: performance.getEntriesByType("resource").filter((e) => e.name.includes("/arena-map.svg")).length,
+        nodes: document.querySelectorAll("#arenaMap svg *").length,
+        uses: document.querySelectorAll("#arenaMap svg use").length
+      })`);
+      expect(ioLoaded).toEqual({ vis: "visible", requested: 1, nodes: 1994, uses: 173 });
+
+      // 3. Rumble Run runs its timer, reload, second kill and reset in a visible tab.
+      await evaluate(`document.querySelector("#rumbleRun").scrollIntoView({ block: "center" })`);
+      await sleep(300);
+      const initial = await evaluate(`({
+        timer: document.querySelector("#rrTimer").textContent,
+        score: document.querySelector("#rrScore").textContent,
+        event: document.querySelector("#rrEvent").textContent,
+        kicker: document.querySelector("#rrKicker").textContent,
+        banner: document.querySelector("#rrBannerText").textContent,
+        reset: document.querySelector("#rrReset").textContent,
+        recapHidden: document.querySelector("#rrRecap").hidden,
+        engine: typeof window.RumbleEngine?.createMatch
+      })`);
+      expect(initial).toEqual({
+        timer: "0:45",
+        score: "00",
+        event: "NO EVENT · YARD QUIET",
+        kicker: "READY",
+        banner: "Press ELIMINATE to start the 45-second sprint.",
+        reset: "Reset",
+        recapHidden: true,
+        engine: "function",
+      });
+
+      await evaluate(`document.querySelector("#rrReset").scrollIntoView({ block: "center" })`);
+      await evaluate(`document.querySelector("#rrKill").click()`);
+      await sleep(80);
+      const first = await evaluate(`({
+        score: document.querySelector("#rrScore").textContent,
+        kicker: document.querySelector("#rrKicker").textContent,
+        banner: document.querySelector("#rrBannerText").textContent,
+        killText: document.querySelector("#rrKill").textContent,
+        disabled: document.querySelector("#rrKill").getAttribute("aria-disabled"),
+        reloading: document.querySelector("#rrKill").classList.contains("is-reloading"),
+        youBar: parseFloat(document.querySelector("#rrYouBar").style.getPropertyValue("--v")),
+        career: document.querySelector("#rrCareer").textContent,
+        hint: document.querySelector("#rrHint").textContent
+      })`);
+      expect(first.score).toBe("01");
+      expect(first.kicker).toBe("FIRST BLOOD");
+      expect(first.banner).toContain("YOU ELIMINATED VANTA · 1/15 +1 · TIER 1/5");
+      expect(first.banner).toContain("RELOADED");
+      expect(first.killText).toBe("Reloading...");
+      expect(first.disabled).toBe("true");
+      expect(first.reloading).toBe(true);
+      expect(first.youBar).toBeCloseTo(6.667, 2);
+      expect(first.career).toBe("0W · 1K · BEST 1");
+      expect(first.hint).toBe("Platform kills count 2 during HOT ZONE.");
+
+      await waitFor(`document.querySelector("#rrKill").textContent === "Eliminate" && document.querySelector("#rrTimer").textContent !== "0:45"`, 3000);
+      const ready = await evaluate(`({
+        timer: document.querySelector("#rrTimer").textContent,
+        score: document.querySelector("#rrScore").textContent,
+        killText: document.querySelector("#rrKill").textContent,
+        disabled: document.querySelector("#rrKill").getAttribute("aria-disabled"),
+        reloading: document.querySelector("#rrKill").classList.contains("is-reloading"),
+        vanta: document.querySelector("#rrVanta").textContent,
+        kilo: document.querySelector("#rrKilo").textContent
+      })`);
+      expect(ready.timer).toMatch(/^0:4[34]$/);
+      expect(ready.score).toBe("01");
+      expect(ready.killText).toBe("Eliminate");
+      expect(ready.disabled).toBe("false");
+      expect(ready.reloading).toBe(false);
+      expect(ready.vanta).toBe("00");
+      expect(ready.kilo).toBe("00");
+
+      await evaluate(`document.querySelector("#rrKill").click()`);
+      await sleep(80);
+      const second = await evaluate(`({
+        score: document.querySelector("#rrScore").textContent,
+        kicker: document.querySelector("#rrKicker").textContent,
+        banner: document.querySelector("#rrBannerText").textContent,
+        streak: document.querySelector("#rrStreak").textContent,
+        tier: document.querySelector("#rrTier").textContent
+      })`);
+      expect(second.score).toBe("02");
+      expect(second.kicker).toBe("ELIMINATION");
+      expect(second.banner).toContain("YOU ELIMINATED KILO · 2/15 +1 · TIER 1/5");
+      expect(second.streak).toBe("STREAK 2");
+      expect(second.tier).toBe("TIER 1 / 5");
+
+      await evaluate(`document.querySelector("#rrReset").click()`);
+      await sleep(150);
+      const reset = await evaluate(`({
+        timer: document.querySelector("#rrTimer").textContent,
+        score: document.querySelector("#rrScore").textContent,
+        vanta: document.querySelector("#rrVanta").textContent,
+        kilo: document.querySelector("#rrKilo").textContent,
+        kicker: document.querySelector("#rrKicker").textContent,
+        banner: document.querySelector("#rrBannerText").textContent,
+        reset: document.querySelector("#rrReset").textContent,
+        disabled: document.querySelector("#rrKill").getAttribute("aria-disabled"),
+        reloading: document.querySelector("#rrKill").classList.contains("is-reloading"),
+        recapHidden: document.querySelector("#rrRecap").hidden,
+        event: document.querySelector("#rrEvent").textContent
+      })`);
+      expect(reset).toEqual({
+        timer: "0:45",
+        score: "00",
+        vanta: "00",
+        kilo: "00",
+        kicker: "READY",
+        banner: "Press ELIMINATE to start the 45-second sprint.",
+        reset: "Reset",
+        disabled: "false",
+        reloading: false,
+        recapHidden: true,
+        event: "NO EVENT · YARD QUIET",
+      });
+      await sleep(500);
+      const stopped = await evaluate(`({
+        timer: document.querySelector("#rrTimer").textContent,
+        score: document.querySelector("#rrScore").textContent,
+        vanta: document.querySelector("#rrVanta").textContent
+      })`);
+      expect(stopped).toEqual({ timer: "0:45", score: "00", vanta: "00" });
+      expect(consoleErrors).toEqual([]);
+    } finally {
+      if (browser) await browser.close().catch(() => {});
+      if (server) {
+        server.proc.kill();
+        await server.proc.exited.catch(() => {});
+        rmSync(server.pidFile, { force: true });
+      }
+    }
+  },
+  60_000,
+);

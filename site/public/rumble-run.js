@@ -1,4 +1,5 @@
-/* ReloadRumble — Rumble Run arcade demo. No dependencies. */
+/* ReloadRumble — Rumble Run arcade demo. No dependencies.
+   Rules live in rumble-engine.js; this file owns the DOM and the 100 ms timer. */
 (() => {
   "use strict";
 
@@ -41,20 +42,6 @@
   const rrPlatform = $("#rrPlatform");
   const rrHint = $("#rrHint");
 
-  const RR_GOAL = 15;
-  const RR_TIME = 45;
-  const RR_RELOAD = 0.9;
-  const RR_EVENT_LENGTH = 8;
-  const RR_EVENT_GAP = 14;
-  const RR_FIRST_EVENT = 10;
-  // Fast enough that a rival can hit 15 before time. Every elimination you
-  // score pushes that rival's next point back, so the 45 s clock also matters.
-  const RR_RIVAL_SPEED = { vanta: 2.9, kilo: 3.3 };
-  const RR_EVENTS = [
-    { id: "GOLDEN GUN", detail: "GOLDEN GUN · EVERYONE GETS THE TOP GUN" },
-    { id: "DOUBLE RELOAD", detail: "DOUBLE RELOAD · EVERY KILL COUNTS 2" },
-    { id: "HOT ZONE", detail: "HOT ZONE · PLATFORM KILLS COUNT 2" },
-  ];
   // Read the tier ladder from the arsenal cards so the demo cannot drift.
   const RR_TIERS = $$(".tier-card")
     .map((card) => ({
@@ -64,42 +51,13 @@
     }))
     .filter((tier) => Number.isFinite(tier.at) && Number.isFinite(tier.tier) && tier.name)
     .sort((a, b) => a.at - b.at);
-  if (RR_TIERS.length === 0) return;
-  const RR_TOP_TIER = RR_TIERS[RR_TIERS.length - 1];
+  if (RR_TIERS.length === 0 || !window.RumbleEngine) return;
 
-  const rr = {
-    running: false,
-    ended: false,
-    elapsed: 0,
-    lastTick: 0,
-    timer: null,
-    score: 0,
-    vanta: 0,
-    kilo: 0,
-    streak: 0,
-    maxTier: 0,
-    reloadReadyAt: 0,
-    pos: "floor",
-    event: null,
-    eventEndsAt: 0,
-    eventNextAt: RR_FIRST_EVENT,
-    eventWarned: false,
-    nextVantaAt: RR_RIVAL_SPEED.vanta,
-    nextKiloAt: RR_RIVAL_SPEED.kilo,
-    career: { wins: 0, kills: 0, best: 0 },
-  };
+  const engine = window.RumbleEngine.createMatch({ tiers: RR_TIERS });
+  const { GOAL: RR_GOAL, TIME: RR_TIME, RELOAD: RR_RELOAD, pad: rrPad, clock: rrClock } = window.RumbleEngine;
+  const rr = engine.state;
+  let rrTimerId = null;
 
-  const rrPad = (n) => String(n).padStart(2, "0");
-  const rrClock = (seconds) => {
-    const s = Math.max(0, Math.ceil(seconds));
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-  };
-  const rrTierFor = (score) => {
-    let found = RR_TIERS[0];
-    for (const tier of RR_TIERS) if (score >= tier.at) found = tier;
-    return found;
-  };
-  const rrDisplayTier = () => (rr.event?.id === "GOLDEN GUN" ? RR_TOP_TIER : rrTierFor(rr.score));
   const rrText = (el, text) => {
     if (el && el.textContent !== text) el.textContent = text;
   };
@@ -116,9 +74,9 @@
     rrBanner?.classList.toggle("is-loss", mode === "loss");
   };
   const rrClearTimer = () => {
-    if (rr.timer) {
-      clearInterval(rr.timer);
-      rr.timer = null;
+    if (rrTimerId) {
+      clearInterval(rrTimerId);
+      rrTimerId = null;
     }
   };
   const rrFlashReload = () => {
@@ -129,17 +87,7 @@
   };
   const rrUpdateEventLine = () => {
     if (!rrEvent) return;
-    let text;
-    if (rr.event) {
-      const left = Math.max(0, rr.eventEndsAt - rr.elapsed);
-      text = `${rr.event.id} · ${Math.ceil(left)}s`;
-    } else if (rr.running && !rr.ended) {
-      const until = Math.max(0, rr.eventNextAt - rr.elapsed);
-      text = until <= 3.1 ? "YARD EVENT INCOMING" : "NO EVENT · YARD QUIET";
-    } else {
-      text = "NO EVENT · YARD QUIET";
-    }
-    rrText(rrEvent, text);
+    rrText(rrEvent, engine.eventLine());
     rrEvent.parentElement?.classList.toggle("is-live", Boolean(rr.event));
   };
   const rrRender = () => {
@@ -156,7 +104,7 @@
       const value = key === "you" ? rr.score : key === "vanta" ? rr.vanta : rr.kilo;
       row.classList.toggle("is-leader", top > 0 && value === top);
     });
-    const tier = rrDisplayTier();
+    const tier = engine.displayTier();
     rrText(rrTier, `TIER ${tier.tier} / 5`);
     rrText(rrGun, tier.name);
     const word = rr.streak >= 8 ? " · ON A RAMPAGE" : rr.streak >= 5 ? " · UNSTOPPABLE" : rr.streak >= 3 ? " · ON FIRE" : "";
@@ -206,174 +154,48 @@
     }
     rrUpdateEventLine();
   };
+  const rrShowEnd = (end) => {
+    rrClearTimer();
+    rrSetBanner(end.kicker, end.bannerText, end.mode);
+    if (rrRecap) {
+      rrRecap.hidden = false;
+      if (rrRecapText) rrRecapText.textContent = end.recapText;
+      if (rrRecapCareer) rrRecapCareer.textContent = end.recapCareer;
+    }
+    rrRender();
+  };
   const rrResetMatch = () => {
     rrClearTimer();
-    rr.running = false;
-    rr.ended = false;
-    rr.elapsed = 0;
-    rr.lastTick = 0;
-    rr.score = 0;
-    rr.vanta = 0;
-    rr.kilo = 0;
-    rr.streak = 0;
-    rr.maxTier = 0;
-    rr.reloadReadyAt = 0;
-    rr.pos = "floor";
-    rr.event = null;
-    rr.eventEndsAt = 0;
-    rr.eventNextAt = RR_FIRST_EVENT;
-    rr.eventWarned = false;
-    rr.nextVantaAt = RR_RIVAL_SPEED.vanta;
-    rr.nextKiloAt = RR_RIVAL_SPEED.kilo;
+    engine.reset();
     rrVitals?.classList.remove("is-flash");
     if (rrRecap) rrRecap.hidden = true;
     rrSetBanner("READY", "Press ELIMINATE to start the 45-second sprint.");
     rrRender();
   };
-  const rrEndMatch = (reason) => {
-    if (rr.ended) return;
-    rr.ended = true;
-    rr.running = false;
-    rrClearTimer();
-    rr.event = null;
-    rr.eventEndsAt = 0;
-    const top = Math.max(rr.score, rr.vanta, rr.kilo);
-    const leaders = [];
-    if (rr.score === top) leaders.push("YOU");
-    if (rr.vanta === top) leaders.push("VANTA");
-    if (rr.kilo === top) leaders.push("KILO");
-    let result;
-    let label;
-    if (reason === "you") {
-      result = "win";
-      label = "YOU WIN";
-    } else if (reason === "rival") {
-      result = "loss";
-      label = rr.vanta >= RR_GOAL ? "VANTA WINS" : "KILO WINS";
-    } else if (leaders.length > 1) {
-      result = "draw";
-      label = "TIME UP · DRAW";
-    } else if (leaders[0] === "YOU") {
-      result = "win";
-      label = "TIME UP · YOU WIN";
-    } else {
-      result = "loss";
-      label = `TIME UP · ${leaders[0]} WINS`;
+  const rrTick = () => {
+    const result = engine.tick(performance.now(), document.visibilityState === "hidden");
+    if (!result || result.paused) return;
+    if (result.ended) {
+      rrShowEnd(result.ended);
+      return;
     }
-    if (result === "win") rr.career.wins += 1;
-    const mode = result === "win" ? "win" : result === "loss" ? "loss" : "";
-    const kicker = result === "win" ? "WINNER" : result === "loss" ? "DEFEATED" : "DRAW";
-    rrSetBanner(kicker, `${label} · YOU ${rr.score} · VANTA ${rr.vanta} · KILO ${rr.kilo}`, mode);
-    if (rrRecap) {
-      rrRecap.hidden = false;
-      if (rrRecapText) rrRecapText.textContent = `YOU ${rr.score} pts · best streak ${rr.streak} · top tier ${rr.maxTier || 1}/5 · VANTA ${rr.vanta} · KILO ${rr.kilo}`;
-      if (rrRecapCareer) rrRecapCareer.textContent = `Session career: ${rr.career.wins}W · ${rr.career.kills}K · best streak ${rr.career.best}. Rematch keeps the career.`;
-    }
+    if (result.banner) rrSetBanner(result.banner.kicker, result.banner.text, result.banner.mode);
     rrRender();
   };
   const rrStartMatch = () => {
-    if (rr.running || rr.ended) return;
-    rr.running = true;
-    rr.elapsed = 0;
-    rr.lastTick = performance.now();
-    rr.nextVantaAt = RR_RIVAL_SPEED.vanta;
-    rr.nextKiloAt = RR_RIVAL_SPEED.kilo;
-    rr.eventNextAt = RR_FIRST_EVENT;
-    rr.eventWarned = false;
+    if (!engine.start(performance.now())) return;
     rrClearTimer();
-    rr.timer = setInterval(rrTick, 100);
-  };
-  const rrTick = () => {
-    if (!rr.running || rr.ended) return;
-    const now = performance.now();
-    const delta = Math.min(0.25, (now - rr.lastTick) / 1000);
-    rr.lastTick = now;
-    if (document.visibilityState === "hidden") return;
-    rr.elapsed += delta;
-    while (rr.elapsed >= rr.nextVantaAt && rr.vanta < RR_GOAL) {
-      rr.vanta += 1;
-      rr.nextVantaAt += RR_RIVAL_SPEED.vanta;
-    }
-    if (rr.vanta >= RR_GOAL) {
-      rrEndMatch("rival");
-      return;
-    }
-    while (rr.elapsed >= rr.nextKiloAt && rr.kilo < RR_GOAL) {
-      rr.kilo += 1;
-      rr.nextKiloAt += RR_RIVAL_SPEED.kilo;
-    }
-    if (rr.kilo >= RR_GOAL) {
-      rrEndMatch("rival");
-      return;
-    }
-    if (rr.event) {
-      if (rr.elapsed >= rr.eventEndsAt) {
-        const endedEvent = rr.event.id;
-        rr.event = null;
-        rrSetBanner("EVENT OVER", endedEvent === "HOT ZONE" ? "HOT ZONE OVER · BACK TO NORMAL" : "EVENT OVER · BACK TO YOUR OWN GUN");
-        rr.eventNextAt = rr.elapsed + RR_EVENT_GAP;
-        rr.eventWarned = false;
-      }
-    } else {
-      if (!rr.eventWarned && rr.elapsed >= rr.eventNextAt - 3) {
-        rr.eventWarned = true;
-        rrSetBanner("YARD EVENT INCOMING", "An event lands in 3 seconds. Watch the banner.", "event");
-      }
-      if (rr.elapsed >= rr.eventNextAt) {
-        const pick = RR_EVENTS[Math.floor(Math.random() * RR_EVENTS.length)];
-        rr.event = { id: pick.id };
-        rr.eventEndsAt = rr.elapsed + RR_EVENT_LENGTH;
-        rrSetBanner(pick.id, pick.detail, "event");
-      }
-    }
-    if (rr.elapsed >= RR_TIME) {
-      rrEndMatch("time");
-      return;
-    }
-    rrRender();
+    rrTimerId = setInterval(rrTick, 100);
   };
   const rrDoKill = () => {
-    if (rr.ended || !rr.running) return;
-    if (rr.elapsed < rr.reloadReadyAt) return;
-    const victim = rr.streak % 2 === 0 ? "VANTA" : "KILO";
-    let value = 1;
-    let tag = "";
-    if (rr.event?.id === "DOUBLE RELOAD") {
-      value = 2;
-      tag = " · DOUBLE RELOAD +2";
-    } else if (rr.event?.id === "HOT ZONE") {
-      if (rr.pos === "platform") {
-        value = 2;
-        tag = " · HOT ZONE +2";
-      } else {
-        tag = " · HOT ZONE FLOOR +1";
-      }
-    } else if (rr.event?.id === "GOLDEN GUN") {
-      tag = " · GOLDEN GUN";
-    }
-    const before = rr.score;
-    rr.score = Math.min(RR_GOAL, rr.score + value);
-    const gained = rr.score - before;
-    rr.streak += 1;
-    rr.career.kills += 1;
-    rr.career.best = Math.max(rr.career.best, rr.streak);
-    if (victim === "VANTA") {
-      rr.nextVantaAt = Math.max(rr.nextVantaAt, rr.elapsed + RR_RIVAL_SPEED.vanta);
-    } else {
-      rr.nextKiloAt = Math.max(rr.nextKiloAt, rr.elapsed + RR_RIVAL_SPEED.kilo);
-    }
-    const naturalTier = rrTierFor(rr.score);
-    rr.maxTier = Math.max(rr.maxTier, naturalTier.tier);
-    const shown = rrDisplayTier();
-    const kicker = rr.streak >= 8 ? "ON A RAMPAGE" : rr.streak >= 5 ? "UNSTOPPABLE" : rr.streak >= 3 ? "ON FIRE" : rr.streak === 1 ? "FIRST BLOOD" : "ELIMINATION";
-    const gain = gained > 1 ? `+${gained}` : "+1";
-    rrSetBanner(kicker, `YOU ELIMINATED ${victim} · ${rr.score}/15 ${gain} · TIER ${shown.tier}/5 ${shown.name.toUpperCase()} · RELOADED${tag}`, rr.event ? "event" : "");
+    const result = engine.kill();
+    if (!result.ok) return;
     rrFlashReload();
-    rr.reloadReadyAt = rr.elapsed + RR_RELOAD;
-    if (rr.score >= RR_GOAL) {
-      rrEndMatch("you");
+    if (result.ended) {
+      rrShowEnd(result.ended);
       return;
     }
+    rrSetBanner(result.kicker, result.bannerText, result.mode);
     rrRender();
   };
 
@@ -384,11 +206,11 @@
   });
   rrReset?.addEventListener("click", rrResetMatch);
   rrFloor?.addEventListener("click", () => {
-    rr.pos = "floor";
+    engine.setPosition("floor");
     rrRender();
   });
   rrPlatform?.addEventListener("click", () => {
-    rr.pos = "platform";
+    engine.setPosition("platform");
     rrRender();
   });
 

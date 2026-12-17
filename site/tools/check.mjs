@@ -188,6 +188,9 @@ const files = [
   "tests/map.test.mjs",
   "tests/site.test.mjs",
   "tests/server.test.mjs",
+  "tests/rumble-engine.test.mjs",
+  "tests/browser.test.mjs",
+  "site/public/rumble-engine.js",
 ];
 const missingFiles = files.filter((p) => !existsSync(join(root, p)));
 ok("new docs and files exist", missingFiles.length === 0, missingFiles.join(", "));
@@ -205,6 +208,7 @@ ok("environment art doc has the zones and UEFN plan", /Center platform/.test(env
 ok("README links the environment art doc", readme.includes("docs/ENVIRONMENT_ART.md"));
 const perfDoc = readIf("docs/PERFORMANCE.md");
 ok("performance doc has the budgets and test commands", /budget/i.test(perfDoc) && perfDoc.includes("bun test") && /lazy/i.test(perfDoc));
+ok("performance doc names the engine and browser tests", perfDoc.includes("rumble-engine.test.mjs") && perfDoc.includes("browser.test.mjs"));
 ok("README links the performance doc", readme.includes("docs/PERFORMANCE.md"));
 const thumb = readIf("publish/thumbnail.svg");
 ok("thumbnail is an SVG", thumb.includes("<svg"));
@@ -231,11 +235,18 @@ const demoIds = ["play", "rumbleRun", "rrKill", "rrReset", "rrBanner", "rrScore"
 const missingDemoIds = demoIds.filter((id) => !html.includes(`id="${id}"`));
 ok("site has the Rumble Run markers", missingDemoIds.length === 0, missingDemoIds.join(", "));
 const demoJs = readIf("site/public/rumble-run.js");
+const engineJs = readIf("site/public/rumble-engine.js");
 const demoWired = html.includes('src="/rumble-run.js"') && demoJs.includes("rrKill") && demoJs.includes("rrReset");
 ok(
   "rumble-run.js wires the Rumble Run controls",
   demoWired,
   demoWired ? "" : demoJs ? "missing script tag or rrKill/rrReset" : "missing site/public/rumble-run.js",
+);
+const engineWired = html.includes('src="/rumble-engine.js"') && html.indexOf('src="/rumble-engine.js"') < html.indexOf('src="/rumble-run.js"') && engineJs.includes("createMatch") && demoJs.includes("window.RumbleEngine.createMatch");
+ok(
+  "site loads the Rumble Run engine before the demo UI",
+  engineWired,
+  engineWired ? "" : "missing engine script tag, order, or createMatch wiring",
 );
 const wave7Callouts = ["ShutdownKillText", "UnstoppableText", "RampageText"];
 const wave7Words = ["SHUTDOWN", "UNSTOPPABLE", "ON A RAMPAGE"];
