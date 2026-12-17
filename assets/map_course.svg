@@ -789,7 +789,7 @@
 <!-- 9 platform plates + high-ground dressing -->
 <g class="layer-platform">
   <circle cx="600" cy="600" r="233.1" fill="url(#platformHalo)" pointer-events="none"/>
-  
+
   <g class="map-part" data-tip="Platform plate · solid barn-roof floor · +120 cm">
     <g transform="translate(535.25 664.75) rotate(0)">
       <rect x="-45.86" y="-44.86" width="94.72" height="94.72" rx="3" fill="#000" fill-opacity=".34"/>
@@ -936,19 +936,19 @@
       <path d="M 600 528 V 536 M 600 664 V 672"/>
     </g>
     <rect x="508" y="580" width="184" height="40" rx="10" fill="#140d05" fill-opacity=".9" stroke="#ffc857" stroke-opacity=".64" stroke-width="1"/>
-    <text x="600" y="597.5" text-anchor="middle" class="sy-display" font-size="15.2" letter-spacing="1.5" fill="#fff0cc">RELOAD PLATFORM</text>
-    <text x="600" y="612" text-anchor="middle" class="sy-mono" font-size="9.2" letter-spacing=".85" fill="#ffd071" fill-opacity=".92">+120 CM · 12.1 M</text>
+    <text x="600" y="597.5" text-anchor="middle" class="sy-display" font-size="16" letter-spacing="1.5" fill="#fff0cc">RELOAD PLATFORM</text>
+    <text x="600" y="612.5" text-anchor="middle" class="sy-mono" font-size="9.8" letter-spacing=".85" fill="#ffd071" fill-opacity=".92">+120 CM · 12.1 M</text>
     <g transform="translate(600 640)">
       <rect x="-59" y="-10.5" width="118" height="21" rx="10.5" fill="#1a0d04" fill-opacity=".9" stroke="#ff8a5c" stroke-opacity=".58" stroke-width="1"/>
       <path d="M -48 -6.5 C -43.5 -2 -41.5 0.5 -43.5 3.8 H -52.5 C -54.5 0.5 -51 -2 -48 -6.5 Z" fill="#ff9b6b" fill-opacity=".95"/>
-      <text x="11" y="3.8" text-anchor="middle" class="sy-mono" font-size="9.6" font-weight="600" letter-spacing=".75" fill="#ffc6a8">HOT ZONE ×2</text>
+      <text x="11" y="3.8" text-anchor="middle" class="sy-mono" font-size="10.2" font-weight="600" letter-spacing=".75" fill="#ffc6a8">HOT ZONE ×2</text>
     </g>
   </g>
 </g>
 
 <!-- 4 ramps -->
 <g class="layer-ramps">
-  
+
   <g class="map-part" data-tip="Ramp · 5.12 m wide · rises to +120 cm">
     <g transform="translate(600 393.17) rotate(-180)">
       <polygon points="-45.36,3 49.36,3 49.36,-90.72 -45.36,-90.72" fill="#000" fill-opacity=".4"/>
@@ -1395,7 +1395,7 @@
 
 <!-- 3 spawn decks + 6 pads -->
 <g class="layer-spawns">
-  
+
   <g class="map-part" data-tip="Spawn deck · 5.12 m plate · 2 pads">
     <g transform="translate(600 248.5) rotate(0)">
       <rect x="-45.86" y="-44.86" width="94.72" height="94.72" rx="3" fill="#000" fill-opacity=".4"/>
@@ -1441,7 +1441,7 @@
       </g>
     </g>
   </g>
-  
+
   <g class="map-part" data-tip="Spawn pad 1 · (-150, 1900) · faces the center">
     <circle cx="572.25" cy="248.5" r="19" fill="url(#padGlow)" pointer-events="none"/>
     <circle cx="572.25" cy="248.5" r="8.6" fill="#061a12" stroke="#39e58c" stroke-width="1.6"/>
@@ -1452,7 +1452,7 @@
     <circle cx="572.25" cy="248.5" r="2.1" fill="#b5ffda"/>
     <g transform="translate(555.25 248.5)">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">1</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">1</text>
     </g>
   </g>
   <g class="map-part" data-tip="Spawn pad 2 · (150, 1900) · faces the center">
@@ -1465,7 +1465,7 @@
     <circle cx="627.75" cy="248.5" r="2.1" fill="#b5ffda"/>
     <g transform="translate(644.75 248.5)">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">2</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">2</text>
     </g>
   </g>
   <g class="map-part" data-tip="Spawn pad 3 · (-1570, -1080) · faces the center">
@@ -1478,7 +1478,7 @@
     <circle cx="309.55" cy="799.8" r="2.1" fill="#b5ffda"/>
     <g transform="translate(318.04 814.53)">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">3</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">3</text>
     </g>
   </g>
   <g class="map-part" data-tip="Spawn pad 4 · (-1720, -820) · faces the center">
@@ -1491,7 +1491,7 @@
     <circle cx="281.8" cy="751.7" r="2.1" fill="#b5ffda"/>
     <g transform="translate(273.3 736.98)">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">4</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">4</text>
     </g>
   </g>
   <g class="map-part" data-tip="Spawn pad 5 · (1720, -820) · faces the center">
@@ -1504,7 +1504,7 @@
     <circle cx="918.2" cy="751.7" r="2.1" fill="#b5ffda"/>
     <g transform="translate(926.69 736.97)">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">5</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">5</text>
     </g>
   </g>
   <g class="map-part" data-tip="Spawn pad 6 · (1570, -1080) · faces the center">
@@ -1517,26 +1517,26 @@
     <circle cx="890.45" cy="799.8" r="2.1" fill="#b5ffda"/>
     <g transform="translate(881.95 814.52)">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">6</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">6</text>
     </g>
   </g>
-  
+
   <g pointer-events="none" transform="translate(600 174.14)">
-    <rect x="-86" y="-12" width="172" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
-    <circle cx="-72" cy="0" r="3.4" fill="#39e58c"/>
-    <text x="-62" y="4.1" class="sy-mono" font-size="11.4" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">DECK 90° · 2 PADS</text>
+    <rect x="-87.5" y="-12" width="175" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
+    <circle cx="-73.5" cy="0" r="3.4" fill="#39e58c"/>
+    <text x="-63.5" y="4.2" class="sy-mono" font-size="11.8" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">DECK 90° · 2 PADS</text>
   </g>
-  
+
   <g pointer-events="none" transform="translate(315.68 847.75)">
-    <rect x="-90" y="-12" width="180" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
-    <circle cx="-76" cy="0" r="3.4" fill="#39e58c"/>
-    <text x="-66" y="4.1" class="sy-mono" font-size="11.4" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">DECK 210° · 2 PADS</text>
+    <rect x="-92" y="-12" width="184" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
+    <circle cx="-78" cy="0" r="3.4" fill="#39e58c"/>
+    <text x="-68" y="4.2" class="sy-mono" font-size="11.8" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">DECK 210° · 2 PADS</text>
   </g>
-  
+
   <g pointer-events="none" transform="translate(884.33 847.75)">
-    <rect x="-90" y="-12" width="180" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
-    <circle cx="-76" cy="0" r="3.4" fill="#39e58c"/>
-    <text x="-66" y="4.1" class="sy-mono" font-size="11.4" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">DECK 330° · 2 PADS</text>
+    <rect x="-92" y="-12" width="184" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
+    <circle cx="-78" cy="0" r="3.4" fill="#39e58c"/>
+    <text x="-68" y="4.2" class="sy-mono" font-size="11.8" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">DECK 330° · 2 PADS</text>
   </g>
 </g>
 
@@ -1548,8 +1548,8 @@
   <path d="M 30 54 V 30 H 54 M 1146 30 H 1170 V 54 M 30 1146 V 1170 H 54 M 1146 1170 H 1170 V 1146" fill="none" stroke="#9db8dc" stroke-opacity=".32" stroke-width="1.3" stroke-linecap="round"/>
 
   <g transform="translate(600 46)">
-    <text x="0" y="0" text-anchor="middle" class="sy-display" font-size="27" letter-spacing="7" fill="#f3f8ff">SHATTER <tspan fill="#ffb35c">YARD</tspan></text>
-    <text x="0" y="19" text-anchor="middle" class="sy-mono" font-size="11" letter-spacing="2.8" fill="#93a9cc" fill-opacity=".95">TACTICAL PLAN · 80 PROPS · 51 M OCTAGON</text>
+    <text x="0" y="0" text-anchor="middle" class="sy-display" font-size="28" letter-spacing="7" fill="#f3f8ff">SHATTER <tspan fill="#ffb35c">YARD</tspan></text>
+    <text x="0" y="20" text-anchor="middle" class="sy-mono" font-size="12" letter-spacing="2.6" fill="#93a9cc" fill-opacity=".95">TACTICAL PLAN · 80 PROPS · 51 M OCTAGON</text>
   </g>
 
   <g transform="translate(80 82)">
@@ -1559,65 +1559,65 @@
     <path d="M 0 -14 L 4.8 2.2 L 0 0 Z" fill="#ff8a5c"/>
     <path d="M 0 14 L -4.8 -2.2 L 0 0 Z" fill="#526a8f"/>
     <circle r="1.8" fill="#eef4fc"/>
-    <text x="0" y="-36" text-anchor="middle" class="sy-mono" font-size="11.5" font-weight="600" letter-spacing="1" fill="#93a9cc">N</text>
+    <text x="0" y="-36" text-anchor="middle" class="sy-mono" font-size="12.5" font-weight="600" letter-spacing="1" fill="#93a9cc">N</text>
   </g>
 
   <g transform="translate(1134 45)" text-anchor="end">
-    <text x="0" y="0" class="sy-mono" font-size="10" letter-spacing="2" fill="#93a9cc" fill-opacity=".85">RR PLAN · BUILD 1.1</text>
-    <text x="0" y="17" class="sy-mono" font-size="9.2" letter-spacing="1.4" fill="#7f93b3" fill-opacity=".85">GENERATED FROM rr_arena.verse</text>
+    <text x="0" y="0" class="sy-mono" font-size="10.5" letter-spacing="2" fill="#93a9cc" fill-opacity=".85">RR PLAN · BUILD 1.1</text>
+    <text x="0" y="17" class="sy-mono" font-size="9.8" letter-spacing="1.4" fill="#7f93b3" fill-opacity=".85">GENERATED FROM rr_arena.verse</text>
   </g>
 
   <g transform="translate(58 1148)">
     <line x1="0" y1="0" x2="185" y2="0" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.2"/>
     <path d="M 0 -5 V 5 M 46.25 -3 V 3 M 92.5 -5 V 5 M 138.75 -3 V 3 M 185 -5 V 5" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.1"/>
-    <text x="0" y="18" class="sy-mono" font-size="10.2" letter-spacing="1.4" fill="#93a9cc" fill-opacity=".85">10 M</text>
-    <text x="185" y="18" text-anchor="end" class="sy-mono" font-size="8.4" letter-spacing="1.1" fill="#7f93b3" fill-opacity=".8">PLAN SCALE</text>
+    <text x="0" y="18" class="sy-mono" font-size="10.8" letter-spacing="1.4" fill="#93a9cc" fill-opacity=".85">10 M</text>
+    <text x="185" y="18" text-anchor="end" class="sy-mono" font-size="9" letter-spacing="1.1" fill="#7f93b3" fill-opacity=".8">PLAN SCALE</text>
   </g>
 
 
-    <g transform="translate(292 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#ff6a3d"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Walls</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="38.8">40</text>
+    <g transform="translate(282 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#ff6a3d"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Walls</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="39.7">40</text>
     </g>
-    <g transform="translate(376 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#ffc857"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Platform</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="58.4">9</text>
+    <g transform="translate(366 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#ffc857"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Platform</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="60.2">9</text>
     </g>
-    <g transform="translate(460 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#ffe4aa"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Ramps</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="38.8">4</text>
+    <g transform="translate(450 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#ffe4aa"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Ramps</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="39.7">4</text>
     </g>
-    <g transform="translate(544 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#9db8dc"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Cover</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="38.8">9</text>
+    <g transform="translate(534 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#9db8dc"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Cover</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="39.7">9</text>
     </g>
-    <g transform="translate(628 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#7d93b3"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Edge</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="32.2">6</text>
+    <g transform="translate(618 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#7d93b3"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Edge</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="32.9">6</text>
     </g>
-    <g transform="translate(712 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#5eead4"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Lanes</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="38.8">6</text>
+    <g transform="translate(702 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#5eead4"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Lanes</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="39.7">6</text>
     </g>
-    <g transform="translate(796 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#b06bff"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Towers</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="45.3">3</text>
+    <g transform="translate(786 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#b06bff"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Towers</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="46.5">3</text>
     </g>
-    <g transform="translate(880 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="#39e58c"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">Spawns</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="45.3">9</text>
+    <g transform="translate(870 1146)">
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="#39e58c"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Spawns</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="46.5">9</text>
     </g>
 
   <g transform="translate(1142 1148)" text-anchor="end">
-    <text x="0" y="0" class="sy-mono" font-size="9.5" letter-spacing="1.5" fill="#93a9cc" fill-opacity=".75">ONE PLACEMENT TABLE</text>
+    <text x="0" y="0" class="sy-mono" font-size="10" letter-spacing="1.5" fill="#93a9cc" fill-opacity=".75">ONE PLACEMENT TABLE</text>
     <text x="0" y="17" class="sy-mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="#dbe8fa" fill-opacity=".92">80 PROPS · 51 M ACROSS</text>
   </g>
 </g>

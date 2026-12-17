@@ -26,7 +26,7 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | Repo 1.1 props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
 | Repo 1.1 + Waves 7-9 status | Compile pending; UEFN MCP offline. Wave 7 repo pass (site Rumble Run demo, callouts, thumbnail PNG, docs, checks), Wave 8 match-flow fixes (late-join reset, guarded event cleanup, guarded streak and leader banners) and Wave 9 level look pass (illustrated plan SVG, site map frame, art notes) are in the tree; site source is not deployed. |
 | GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
-| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; Wave 7 Rumble Run demo is in the site source and not deployed. |
+| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; the Wave 7 Rumble Run demo and the Wave 9 plan art and map frame are in the site source and not deployed. |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. `ReloadRumble_old` is kept as history. Never use either as the live project. Do not edit RapidHub.
 
@@ -75,7 +75,7 @@ Run from the repo root. `bun` is the Bun runtime (in Freebuff Desktop use `"$FRE
 | `bun tools/smoke.js --dry-run` | Checks the repo counts, docs, site and map without UEFN |
 | `bun tools/smoke.js` | Starts a session, checks the `80/80` log and stops it (live; needs the MCP) |
 | `bun site/tools/build_map.mjs` | Rebuilds `site/public/arena-map.svg` and `assets/map_course.svg` from the 80-row table |
-| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts, Wave 7 demo markers, callouts and thumbnail PNG |
+| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts, map art and legend, Wave 7 demo markers, callouts and thumbnail PNG |
 | `bun site/tools/serve.mjs` | Serves the site locally at `http://127.0.0.1:4173` (try `/#play`) |
 
 Environment:
@@ -251,7 +251,7 @@ Wave 9 is complete in the repo. The generated top-down plan is now a lit, poster
 1. Read [TASKS.md](TASKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Run `bun tools/smoke.js --dry-run` to check the repo without UEFN.
 3. When the UEFN MCP is back: `bun tools/uefn_mcp.js write`, `build`, `validate`, then `bun tools/smoke.js` (live). Expect `RR ARENA: 80/80 props placed. Course ready.`
-4. After approval, deploy the updated site from `site/manifest.json` (preview first, then production). Production currently shows the 2026-12-16 1.1 page; the Wave 7 Rumble Run demo is in the site source and is not deployed yet.
+4. After approval, deploy the updated site from `site/manifest.json` (preview first, then production). Production currently shows the 2026-12-16 1.1 page; the Wave 7 Rumble Run demo and the Wave 9 plan art and map frame are in the site source and are not deployed yet.
 5. Run the 3-player playtest from [docs/PLAYTEST.md](docs/PLAYTEST.md), then use [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) for the Epic publish.
 6. Open a new card in [TASKS.md](TASKS.md) for new work. Work only inside its `Owns` paths.
 7. Run the card's narrow acceptance check, then report files changed, commands with exit codes, and what you did not verify.

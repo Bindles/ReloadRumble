@@ -54,9 +54,13 @@ const mapChecks = (label, map) => {
   ok(`${label} says 80 props`, map.includes("80 props") || map.includes("80 PROPS"));
   ok(`${label} has the plan frame`, map.includes('id="floorTex"') && map.includes("HOT ZONE ×2") && map.includes("PLAN SCALE"));
   ok(`${label} has the eight-part legend`, ["Walls", "Platform", "Ramps", "Cover", "Edge", "Lanes", "Towers", "Spawns"].every((n) => map.includes(`>${n}</text>`)));
+  const legendCount = (name) => (map.match(new RegExp(`>${name}</text>\\s*<text[^>]*>([0-9]+)</text>`)) || [])[1];
+  const legendExpected = { Walls: 40, Platform: 9, Ramps: 4, Cover: 9, Edge: 6, Lanes: 6, Towers: 3, Spawns: 9 };
+  ok(`${label} legend counts match the table`, Object.entries(legendExpected).every(([n, v]) => legendCount(n) === String(v)));
 };
 mapChecks("site map", read("site/public/arena-map.svg"));
 mapChecks("repo map", readIf("assets/map_course.svg"));
+ok("site and repo maps match", read("site/public/arena-map.svg") === readIf("assets/map_course.svg"));
 
 // 5. Deploy manifest
 const manifest = JSON.parse(read("site/manifest.json"));

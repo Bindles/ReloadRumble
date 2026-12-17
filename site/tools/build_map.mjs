@@ -50,19 +50,23 @@ const corners = (w, h, inset, arm, color, opacity, width = 1.4) => {
   return `<path d="M ${x1 + arm} ${y1} H ${x1} V ${y1 + arm} M ${x2 - arm} ${y1} H ${x2} V ${y1 + arm} M ${x1} ${y2 - arm} V ${y2} H ${x1 + arm} M ${x2} ${y2 - arm} V ${y2} H ${x2 - arm}" fill="none" stroke="${color}" stroke-opacity="${opacity}" stroke-width="${width}" stroke-linecap="round"/>`;
 };
 
+// Roof corrugation ribs shared by the wall and cover containers.
+const ribsPath = (x0, x1, y0, y1, step = 6) => {
+  const ribs = [];
+  for (let x = x0; x <= x1; x += step) ribs.push(`M ${x.toFixed(1)} ${y0.toFixed(1)} V ${y1.toFixed(1)}`);
+  return ribs.join(" ");
+};
+
 // ---------- wall ring: corrugated copper containers ----------
 const wall = (r, i) => {
-  const ribs = [];
-  for (let x = -hw + 10; x <= hw - 10; x += 6) {
-    ribs.push(`M ${x.toFixed(1)} ${(-hh + 6).toFixed(1)} V ${(hh - 6).toFixed(1)}`);
-  }
+  const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
   const fill = i % 3 === 1 ? "wallFillB" : i % 3 === 2 ? "wallFillC" : "wallFillA";
   return `
   <g class="map-part" data-tip="Wall container · 5.96 × 2.43 × 2.93 m · sealed ring">
     <g transform="translate(${px(r.x)} ${py(r.y)}) rotate(${-r.yaw})">
       <rect x="${-hw + 2}" y="${-hh + 4}" width="${wallW}" height="${wallH}" rx="4" fill="#000" fill-opacity=".46"/>
       <rect x="${-hw}" y="${-hh}" width="${wallW}" height="${wallH}" rx="4" fill="url(#${fill})" stroke="#ff7a4d" stroke-opacity=".74" stroke-width="1.25"/>
-      <path d="${ribs.join(" ")}" stroke="#ffb693" stroke-opacity=".18" stroke-width=".8"/>
+      <path d="${ribs}" stroke="#ffb693" stroke-opacity=".18" stroke-width=".8"/>
       <rect x="${-hw + 3}" y="${-hh + 3}" width="${wallW - 6}" height="${wallH - 6}" rx="2" fill="none" stroke="#ffd4be" stroke-opacity=".12" stroke-width=".7"/>
       <rect x="${-hw + 5}" y="${-hh + 2.2}" width="${wallW - 10}" height="2.4" rx="1.2" fill="#ffd9c4" fill-opacity=".28"/>
       <rect x="${hw - 8.5}" y="${-hh + 6}" width="2" height="${wallH - 12}" rx="1" fill="#ff6a3d" fill-opacity=".45"/>
@@ -132,10 +136,7 @@ const ramp = (r) => {
 
 // ---------- cover and edge cover containers ----------
 const cover = (r, edge) => {
-  const ribs = [];
-  for (let x = -hw + 10; x <= hw - 10; x += 6) {
-    ribs.push(`M ${x.toFixed(1)} ${(-hh + 6).toFixed(1)} V ${(hh - 6).toFixed(1)}`);
-  }
+  const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
   const stroke = edge ? "#7d93b3" : "#9db8dc";
   const fill = edge ? "url(#edgeFill)" : "url(#coverFill)";
   const tip = edge
@@ -146,7 +147,7 @@ const cover = (r, edge) => {
     <g transform="translate(${px(r.x)} ${py(r.y)}) rotate(${-r.yaw})">
       <rect x="${-hw + 2}" y="${-hh + 4}" width="${wallW}" height="${wallH}" rx="4" fill="#000" fill-opacity=".44"/>
       <rect x="${-hw}" y="${-hh}" width="${wallW}" height="${wallH}" rx="4" fill="${fill}" stroke="${stroke}" stroke-opacity="${edge ? ".46" : ".68"}" stroke-width="1.15"/>
-      <path d="${ribs.join(" ")}" stroke="#c6dcff" stroke-opacity="${edge ? ".1" : ".15"}" stroke-width=".8"/>
+      <path d="${ribs}" stroke="#c6dcff" stroke-opacity="${edge ? ".1" : ".15"}" stroke-width=".8"/>
       <rect x="${-hw + 3}" y="${-hh + 3}" width="${wallW - 6}" height="${wallH - 6}" rx="2" fill="none" stroke="#dbe9ff" stroke-opacity=".1" stroke-width=".7"/>
       <rect x="${-hw + 5}" y="${-hh + 2.2}" width="${wallW - 10}" height="2.2" rx="1.1" fill="#e4efff" fill-opacity="${edge ? ".16" : ".24"}"/>
       <rect x="${-hw + 7}" y="${-hh + 9}" width="2" height="${wallH - 18}" rx="1" fill="${stroke}" fill-opacity=".45"/>
@@ -215,7 +216,7 @@ const padSvg = (p) => {
     <circle cx="${sx}" cy="${sy}" r="2.1" fill="#b5ffda"/>
     <g transform="translate(${bx} ${by})">
       <rect x="-10" y="-7.5" width="20" height="15" rx="7.5" fill="#04110b" fill-opacity=".94" stroke="#39e58c" stroke-opacity=".5"/>
-      <text x="0" y="3.6" text-anchor="middle" class="sy-mono" font-size="10.4" font-weight="600" fill="#a8ffd2">${p.n}</text>
+      <text x="0" y="3.8" text-anchor="middle" class="sy-mono" font-size="11" font-weight="600" fill="#a8ffd2">${p.n}</text>
     </g>
   </g>`;
 };
@@ -261,12 +262,12 @@ const lanePaths = [-1, 1].map((side) => {
 }).join("");
 
 const deckPill = (x, y, text) => {
-  const w = Math.round(text.length * 8.0 + 36);
+  const w = Math.round(text.length * 8.2 + 36);
   return `
   <g pointer-events="none" transform="translate(${x} ${y})">
     <rect x="${-w / 2}" y="-12" width="${w}" height="24" rx="12" fill="#05120c" fill-opacity=".93" stroke="#39e58c" stroke-opacity=".52" stroke-width="1"/>
     <circle cx="${-w / 2 + 14}" cy="0" r="3.4" fill="#39e58c"/>
-    <text x="${-w / 2 + 24}" y="4.1" class="sy-mono" font-size="11.4" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">${text}</text>
+    <text x="${-w / 2 + 24}" y="4.2" class="sy-mono" font-size="11.8" font-weight="600" letter-spacing="1.05" fill="#b9ffd9">${text}</text>
   </g>`;
 };
 
@@ -298,29 +299,27 @@ const towerRows = rows.filter((r) => r.part === "Tower");
 const wallRows = rows.filter((r) => r.part === "Wall");
 
 const platHalf = len(606);
-const platCx = CX;
-const platCy = CY;
 
-// ---------- legend data ----------
+// ---------- legend data (counts come from the Verse table) ----------
 const legend = [
-  ["#ff6a3d", "Walls", "40"],
-  ["#ffc857", "Platform", "9"],
-  ["#ffe4aa", "Ramps", "4"],
-  ["#9db8dc", "Cover", "9"],
-  ["#7d93b3", "Edge", "6"],
-  ["#5eead4", "Lanes", "6"],
-  ["#b06bff", "Towers", "3"],
-  ["#39e58c", "Spawns", "9"],
+  ["#ff6a3d", "Walls", counts.Wall],
+  ["#ffc857", "Platform", counts.PlatformPlate],
+  ["#ffe4aa", "Ramps", counts.Ramp],
+  ["#9db8dc", "Cover", counts.Cover],
+  ["#7d93b3", "Edge", counts.EdgeCover],
+  ["#5eead4", "Lanes", counts.LaneGuide],
+  ["#b06bff", "Towers", counts.Tower],
+  ["#39e58c", "Spawns", counts.Deck + pads.length],
 ];
-const legendStart = 292;
+const legendStart = 282;
 const legendStep = 84;
 const legendSvg = legend.map(([color, name, n], i) => {
   const x = legendStart + i * legendStep;
   return `
     <g transform="translate(${x} 1146)">
-      <rect x="0" y="-7" width="8" height="8" rx="2" fill="${color}"/>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" letter-spacing=".65" fill="#b3c6e0">${name}</text>
-      <text x="13" y="2" class="sy-mono" font-size="9.8" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="${(name.length * 6.55 + 6).toFixed(1)}">${n}</text>
+      <rect x="0" y="-7.5" width="8.5" height="8.5" rx="2" fill="${color}"/>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">${name}</text>
+      <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="${(name.length * 6.84 + 5.5).toFixed(1)}">${n}</text>
     </g>`;
 }).join("");
 
@@ -475,7 +474,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" wid
 <!-- 9 platform plates + high-ground dressing -->
 <g class="layer-platform">
   <circle cx="${CX}" cy="${CY}" r="${len(1260)}" fill="url(#platformHalo)" pointer-events="none"/>
-  ${platRows.map((r) => floorPlate(r, "platform")).join("")}
+${platRows.map((r) => floorPlate(r, "platform")).join("")}
   <g pointer-events="none">
     <rect x="${CX - platHalf}" y="${CY - platHalf}" width="${platHalf * 2}" height="${platHalf * 2}" rx="10" fill="none" stroke="#ffc857" stroke-opacity=".62" stroke-width="1.6"/>
     <rect x="${CX - platHalf + 4}" y="${CY - platHalf + 4}" width="${platHalf * 2 - 8}" height="${platHalf * 2 - 8}" rx="7" fill="none" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".8" stroke-dasharray="2 5"/>
@@ -487,19 +486,19 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" wid
       <path d="M ${CX} ${CY - 72} V ${CY - 64} M ${CX} ${CY + 64} V ${CY + 72}"/>
     </g>
     <rect x="${CX - 92}" y="${CY - 20}" width="184" height="40" rx="10" fill="#140d05" fill-opacity=".9" stroke="#ffc857" stroke-opacity=".64" stroke-width="1"/>
-    <text x="${CX}" y="${CY - 2.5}" text-anchor="middle" class="sy-display" font-size="15.2" letter-spacing="1.5" fill="#fff0cc">RELOAD PLATFORM</text>
-    <text x="${CX}" y="${CY + 12}" text-anchor="middle" class="sy-mono" font-size="9.2" letter-spacing=".85" fill="#ffd071" fill-opacity=".92">+120 CM · 12.1 M</text>
+    <text x="${CX}" y="${CY - 2.5}" text-anchor="middle" class="sy-display" font-size="16" letter-spacing="1.5" fill="#fff0cc">RELOAD PLATFORM</text>
+    <text x="${CX}" y="${CY + 12.5}" text-anchor="middle" class="sy-mono" font-size="9.8" letter-spacing=".85" fill="#ffd071" fill-opacity=".92">+120 CM · 12.1 M</text>
     <g transform="translate(${CX} ${CY + 40})">
       <rect x="-59" y="-10.5" width="118" height="21" rx="10.5" fill="#1a0d04" fill-opacity=".9" stroke="#ff8a5c" stroke-opacity=".58" stroke-width="1"/>
       <path d="M -48 -6.5 C -43.5 -2 -41.5 0.5 -43.5 3.8 H -52.5 C -54.5 0.5 -51 -2 -48 -6.5 Z" fill="#ff9b6b" fill-opacity=".95"/>
-      <text x="11" y="3.8" text-anchor="middle" class="sy-mono" font-size="9.6" font-weight="600" letter-spacing=".75" fill="#ffc6a8">HOT ZONE ×2</text>
+      <text x="11" y="3.8" text-anchor="middle" class="sy-mono" font-size="10.2" font-weight="600" letter-spacing=".75" fill="#ffc6a8">HOT ZONE ×2</text>
     </g>
   </g>
 </g>
 
 <!-- 4 ramps -->
 <g class="layer-ramps">
-  ${rampRows.map(ramp).join("")}
+${rampRows.map(ramp).join("")}
   ${rampLabels.map((l) => `<text x="${l.x}" y="${l.y}" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">${l.text}</text>`).join("")}
 </g>
 
@@ -517,11 +516,11 @@ ${laneGuideRows.map(laneGuide).join("")}
 
 <!-- 3 spawn decks + 6 pads -->
 <g class="layer-spawns">
-  ${deckRows.map((r) => floorPlate(r, "deck")).join("")}
-  ${pads.map(padSvg).join("")}
-  ${deckPill(CX, py(1900) - len(256) - 27, "DECK 90° · 2 PADS")}
-  ${deckPill(px(-1645) + 20, py(-950) + 72, "DECK 210° · 2 PADS")}
-  ${deckPill(px(1645) - 20, py(-950) + 72, "DECK 330° · 2 PADS")}
+${deckRows.map((r) => floorPlate(r, "deck")).join("")}
+${pads.map(padSvg).join("")}
+${deckPill(CX, py(1900) - len(256) - 27, "DECK 90° · 2 PADS")}
+${deckPill(px(-1645) + 20, py(-950) + 72, "DECK 210° · 2 PADS")}
+${deckPill(px(1645) - 20, py(-950) + 72, "DECK 330° · 2 PADS")}
 </g>
 
 <rect width="${W}" height="${W}" rx="28" fill="url(#vignette)" pointer-events="none"/>
@@ -532,8 +531,8 @@ ${laneGuideRows.map(laneGuide).join("")}
   <path d="M 30 54 V 30 H 54 M ${W - 54} 30 H ${W - 30} V 54 M 30 ${W - 54} V ${W - 30} H 54 M ${W - 54} ${W - 30} H ${W - 30} V ${W - 54}" fill="none" stroke="#9db8dc" stroke-opacity=".32" stroke-width="1.3" stroke-linecap="round"/>
 
   <g transform="translate(600 46)">
-    <text x="0" y="0" text-anchor="middle" class="sy-display" font-size="27" letter-spacing="7" fill="#f3f8ff">SHATTER <tspan fill="#ffb35c">YARD</tspan></text>
-    <text x="0" y="19" text-anchor="middle" class="sy-mono" font-size="11" letter-spacing="2.8" fill="#93a9cc" fill-opacity=".95">TACTICAL PLAN · 80 PROPS · 51 M OCTAGON</text>
+    <text x="0" y="0" text-anchor="middle" class="sy-display" font-size="28" letter-spacing="7" fill="#f3f8ff">SHATTER <tspan fill="#ffb35c">YARD</tspan></text>
+    <text x="0" y="20" text-anchor="middle" class="sy-mono" font-size="12" letter-spacing="2.6" fill="#93a9cc" fill-opacity=".95">TACTICAL PLAN · 80 PROPS · 51 M OCTAGON</text>
   </g>
 
   <g transform="translate(80 82)">
@@ -543,25 +542,25 @@ ${laneGuideRows.map(laneGuide).join("")}
     <path d="M 0 -14 L 4.8 2.2 L 0 0 Z" fill="#ff8a5c"/>
     <path d="M 0 14 L -4.8 -2.2 L 0 0 Z" fill="#526a8f"/>
     <circle r="1.8" fill="#eef4fc"/>
-    <text x="0" y="-36" text-anchor="middle" class="sy-mono" font-size="11.5" font-weight="600" letter-spacing="1" fill="#93a9cc">N</text>
+    <text x="0" y="-36" text-anchor="middle" class="sy-mono" font-size="12.5" font-weight="600" letter-spacing="1" fill="#93a9cc">N</text>
   </g>
 
   <g transform="translate(1134 45)" text-anchor="end">
-    <text x="0" y="0" class="sy-mono" font-size="10" letter-spacing="2" fill="#93a9cc" fill-opacity=".85">RR PLAN · BUILD 1.1</text>
-    <text x="0" y="17" class="sy-mono" font-size="9.2" letter-spacing="1.4" fill="#7f93b3" fill-opacity=".85">GENERATED FROM rr_arena.verse</text>
+    <text x="0" y="0" class="sy-mono" font-size="10.5" letter-spacing="2" fill="#93a9cc" fill-opacity=".85">RR PLAN · BUILD 1.1</text>
+    <text x="0" y="17" class="sy-mono" font-size="9.8" letter-spacing="1.4" fill="#7f93b3" fill-opacity=".85">GENERATED FROM rr_arena.verse</text>
   </g>
 
   <g transform="translate(58 1148)">
     <line x1="0" y1="0" x2="${len(1000)}" y2="0" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.2"/>
     <path d="M 0 -5 V 5 M ${len(250)} -3 V 3 M ${len(500)} -5 V 5 M ${len(750)} -3 V 3 M ${len(1000)} -5 V 5" stroke="#8aa0c4" stroke-opacity=".55" stroke-width="1.1"/>
-    <text x="0" y="18" class="sy-mono" font-size="10.2" letter-spacing="1.4" fill="#93a9cc" fill-opacity=".85">10 M</text>
-    <text x="${len(1000)}" y="18" text-anchor="end" class="sy-mono" font-size="8.4" letter-spacing="1.1" fill="#7f93b3" fill-opacity=".8">PLAN SCALE</text>
+    <text x="0" y="18" class="sy-mono" font-size="10.8" letter-spacing="1.4" fill="#93a9cc" fill-opacity=".85">10 M</text>
+    <text x="${len(1000)}" y="18" text-anchor="end" class="sy-mono" font-size="9" letter-spacing="1.1" fill="#7f93b3" fill-opacity=".8">PLAN SCALE</text>
   </g>
 
 ${legendSvg}
 
   <g transform="translate(1142 1148)" text-anchor="end">
-    <text x="0" y="0" class="sy-mono" font-size="9.5" letter-spacing="1.5" fill="#93a9cc" fill-opacity=".75">ONE PLACEMENT TABLE</text>
+    <text x="0" y="0" class="sy-mono" font-size="10" letter-spacing="1.5" fill="#93a9cc" fill-opacity=".75">ONE PLACEMENT TABLE</text>
     <text x="0" y="17" class="sy-mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="#dbe8fa" fill-opacity=".92">80 PROPS · 51 M ACROSS</text>
   </g>
 </g>

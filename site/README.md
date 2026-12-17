@@ -10,7 +10,7 @@ Source: https://github.com/Bindles/ReloadRumble
 
 - Repo 1.1 + Waves 7-9: 80 arena props, eight part types, six lane guides, HOT ZONE, Solo Lab, recap/rematch, session career stats and onboarding. Wave 7 adds the Rumble Run arcade demo to the page and the Verse has SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE HUD callouts. Wave 8 hardens the match flow, and Wave 9 rebuilds the generated plan as a lit, poster-style design view and frames the site map card.
 - Last live build: 74/74 props, solo session. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17), so the new Verse is not compiled and the 3-player match is still pending.
-- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7 site source adds **Rumble Run**; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page.
+- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7-9 site source adds **Rumble Run**, the illustrated plan and the map frame; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page.
 - The repo pill reads `REPO CHECKS PASS` when `bun site/tools/check.mjs` passes.
 
 ## What is here
@@ -63,7 +63,7 @@ The site is deployed with the Sites tool from `site/manifest.json`:
 - static assets in `public/`
 - no SPA fallback
 
-Deploy to preview first, check the URL, then deploy production and publish it. The 2026-12-16 1.1 site is deployed to preview at <https://reloadrumble-ky4zxb-preview.freebuff.site> and to production at <https://reloadrumble-ky4zxb.freebuff.site>, both with compile-pending labels. The Wave 7 site source (Rumble Run) is not deployed yet; production and preview currently show the 2026-12-16 1.1 page. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
+Deploy to preview first, check the URL, then deploy production and publish it. The 2026-12-16 1.1 site is deployed to preview at <https://reloadrumble-ky4zxb-preview.freebuff.site> and to production at <https://reloadrumble-ky4zxb.freebuff.site>, both with compile-pending labels. The Wave 7-9 site source (Rumble Run, illustrated plan, map frame) is not deployed yet; production and preview currently show the 2026-12-16 1.1 page. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
 
 ## Checks
 

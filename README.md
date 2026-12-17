@@ -94,13 +94,15 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 
 ## Build status
 
-### Repo 1.1 + Wave 7 (2026-12-17, compile pending)
+### Repo 1.1 + Waves 7-9 (2026-12-17, compile pending)
 
 | Item | Value |
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
 | New features | HOT ZONE, Solo Lab, low-health cue, recap/rematch, session career, onboarding, lane guides |
 | Wave 7 fun pass | Rumble Run arcade demo in the site source (not deployed), `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` HUD callouts, `publish/thumbnail.png` export |
+| Wave 8 match flow | Late-join reset, generation-guarded event cleanup, guarded streak and leader banners (Verse, compile pending) |
+| Wave 9 level look | Illustrated plan SVG, site map frame, palette art notes (site source, not deployed) |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16, checked again 2026-12-17 with no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -119,7 +121,7 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 | Validation | 2 checked, 2 valid, 0 invalid, 1 known warning |
 | Session (last live) | `RR ARENA: 74/74 props placed. Course ready.`, the two table lines, `RELOAD RUMBLE started. First to 15 eliminations.` No wiring warnings |
 
-**Verified live in the last 74-prop build (solo session):** spawn on a deck facing the center with full health and shield; a 10 m walk onto the floor; `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` and `EVENT OVER`; `ONE MINUTE LEFT`, `30 SECONDS LEFT` and `10 SECONDS LEFT`; `TIME UP DRAW` and the match returning to `CanStart`; a ramp climb from Z 85 to Z 205; a straight walk from the north deck up the north ramp (Z 112.8 → 205.2). The 1.1 and Wave 7 features (80 props, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding, SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE) are **not** live-verified.
+**Verified live in the last 74-prop build (solo session):** spawn on a deck facing the center with full health and shield; a 10 m walk onto the floor; `YARD EVENT INCOMING`, `DOUBLE RELOAD`, `GOLDEN GUN` and `EVENT OVER`; `ONE MINUTE LEFT`, `30 SECONDS LEFT` and `10 SECONDS LEFT`; `TIME UP DRAW` and the match returning to `CanStart`; a ramp climb from Z 85 to Z 205; a straight walk from the north deck up the north ramp (Z 112.8 → 205.2). The 1.1 and Wave 7 features (80 props, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding, SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE) and the Wave 8 match-flow fixes are **not** live-verified.
 
 **Not yet verified:** a live 3-player match — kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join. There is no second client in this workspace. Run the playtest checklist in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md) before publishing.
 
@@ -129,7 +131,7 @@ UEFN 44.00 logs `Override not permitted by the Verse access specifier (Internal)
 
 ## Quick start
 
-The live project is already built and wired. The repo 1.1 + Wave 7 code is compile pending. To work on it:
+The live project is already built and wired. The repo 1.1 + Waves 7-8 code is compile pending. To work on it:
 
 0. Check the repo without UEFN: `bun tools/smoke.js --dry-run`.
 1. Open `ReloadRumble_Built` in UEFN from the path above.
@@ -212,11 +214,11 @@ Keep the tier values below `EliminationsToWin`. The 1.1 fields are in the repo; 
 ## Known limits
 
 - **No live 3-player match test yet.** The boot log, HUD, events, clock, draw and ramp checks passed in a solo session. Kills, respawn, loadout swap, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players.
-- **Repo 1.1 and Wave 7 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding and the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts are in the repo but not compiled or live. The UEFN MCP is offline (checked again 2026-12-17).
+- **Repo 1.1 and Waves 7-8 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding, the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts and the Wave 8 match-flow fixes are in the repo but not compiled or live. The UEFN MCP is offline (checked again 2026-12-17).
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start immediately. AI guard or dummy targets need a live Guard Spawner and are a next step.
 - **Career stats are session-only.** Wins, kills and best streak reset when the island session ends. There is no persistence.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-- **Rumble Run is a simulated demo and is not deployed.** It is in the site source for local preview; production shows the 2026-12-16 1.1 page. It is not gameplay footage and does not change the compile-pending status.
+- **Rumble Run and the Wave 9 plan art are in the site source and not deployed.** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. Production shows the 2026-12-16 1.1 page. They do not change the compile-pending status.
 - **Rematch is same-session.** It resets scores and the timer; it does not reload the island. With `RematchEnabled = false`, the recap shows, holds for 3.5 seconds, then the End Game device fires 3.5 seconds later (about 8.5 seconds after the win banner with the default settings).
 - **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 - **UEFN 44.00 validation warning.** The `@editable` warning is a known editor bug. The live session proves the values apply.
@@ -264,7 +266,7 @@ Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 202
 
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
-- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-16 1.1 site is in production and preview; the Wave 7 site source is not deployed yet. The game build is still compile pending.
+- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-16 1.1 site is in production and preview; the Wave 7-9 site source is not deployed yet. The game build is still compile pending.
 
 ## Notes
 

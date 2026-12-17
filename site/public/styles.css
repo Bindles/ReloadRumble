@@ -502,9 +502,9 @@ li { list-style: none; }
 .cadence-line i { position: absolute; left: 50%; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px rgba(56, 232, 255, 0.7); }
 
 /* ---------- yard ---------- */
-.yard-layout { display: grid; grid-template-columns: 1.42fr 0.72fr; gap: 24px; align-items: start; }
+.yard-layout { display: grid; grid-template-columns: 1.5fr 0.65fr; gap: 24px; align-items: start; }
 .map-shell {
-  position: relative; overflow: hidden; padding: 20px 20px 16px;
+  position: relative; overflow: hidden; padding: 18px 18px 14px;
   border-color: rgba(126, 164, 224, 0.2);
   background: linear-gradient(155deg, rgba(16, 28, 47, 0.78), rgba(7, 11, 19, 0.72));
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.045);

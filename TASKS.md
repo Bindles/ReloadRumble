@@ -29,7 +29,7 @@ The old `ReloadRumble` folder is the first attempt and fails local validation. T
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
 | GitHub | https://github.com/Bindles/ReloadRumble |
-| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; Wave 7 Rumble Run demo is in the site source and not deployed |
+| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; the Wave 7 Rumble Run demo and the Wave 9 plan art and map frame are in the site source and not deployed |
 
 ### Validation warning (known, not a failure)
 
