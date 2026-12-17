@@ -543,6 +543,7 @@ li { list-style: none; }
 .swatch-tower { background: var(--violet); }
 .swatch-spawn { background: var(--green); }
 .swatch-lane { background: #5eead4; }
+.swatch-dressing { background: #d9c7a0; }
 .map-wrap {
   position: relative; border-radius: 14px; overflow: hidden;
   border: 1px solid rgba(126, 164, 224, 0.18);
@@ -565,7 +566,10 @@ li { list-style: none; }
 .arena-map.hide-edge .layer-edge,
 .arena-map.hide-towers .layer-towers,
 .arena-map.hide-spawns .layer-spawns,
-.arena-map.hide-lanes .layer-lanes { display: none; }
+.arena-map.hide-lanes .layer-lanes,
+.arena-map.hide-lanes .layer-route,
+.arena-map.hide-dressing .layer-dressing,
+.arena-map.hide-dressing .dressing { display: none; }
 .map-tooltip {
   position: absolute; z-index: 5; pointer-events: none; max-width: 250px;
   padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(56, 232, 255, 0.3);
@@ -589,6 +593,14 @@ li { list-style: none; }
 .route h3 { font-size: 17px; margin: 2px 0 4px; }
 .route p { font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
 .yard-note { padding: 2px 4px 2px 14px; border-left: 2px solid rgba(255, 200, 87, 0.4); font-size: 0.78rem; line-height: 1.65; color: var(--dim); }
+.env-strip { margin-top: 24px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(140deg, rgba(16, 28, 47, 0.55), rgba(7, 11, 19, 0.5)); }
+.env-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+.env-head p { max-width: 600px; font-size: 0.78rem; line-height: 1.55; color: var(--dim); text-align: right; }
+.env-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.env-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(10, 16, 26, 0.45); }
+.env-tag { font-family: var(--mono); font-size: 8px; letter-spacing: 0.14em; color: var(--cyan); }
+.env-card h3 { font-size: 16px; margin: 4px 0 6px; }
+.env-card p { font-size: 0.78rem; line-height: 1.6; color: var(--muted); }
 
 /* ---------- flow ---------- */
 .flow-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start; }
@@ -729,6 +741,7 @@ td:nth-child(2) { font-family: var(--mono); font-size: 9px; color: var(--amber);
   .arsenal-layout { grid-template-columns: 1fr; }
   .loadout { position: static; }
   .yard-layout { grid-template-columns: 1fr; }
+  .env-grid { grid-template-columns: repeat(2, 1fr); }
   .yard-facts { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
   .yard-note { grid-column: 1 / -1; }
   .tech-grid { grid-template-columns: 1fr; }
@@ -789,6 +802,10 @@ td:nth-child(2) { font-family: var(--mono); font-size: 9px; color: var(--amber);
   .stat strong { font-size: 25px; }
   .loop-card, .event-card, .loadout, .fact-block, .check-card { padding: 22px; }
   .yard-facts { grid-template-columns: 1fr; }
+  .env-head { flex-direction: column; gap: 6px; }
+  .env-head p { text-align: left; }
+  .env-grid { grid-template-columns: 1fr; }
+  .env-strip { padding: 18px; }
   .map-shell { padding: 12px; }
   .map-source { display: none; }
   .map-wrap { overflow-x: auto; }

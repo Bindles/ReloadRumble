@@ -8,6 +8,8 @@ The whole plan is one table in [Verse/ReloadRumble/rr_arena.verse](../Verse/Relo
 
 ![Top-down plan of Shatter Yard](../assets/map_course.svg)
 
+The plan also shows a plan-only environment dressing layer: floodlights, hazard paint, drains, puddles, container wear and backdrop stacks. It is not part of the 80-row table and adds no props. The full environment plan and UEFN build steps are in [docs/ENVIRONMENT_ART.md](ENVIRONMENT_ART.md).
+
 ## Live map facts
 
 | Item | Value |
@@ -93,7 +95,7 @@ All five are playset prop item definitions under `/CR_Legacy/Playsets/PlaysetPro
 | `CoverAsset` | `PPID_CR_Legacy_CP_Prop_ShippingContainer_01_Closed` | `CP_Prop_ShippingContainer_01_Closed` | 595.5 x 242.5 x 293.4 | 9 cover rows + 6 edge rows |
 | `TowerAsset` | `PPID_CR_Legacy_CP_OilRig_Tower` | `CP_OilRig_Tower` | 558.5 x 558.5 x 770.7 | 3 tower rows |
 
-Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`. The builder does not change the size of a prop.
+Every PPID path is `/CR_Legacy/Playsets/PlaysetProps/<name>.<name>`. The builder does not change the size of a prop. The plan's environment dressing layer is plan-only and does not add rows to the table.
 
 The plate is a solid barn roof metal floor, not the open catwalk frame. The catwalk asset has no solid top and cannot be walked on; do not swap it back. The plate pivot is on its local -Y edge, so the mesh spans local Y 0..512 and the centered rows use Y = center - 256.
 

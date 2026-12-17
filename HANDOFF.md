@@ -4,9 +4,9 @@ ReloadRumble is a 3-player free-for-all UEFN mode. The map is **Shatter Yard**: 
 
 The task board is [TASKS.md](TASKS.md). It is the contract for ownership and status. Read it before you change anything. Working rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> **Repo 1.1 + Waves 7-9 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass (Rumble Run site demo, SHUTDOWN/UNSTOPPABLE/ON A RAMPAGE callouts, thumbnail PNG), the Wave 8 match-flow fixes and the Wave 9 level look pass. The UEFN MCP is offline (checked again 2026-12-17), so the new code is not compiled or live. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-10 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass (Rumble Run site demo, SHUTDOWN/UNSTOPPABLE/ON A RAMPAGE callouts, thumbnail PNG), the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). The UEFN MCP is offline (checked again 2026-12-17), so the new code is not compiled or live. The 3-player match is still pending.
 
-## State at a glance (last live build 2026-12-15; repo 1.1 + Waves 7-9 2026-12-17)
+## State at a glance (last live build 2026-12-15; repo 1.1 + Waves 7-10 2026-12-17)
 
 | Item | Value |
 | --- | --- |
@@ -24,9 +24,9 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | Arena floor | 169 `YardFloor_ix_iy` tiles, 13 x 13 grid, top surface Z = 8 |
 | Template cleanup | Mall, shooting range, target dummies, billboards, lights, template devices and template spawn pad removed (82 actors) |
 | Repo 1.1 props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| Repo 1.1 + Waves 7-9 status | Compile pending; UEFN MCP offline. Wave 7 repo pass (site Rumble Run demo, callouts, thumbnail PNG, docs, checks), Wave 8 match-flow fixes (late-join reset, guarded event cleanup, guarded streak and leader banners) and Wave 9 level look pass (illustrated plan SVG, site map frame, art notes) are in the tree; site source is not deployed. |
+| Repo 1.1 + Waves 7-10 status | Compile pending; UEFN MCP offline. Wave 7 repo pass (site Rumble Run demo, callouts, thumbnail PNG, docs, checks), Wave 8 match-flow fixes (late-join reset, guarded event cleanup, guarded streak and leader banners), Wave 9 level look pass (illustrated plan SVG, site map frame, art notes) and Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec) are in the tree; site source is not deployed. |
 | GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
-| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; the Wave 7 Rumble Run demo and the Wave 9 plan art and map frame are in the site source and not deployed. |
+| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; the Wave 7 Rumble Run demo, the Wave 9 plan art and map frame and the Wave 10 environment layer are in the site source and not deployed. |
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. `ReloadRumble_old` is kept as history. Never use either as the live project. Do not edit RapidHub.
 
@@ -38,6 +38,7 @@ The old `ReloadRumble` folder is the first attempt and fails local validation. `
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Ownership, card rules, source-of-truth and verify rules |
 | [README.md](README.md) | Game overview, mode rules and quick start |
 | [docs/LEVEL_DESIGN_SPEC.md](docs/LEVEL_DESIGN_SPEC.md) | Full Shatter Yard level design spec (12 sections) |
+| [docs/ENVIRONMENT_ART.md](docs/ENVIRONMENT_ART.md) | Environment art pass: zones, lighting, decals, container wear and UEFN build plan |
 | [docs/MAP_COURSE.md](docs/MAP_COURSE.md) | Map layout, prop picks, spawn pads, builder fields |
 | [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md) | Build path for the live project and manual UEFN fallback |
 | [docs/ARENA_AND_PUBLISH.md](docs/ARENA_AND_PUBLISH.md) | Old manual 60 m arena note and publishing checklist |
@@ -75,7 +76,7 @@ Run from the repo root. `bun` is the Bun runtime (in Freebuff Desktop use `"$FRE
 | `bun tools/smoke.js --dry-run` | Checks the repo counts, docs, site and map without UEFN |
 | `bun tools/smoke.js` | Starts a session, checks the `80/80` log and stops it (live; needs the MCP) |
 | `bun site/tools/build_map.mjs` | Rebuilds `site/public/arena-map.svg` and `assets/map_course.svg` from the 80-row table |
-| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts, map art and legend, Wave 7 demo markers, callouts and thumbnail PNG |
+| `bun site/tools/check.mjs` | Checks the site, docs, 80-row counts, map art, legend and environment dressing, Wave 7 demo markers, callouts and thumbnail PNG |
 | `bun site/tools/serve.mjs` | Serves the site locally at `http://127.0.0.1:4173` (try `/#play`) |
 
 Environment:
@@ -214,6 +215,15 @@ Wave 8 is complete in the repo. It fixes four match-flow risks before the next c
 
 Wave 9 is complete in the repo. The generated top-down plan is now a lit, poster-style design view: ribbed copper wall containers, an amber high platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover and edge cover, violet lattice towers, green spawn decks and pads, glowing teal lane routes, and a title block, compass, scale bar and eight-part legend. Both SVGs still have exactly 80 placement rows, eight layers and the same hover data. The site map card has a richer frame and a wider map column, the lane chip is teal to match the plan, and the art notes record the palette and the plan-only teal lane overlay. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
 
+### Wave 10 (2026-12-17, environment art pass)
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 23 Environment plan art | Buffy | `site/tools/build_map.mjs`, `site/public/arena-map.svg`, `assets/map_course.svg` | done in repo |
+| 24 Environment site, docs and checks | Buffy | `site/public/index.html`, `site/public/styles.css`, `docs/ENVIRONMENT_ART.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/MAP_COURSE.md`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `site/tools/check.mjs` | done in repo |
+
+Wave 10 is complete in the repo. The generated plan now has a plan-only environment dressing layer: 8 cool wall floodlights, 4 warm platform beacons, 3 red tower beacons, 3 green deck strips, hazard aprons at the ramp mouths, a wall safety line, a cable trench with junction boxes, 8 drain grates, 4 manholes, 18 puddles, 6 oil stains, 4 tire skid pairs, painted flow and spawn arrows, container door ends, lock rods, vents, rust streaks, stencil IDs, tower guy wires and faint backdrop container stacks. The lane plates now sit under the cover containers, with the teal route overlay on top. The site adds a Dressing layer chip and an Environment Pass strip. The new [docs/ENVIRONMENT_ART.md](docs/ENVIRONMENT_ART.md) records the zones, lighting, decals, container wear and the UEFN build steps. Both SVGs still have 80 placement rows, eight gameplay layers and the same hover data. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
+
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 
 ## Safety rules
@@ -224,7 +234,7 @@ Wave 9 is complete in the repo. The generated top-down plan is now a lit, poster
 - **One owner per path.** Read `TASKS.md`; only write paths in your card's `Owns` row. Do not touch `ReloadRumble` or `ReloadRumble_old`.
 - **Do not call mutating MCP tools from docs cards.** `write`, `setprops`, `place`, `session start/stop` and `StartSession` change the live project or session. Read-only `info`, `devices`, `validate`, `verse` and `build` are safe.
 - **No secrets in output.** The MCP tool never prints credentials. Keep it that way if you extend it.
-- **Do not claim the 1.1 or Wave 7 code is live.** It is compile pending. The last live build is 74/74.
+- **Do not claim the 1.1 or Waves 7-8 code is live.** It is compile pending. The last live build is 74/74.
 - **No destructive commands.** No project reset, no deleting map actors, no `git push` / reset / deploy unless the user asks.
 
 ## Known limits
@@ -233,11 +243,12 @@ Wave 9 is complete in the repo. The generated top-down plan is now a lit, poster
 - **Timer duration is a raw property.** The Timer device's classic `Duration` option only offers presets (no 480 s), so 480 is set on the actor's `duration` property. If the Timer is reset to a preset, set `duration` back to 480. `MatchLengthSeconds` stays 480 to match.
 - **Spawn pads and ramps are not all on the same angles.** The 3 decks sit at 90, 210 and 330 degrees; the 4 ramps sit at 0, 90, 180 and 270 degrees. The north deck lines up with the north ramp (a straight walk climbs it). The south-west and north-west decks are 30 degrees off the west and east ramps, so follow the six lane guides to the west or east ramps. The optional pad-yaw change is in [docs/ARENA_ALIGNMENT.md](docs/ARENA_ALIGNMENT.md).
 - **No live 3-player match test yet.** The session boot log and validation pass, and a solo session runs to the draw. Kills, respawn, loadout swap on kill, catch-up, revenge, streak, overtime, win-vs-draw and late join have not been observed with players. Run the playtest in [docs/PLAYTEST.md](docs/PLAYTEST.md).
-- **Repo 1.1 and Wave 7 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding and the Wave 7 SHUTDOWN / UNSTOPPABLE / ON A RAMPAGE callouts are in the repo but not compiled or live. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
+- **Repo 1.1 and Waves 7-8 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, low-health cue, recap/rematch, career, onboarding, the Wave 7 SHUTDOWN / UNSTOPPABLE / ON A RAMPAGE callouts and the Wave 8 match-flow fixes are in the repo but not compiled or live. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
+- **Environment dressing is plan-only.** The Wave 10 layer (floodlights, hazard paint, drains, puddles, container wear, backdrop stacks) is in the generated plan and the site. The 3D UEFN dressing waits for the editor; see [docs/ENVIRONMENT_ART.md](docs/ENVIRONMENT_ART.md). It adds no props and does not change the 80-prop table.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start immediately. AI guard or dummy targets need a live Guard Spawner and are a next step.
 - **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-- **Rumble Run is a simulated site demo, not deployed.** It lives in the site source and local preview; production shows the 2026-12-16 1.1 page. It is not gameplay footage.
+- **Rumble Run, the Wave 9 plan art and the Wave 10 environment layer are in the site source and not deployed.** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. Production shows the 2026-12-16 1.1 page.
 - **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
 - **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 - **Onboarding is in the repo.** The match-start banner adds `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds. Compile pending.
@@ -250,8 +261,8 @@ Wave 9 is complete in the repo. The generated top-down plan is now a lit, poster
 
 1. Read [TASKS.md](TASKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Run `bun tools/smoke.js --dry-run` to check the repo without UEFN.
-3. When the UEFN MCP is back: `bun tools/uefn_mcp.js write`, `build`, `validate`, then `bun tools/smoke.js` (live). Expect `RR ARENA: 80/80 props placed. Course ready.`
-4. After approval, deploy the updated site from `site/manifest.json` (preview first, then production). Production currently shows the 2026-12-16 1.1 page; the Wave 7 Rumble Run demo and the Wave 9 plan art and map frame are in the site source and are not deployed yet.
+3. When the UEFN MCP is back: `bun tools/uefn_mcp.js write`, `build`, `validate`, then `bun tools/smoke.js` (live). Expect `RR ARENA: 80/80 props placed. Course ready.` Then place the Wave 10 environment dressing from [docs/ENVIRONMENT_ART.md](docs/ENVIRONMENT_ART.md).
+4. After approval, deploy the updated site from `site/manifest.json` (preview first, then production). Production currently shows the 2026-12-16 1.1 page; the Wave 7-10 site source (Rumble Run, plan art, map frame, environment layer) is not deployed yet.
 5. Run the 3-player playtest from [docs/PLAYTEST.md](docs/PLAYTEST.md), then use [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md) for the Epic publish.
 6. Open a new card in [TASKS.md](TASKS.md) for new work. Work only inside its `Owns` paths.
 7. Run the card's narrow acceptance check, then report files changed, commands with exit codes, and what you did not verify.

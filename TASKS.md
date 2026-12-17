@@ -19,17 +19,17 @@ This board is the contract for the work. Every card has one owner and one file s
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
 
-## Repo 1.1 + Waves 7-9 status (2026-12-17, compile pending)
+## Repo 1.1 + Waves 7-10 status (2026-12-17, compile pending)
 
 | Item | Value |
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo; Wave 8 adds late-join reset, guarded event cleanup, and guarded streak and leader banners; Wave 9 adds the illustrated plan art and site map frame |
+| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo; Wave 8 adds late-join reset, guarded event cleanup, and guarded streak and leader banners; Wave 9 adds the illustrated plan art and site map frame; Wave 10 adds the plan-only environment dressing layer, site environment strip and UEFN environment art spec |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16; checked again 2026-12-17, no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
 | GitHub | https://github.com/Bindles/ReloadRumble |
-| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; the Wave 7 Rumble Run demo and the Wave 9 plan art and map frame are in the site source and not deployed |
+| Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; the Wave 7 Rumble Run demo, the Wave 9 plan art and map frame and the Wave 10 environment layer are in the site source and not deployed |
 
 ### Validation warning (known, not a failure)
 
@@ -346,6 +346,24 @@ The 2026-12-17 follow-up asks to make the level look much better. The UEFN MCP i
 ### Wave 9 closeout
 
 Wave 9 is complete in the repo (2026-12-17). `build_map.mjs` now draws a lit, poster-style top-down plan: copper container walls with roof ribs, an amber platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover, violet lattice towers, green decks and pads, glowing teal lane paths and a full frame (title, compass, scale, legend). Both SVGs still contain 80 placement rows, eight layers and the same hover data. The site map card has a new frame, gradient top edge, vignette and wider map column; the lane swatch matches the teal plan. The art notes now describe the palette and say the teal route is a plan overlay. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
+
+## Wave 10 - Environment art pass (repo pass, live gates still pending)
+
+The 2026-12-17 follow-up asks for a lot of detailed environment work. The UEFN MCP is still offline, so this wave changes the generated plan, the site, the docs and the checks only. No arena prop, rule, tunable or device changes.
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 23 Environment plan art | Buffy | `site/tools/build_map.mjs`, `site/public/arena-map.svg`, `assets/map_course.svg` | done in repo |
+| 24 Environment site, docs and checks | Buffy | `site/public/index.html`, `site/public/styles.css`, `docs/ENVIRONMENT_ART.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/MAP_COURSE.md`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `site/tools/check.mjs` | done in repo |
+
+### Wave 10 contract
+
+- **Environment plan art (Card 23):** Add a plan-only environment dressing layer to both generated SVGs: floor paint, hazard aprons, wall safety line, cable trench, drain grates, manholes, puddles, oil stains, skid marks, flow and spawn arrows, container door ends, lock rods, vents, rust, stencil IDs, platform grates and hazard corners, ramp hazard strips and rail posts, tower base rings and guy wires, 8 wall floodlights, 4 platform beacons, 3 tower beacons, 3 deck strips and backdrop container stacks. Keep all 80 `map-part` rows, eight gameplay layers, exact tooltip data and the eight-part legend. Put the lane plates under the cover containers and keep the teal route overlay on top. Label the dressing layer as plan-only art.
+- **Environment site, docs and checks (Card 24):** Add a Dressing layer chip and an Environment Pass strip to the site. Write `docs/ENVIRONMENT_ART.md` with the zones, lighting, decals, container wear, UEFN build steps, performance rules and acceptance checks. Update the spec, course doc, README, handoff, board and site README. Add checks for the dressing layer, counts, site chip and strip, and the environment doc. Keep compile, 3-player, publish and undeployed-site labels accurate.
+
+### Wave 10 closeout
+
+Wave 10 is complete in the repo (2026-12-17). The generated plan now has a plan-only environment dressing layer with 8 cool wall floodlights, 4 warm platform beacons, 3 red tower beacons, 3 green deck strips, hazard aprons, a wall safety line, a cable trench, 8 drain grates, 4 manholes, 18 puddles, 6 oil stains, 4 tire skid pairs, painted arrows, container doors, lock rods, vents, rust, stencil IDs, tower guy wires and backdrop stacks. The lane plates sit under the cover containers, with the teal route overlay on top. The site adds a Dressing chip and an Environment Pass strip. `docs/ENVIRONMENT_ART.md` records the full UEFN build plan. Both SVGs still have 80 placement rows, eight gameplay layers and the same hover data. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
 
 ## Rules for every card
 

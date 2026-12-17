@@ -57,6 +57,27 @@ const ribsPath = (x0, x1, y0, y1, step = 6) => {
   return ribs.join(" ");
 };
 
+// Deterministic helpers for the environment dressing layer.
+const seeded = (i) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const polar = (r, deg) => ({ x: r * Math.cos((deg * Math.PI) / 180), y: r * Math.sin((deg * Math.PI) / 180) });
+const pt = (r, deg) => {
+  const p = polar(r, deg);
+  return { x: px(p.x), y: py(p.y) };
+};
+const octagonAt = (r) =>
+  Array.from({ length: 8 }, (_, k) => {
+    const p = pt(r, 22.5 + k * 45);
+    return `${p.x},${p.y}`;
+  }).join(" ");
+const arcPath = (r, a0, a1) => {
+  const p0 = pt(r, a0);
+  const p1 = pt(r, a1);
+  return `M ${p0.x} ${p0.y} A ${len(r)} ${len(r)} 0 0 0 ${p1.x} ${p1.y}`;
+};
+
 // ---------- wall ring: corrugated copper containers ----------
 const wall = (r, i) => {
   const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
@@ -75,6 +96,19 @@ const wall = (r, i) => {
         <rect x="${hw - 6}" y="${-hh + 3}" width="3" height="3"/>
         <rect x="${-hw + 3}" y="${hh - 6}" width="3" height="3"/>
         <rect x="${hw - 6}" y="${hh - 6}" width="3" height="3"/>
+      </g>
+      <g class="dressing" pointer-events="none">
+        <g class="door">
+          <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
+          <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
+          <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
+        </g>
+${i % 3 === 0 ? `<g class="vent"><rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>` : ""}
+${i % 2 === 0 ? `<g class="rust"><path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>` : ""}
+        <text x="${-hw + 9}" y="${-hh + 13}" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-${String(i + 1).padStart(2, "0")}</text>
       </g>
     </g>
   </g>`;
@@ -130,15 +164,25 @@ const ramp = (r) => {
       <path d="M ${-w + 3.5} 0 V ${-d + 5} M ${w - 3.5} 0 V ${-d + 5}" fill="none" stroke="#ffe4aa" stroke-opacity=".38" stroke-width="1"/>
       ${chevrons}
       <line x1="${-w + 4}" y1="${-d + 2.6}" x2="${w - 4}" y2="${-d + 2.6}" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.8"/>
+      <g class="dressing" pointer-events="none">
+        <rect class="ramp-hazard" x="${-w + 10}" y="1.2" width="${w * 2 - 20}" height="3" rx="1" fill="url(#hazard)" fill-opacity=".5"/>
+        <path d="M ${-w * 0.3} ${(-d * 0.12 + 7).toFixed(1)} L 0 ${(-d * 0.12).toFixed(1)} L ${w * 0.3} ${(-d * 0.12 + 7).toFixed(1)}" fill="none" stroke="#fff0c9" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="ramp-posts" fill="#ffe4aa" fill-opacity=".55">
+          <circle cx="${-w + 3.5}" cy="${-d * 0.25}" r="1.5"/><circle cx="${-w + 3.5}" cy="${-d * 0.5}" r="1.5"/><circle cx="${-w + 3.5}" cy="${-d * 0.75}" r="1.5"/>
+          <circle cx="${w - 3.5}" cy="${-d * 0.25}" r="1.5"/><circle cx="${w - 3.5}" cy="${-d * 0.5}" r="1.5"/><circle cx="${w - 3.5}" cy="${-d * 0.75}" r="1.5"/>
+        </g>
+      </g>
     </g>
   </g>`;
 };
 
 // ---------- cover and edge cover containers ----------
-const cover = (r, edge) => {
+const cover = (r, edge, i) => {
   const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
   const stroke = edge ? "#7d93b3" : "#9db8dc";
+  const light = edge ? "#c6dcff" : "#dbe9ff";
   const fill = edge ? "url(#edgeFill)" : "url(#coverFill)";
+  const id = edge ? `E-${i + 1}` : `C-${i + 1}`;
   const tip = edge
     ? "Edge cover · 2.93 m tall · outer band 2100 cm"
     : "Cover container · 2.93 m tall · ring 1250 cm";
@@ -158,6 +202,19 @@ const cover = (r, edge) => {
         <rect x="${-hw + 3}" y="${hh - 6}" width="3" height="3"/>
         <rect x="${hw - 6}" y="${hh - 6}" width="3" height="3"/>
       </g>
+      <g class="dressing" pointer-events="none">
+        <g class="door">
+          <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="${light}" fill-opacity=".05" stroke="${light}" stroke-opacity=".12" stroke-width=".6"/>
+          <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".34" stroke-width="1.1"/>
+          <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".34" stroke-width="1.1"/>
+          <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".38"/>
+          <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".38"/>
+          <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="${light}" fill-opacity=".45"/>
+        </g>
+${i % 3 === 0 ? `<g class="vent"><rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="${light}" stroke-opacity=".2" stroke-width=".6"/><path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" stroke="${light}" stroke-opacity=".28" stroke-width=".6"/></g>` : ""}
+${i % 2 === 0 ? `<g class="rust"><path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" stroke="${light}" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>` : ""}
+        <text x="${-hw + 9}" y="${-hh + 13}" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="${light}" fill-opacity=".5">${id}</text>
+      </g>
     </g>
   </g>`;
 };
@@ -170,6 +227,14 @@ const towerSvg = (r) => {
   <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
     <g transform="translate(${px(r.x)} ${py(r.y)})">
       <circle r="${tower * 0.92}" fill="url(#towerHalo)" pointer-events="none"/>
+      <g class="dressing" pointer-events="none">
+        <g class="guy">
+          <path d="M ${-half * 0.7} ${-half * 0.7} L ${-tower * 0.95} ${-tower * 0.95} M ${half * 0.7} ${-half * 0.7} L ${tower * 0.95} ${-tower * 0.95} M ${-half * 0.7} ${half * 0.7} L ${-tower * 0.95} ${tower * 0.95} M ${half * 0.7} ${half * 0.7} L ${tower * 0.95} ${tower * 0.95}" stroke="#c9baff" stroke-opacity=".16" stroke-width=".8"/>
+          <g fill="#c9baff" fill-opacity=".35"><circle cx="${-tower * 0.95}" cy="${-tower * 0.95}" r="1.8"/><circle cx="${tower * 0.95}" cy="${-tower * 0.95}" r="1.8"/><circle cx="${-tower * 0.95}" cy="${tower * 0.95}" r="1.8"/><circle cx="${tower * 0.95}" cy="${tower * 0.95}" r="1.8"/></g>
+        </g>
+        <circle class="tower-ring" r="${tower * 0.78}" fill="none" stroke="#ffc857" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="3 5"/>
+        <rect x="${-half - 5}" y="${-half - 5}" width="${tower + 10}" height="${tower + 10}" rx="14" transform="rotate(45)" fill="#05070d" fill-opacity=".45" stroke="#ffc857" stroke-opacity=".18" stroke-width="1" stroke-dasharray="4 4"/>
+      </g>
       <rect x="${-half}" y="${-half}" width="${tower}" height="${tower}" rx="12" transform="translate(4 5) rotate(45)" fill="#000" fill-opacity=".48"/>
       <rect x="${-half}" y="${-half}" width="${tower}" height="${tower}" rx="12" transform="rotate(45)" fill="url(#towerFill)" stroke="#9b86ff" stroke-opacity=".85" stroke-width="1.4"/>
       <rect x="${-half + 9}" y="${-half + 9}" width="${tower - 18}" height="${tower - 18}" rx="5" transform="rotate(45)" fill="none" stroke="#d8ccff" stroke-opacity=".2" stroke-width=".8"/>
@@ -300,6 +365,127 @@ const wallRows = rows.filter((r) => r.part === "Wall");
 
 const platHalf = len(606);
 
+// ---------- environment dressing (plan-only art, not in the 80-prop table) ----------
+const floorDressing = `
+<g class="layer-dressing" pointer-events="none">
+  ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
+    const x = CX + sx * 450;
+    const y = CY + sy * 370;
+    return `<g class="backdrop" transform="translate(${x} ${y}) rotate(${sx * sy > 0 ? 45 : -45})" opacity=".55">
+      <rect x="-46" y="-17" width="92" height="34" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".16" stroke-width="1"/>
+      <rect x="-38" y="-29" width="76" height="24" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".12" stroke-width="1"/>
+      <path d="M -30 -17 V 17 M -22 -17 V 17 M -14 -17 V 17 M -6 -17 V 17 M 2 -17 V 17 M 10 -17 V 17 M 18 -17 V 17 M 26 -17 V 17 M 34 -17 V 17" stroke="#7fa6ff" stroke-opacity=".08" stroke-width=".8"/>
+      <circle cx="34" cy="-24" r="2.2" fill="#ff5a4d" fill-opacity=".8"/>
+    </g>`;
+  }).join("")}
+  ${[
+    { x: CX, y: py(1158), horizontal: true },
+    { x: CX, y: py(-1158), horizontal: true },
+    { x: px(1158), y: CY, horizontal: false },
+    { x: px(-1158), y: CY, horizontal: false },
+  ].map((a) => {
+    const rw = a.horizontal ? len(512) : len(64);
+    const rh = a.horizontal ? len(64) : len(512);
+    return `<g class="hazard-apron"><rect x="${(a.x - rw / 2).toFixed(2)}" y="${(a.y - rh / 2).toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" rx="2" fill="url(#hazard)" fill-opacity=".26" stroke="#ffc857" stroke-opacity=".35" stroke-width=".8"/><rect x="${(a.x - rw / 2 - 2).toFixed(2)}" y="${(a.y - rh / 2 - 2).toFixed(2)}" width="${(rw + 4).toFixed(2)}" height="${(rh + 4).toFixed(2)}" rx="3" fill="none" stroke="#ffe4ae" stroke-opacity=".18" stroke-width=".7"/></g>`;
+  }).join("")}
+  ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<rect class="platform-corner" x="${(CX + sx * (platHalf + 8) - 7).toFixed(1)}" y="${(CY + sy * (platHalf + 8) - 7).toFixed(1)}" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".3" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/>`).join("")}
+  <polygon class="wall-line" points="${octagonAt(2420)}" fill="none" stroke="#ffc857" stroke-opacity=".2" stroke-width="1.3" stroke-dasharray="12 7"/>
+  <polygon points="${octagonAt(2380)}" fill="none" stroke="#ffc857" stroke-opacity=".08" stroke-width=".8"/>
+  <g class="cable-trench">
+    <polygon points="${octagonAt(2440)}" fill="none" stroke="#040810" stroke-opacity=".85" stroke-width="4.5"/>
+    <polygon points="${octagonAt(2440)}" fill="none" stroke="#7fa6ff" stroke-opacity=".16" stroke-width=".8"/>
+    ${Array.from({ length: 8 }, (_, k) => {
+      const deg = 22.5 + k * 45;
+      const p = pt(2440, deg);
+      return `<g transform="translate(${p.x} ${p.y}) rotate(${-(deg + 90)})"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g>`;
+    }).join("")}
+  </g>
+  ${Array.from({ length: 8 }, (_, k) => {
+    const deg = 22.5 + k * 45;
+    const p = pt(2320, deg);
+    return `<g class="drain" transform="translate(${p.x} ${p.y}) rotate(${-(deg + 90)})"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g>`;
+  }).join("")}
+  ${[0, 90, 180, 270].map((deg) => {
+    const p = pt(1750, deg);
+    return `<g class="manhole" transform="translate(${p.x} ${p.y})"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g>`;
+  }).join("")}
+  ${[
+    [-2150, 800, 24, 13, 25], [2150, 800, 23, 12, -20], [-2150, -800, 22, 12, 15], [2150, -800, 25, 13, -30],
+    [1500, 1500, 23, 12, 40], [-1500, 1500, 21, 11, -35], [1500, -1500, 24, 13, 30], [-1500, -1500, 22, 11, -25],
+    [0, 2300, 26, 12, 5], [0, -2300, 26, 12, -5],
+    [595, 2222, 22, 11, 20], [-2222, 595, 12, 22, 15], [-595, -2222, 22, 11, -20], [2222, -595, 12, 22, -15],
+    [700, 700, 18, 10, 35], [-700, 700, 17, 9, -30], [700, -700, 19, 10, 25], [-700, -700, 18, 9, -20],
+  ].map(([x, y, rx, ry, rot], i) => {
+    const k = 0.86 + seeded(i) * 0.28;
+    const prx = +(rx * k).toFixed(1);
+    const pry = +(ry * k).toFixed(1);
+    return `<g class="puddle" transform="translate(${px(x)} ${py(y)}) rotate(${rot})"><ellipse rx="${prx}" ry="${pry}" fill="url(#puddle)"/><ellipse cx="${(prx * 0.28).toFixed(1)}" cy="${(-pry * 0.22).toFixed(1)}" rx="${(prx * 0.55).toFixed(1)}" ry="${(pry * 0.42).toFixed(1)}" fill="#9fe8ff" fill-opacity=".07"/><path d="M ${(-prx * 0.55).toFixed(1)} ${(-pry * 0.35).toFixed(1)} Q 0 ${(-pry * 0.75).toFixed(1)} ${(prx * 0.5).toFixed(1)} ${(-pry * 0.3).toFixed(1)}" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g>`;
+  }).join("")}
+  ${[[40, 1450], [100, 1450], [180, 1450], [280, 1450], [320, 1450], [0, 1450]].map(([deg, r], i) => {
+    const p = pt(r, deg);
+    return `<g class="oil" transform="translate(${p.x} ${p.y}) rotate(${deg + 90})"><ellipse rx="${16 + (i % 3) * 3}" ry="${8 + (i % 2) * 2}" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g>`;
+  }).join("")}
+  ${[45, 135, 225, 315].map((deg) => `<g class="skid" fill="none" stroke-linecap="round"><path d="${arcPath(2290, deg - 7, deg + 7)}" stroke="#04070c" stroke-opacity=".55" stroke-width="2.4"/><path d="${arcPath(2258, deg - 6, deg + 6)}" stroke="#04070c" stroke-opacity=".45" stroke-width="2.2"/><path d="${arcPath(2290, deg - 7, deg + 7)}" stroke="#9fbdf2" stroke-opacity=".07" stroke-width=".8"/></g>`).join("")}
+  ${[45, 135, 225, 315].map((deg) => {
+    const p = pt(2180, deg);
+    return `<g class="flow-arrow" transform="translate(${p.x} ${p.y}) rotate(${90 - deg})"><path d="M -5 -5 L 3 0 L -5 5" fill="none" stroke="#ffc857" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }).join("")}
+</g>`;
+
+const platformDressing = `
+  <g class="dressing" pointer-events="none">
+    ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<g class="platform-grate" transform="translate(${(CX + sx * len(430)).toFixed(1)} ${(CY + sy * len(430)).toFixed(1)})"><rect x="-9" y="-5.5" width="18" height="11" rx="1.6" fill="#0a0f18" fill-opacity=".7" stroke="#ffc857" stroke-opacity=".28" stroke-width=".7"/><path d="M -6 -3 H 6 M -6 0 H 6 M -6 3 H 6" stroke="#ffd98a" stroke-opacity=".3" stroke-width=".7"/></g>`).join("")}
+    ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<rect class="platform-hazard" x="${(CX + sx * (platHalf - 11) - 7).toFixed(1)}" y="${(CY + sy * (platHalf - 11) - 7).toFixed(1)}" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".32" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/>`).join("")}
+  </g>`;
+
+const floodAngles = [0, 45, 90, 135, 180, 225, 270, 315];
+const floodDefs = [];
+const floodCones = [];
+floodAngles.forEach((deg, i) => {
+  const f = pt(2460, deg);
+  const dx = CX - f.x;
+  const dy = CY - f.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const ux = dx / d;
+  const uy = dy / d;
+  const nx = -uy;
+  const ny = ux;
+  const far = { x: f.x + ux * len(560), y: f.y + uy * len(560) };
+  const nearHalf = len(45);
+  const farHalf = len(210);
+  const p1 = { x: f.x + nx * nearHalf, y: f.y + ny * nearHalf };
+  const p2 = { x: f.x - nx * nearHalf, y: f.y - ny * nearHalf };
+  const p3 = { x: far.x - nx * farHalf, y: far.y - ny * farHalf };
+  const p4 = { x: far.x + nx * farHalf, y: far.y + ny * farHalf };
+  floodDefs.push(`<linearGradient id="flood${i}" gradientUnits="userSpaceOnUse" x1="${f.x.toFixed(1)}" y1="${f.y.toFixed(1)}" x2="${far.x.toFixed(1)}" y2="${far.y.toFixed(1)}"><stop offset="0" stop-color="#b8e4ff" stop-opacity=".28"/><stop offset=".45" stop-color="#5b9dff" stop-opacity=".09"/><stop offset="1" stop-color="#5b9dff" stop-opacity="0"/></linearGradient>`);
+  floodCones.push(`<g class="flood"><polygon points="${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p4.x.toFixed(1)},${p4.y.toFixed(1)} ${p3.x.toFixed(1)},${p3.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}" fill="url(#flood${i})"/><circle cx="${f.x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="11" fill="url(#lampGlow)"/><rect x="${(f.x - 5).toFixed(1)}" y="${(f.y - 2.6).toFixed(1)}" width="10" height="5.2" rx="2" fill="#dff8ff" stroke="#7fdcff" stroke-opacity=".8" stroke-width=".8" transform="rotate(${-(deg + 90)} ${f.x.toFixed(1)} ${f.y.toFixed(1)})"/></g>`);
+});
+const platformBeacons = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
+  const x = CX + sx * (platHalf - 14);
+  const y = CY + sy * (platHalf - 14);
+  return `<g class="beacon platform-beacon" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="13" fill="url(#warmGlow)"/><circle r="3.2" fill="#ffe4ae"/><circle r="6.2" fill="none" stroke="#ffc857" stroke-opacity=".5" stroke-width=".9"/></g>`;
+}).join("");
+const towerBeacons = towerRows.map((r) => `<g class="beacon tower-beacon" transform="translate(${px(r.x)} ${py(r.y)})"><circle r="15" fill="url(#redGlow)"/><circle r="3.4" fill="#ff8a7a"/><circle r="6.8" fill="none" stroke="#ff5a4d" stroke-opacity=".45" stroke-width=".9"/></g>`).join("");
+const lightDressing = `
+<g class="layer-dressing" pointer-events="none">
+  <ellipse cx="${px(-1700)}" cy="${py(1300)}" rx="150" ry="110" fill="#5b9dff" fill-opacity=".04" filter="url(#blur6)"/>
+  <ellipse cx="${px(1700)}" cy="${py(-1300)}" rx="150" ry="110" fill="#5b9dff" fill-opacity=".04" filter="url(#blur6)"/>
+  <circle cx="${CX}" cy="${CY}" r="190" fill="#ffb454" fill-opacity=".05" filter="url(#blur6)"/>
+  ${floodCones.join("")}
+  ${platformBeacons}
+  ${towerBeacons}
+</g>`;
+
+const deckAngles = [90, 210, 330];
+const deckStrips = deckAngles.map((deg) => {
+  const p = pt(2156, deg);
+  return `<g class="deck-strip" transform="translate(${p.x} ${p.y}) rotate(${-(deg + 90)})"><rect x="-46" y="-1.6" width="92" height="3.2" rx="1.6" fill="#39e58c" fill-opacity=".55" filter="url(#glow)"/><rect x="-46" y="-1.6" width="92" height="3.2" rx="1.6" fill="#b9ffd9" fill-opacity=".8"/></g>`;
+}).join("");
+const spawnArrows = deckAngles.map((deg) => {
+  const p = pt(1700, deg);
+  return `<g class="spawn-arrow" transform="translate(${p.x} ${p.y}) rotate(${180 - deg})"><path d="M -6 -6 L 3 0 L -6 6" fill="none" stroke="#39e58c" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}).join("");
+
 // ---------- legend data (counts come from the Verse table) ----------
 const legend = [
   ["#ff6a3d", "Walls", counts.Wall],
@@ -325,7 +511,7 @@ const legendSvg = legend.map(([color, name, n], i) => {
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-labelledby="mapTitle mapDesc">
 <title id="mapTitle">Shatter Yard top-down plan</title>
-<desc id="mapDesc">A 51 metre octagon arena. 40 shipping containers form a sealed wall ring, a 3 by 3 solid platform sits at the center with four ramps, three spawn decks sit 120 degrees apart, nine cover containers ring the platform, six edge covers sit near the wall, three oil-rig towers block the lanes, and six lane guides connect the two lower decks to the side ramps. 80 props in total, generated from the Placements table in rr_arena.verse.</desc>
+<desc id="mapDesc">A 51 metre octagon arena. 40 shipping containers form a sealed wall ring, a 3 by 3 solid platform sits at the center with four ramps, three spawn decks sit 120 degrees apart, nine cover containers ring the platform, six edge covers sit near the wall, three oil-rig towers block the lanes, and six lane guides connect the two lower decks to the side ramps. 80 props in total, generated from the Placements table in rr_arena.verse. A plan-only environment layer adds floodlights, hazard paint, drains, puddles, container wear and backdrop stacks; it is not part of the 80-prop table.</desc>
 <defs>
   <style>
     .sy-display { font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif; font-weight: 600; }
@@ -419,6 +605,32 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" wid
     <stop offset=".58" stop-color="#000" stop-opacity="0"/>
     <stop offset="1" stop-color="#000" stop-opacity=".46"/>
   </radialGradient>
+  <radialGradient id="puddle" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#1c4058" stop-opacity=".62"/>
+    <stop offset=".7" stop-color="#0c2233" stop-opacity=".4"/>
+    <stop offset="1" stop-color="#07111c" stop-opacity=".12"/>
+  </radialGradient>
+  <radialGradient id="oil" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#0a0806" stop-opacity=".72"/>
+    <stop offset=".7" stop-color="#0a0806" stop-opacity=".4"/>
+    <stop offset="1" stop-color="#0a0806" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#e6fbff" stop-opacity=".9"/>
+    <stop offset=".45" stop-color="#56c8ff" stop-opacity=".32"/>
+    <stop offset="1" stop-color="#56c8ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#fff0cc" stop-opacity=".85"/>
+    <stop offset=".45" stop-color="#ffb454" stop-opacity=".3"/>
+    <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffd0c8" stop-opacity=".9"/>
+    <stop offset=".45" stop-color="#ff5a4d" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#ff5a4d" stop-opacity="0"/>
+  </radialGradient>
+  ${floodDefs.join("")}
   <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
     <feGaussianBlur stdDeviation="4" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -468,13 +680,21 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" wid
 </g>
 <polygon points="${octagon}" fill="none" stroke="#ffb693" stroke-opacity=".1" stroke-width="7" filter="url(#glow)" pointer-events="none"/>
 
+<!-- environment dressing: floor paint, drains, puddles, backdrop stacks -->
+${floorDressing}
+
+<!-- 6 lane guide plates (flush with the floor, under cover) -->
+<g class="layer-lanes">${laneGuideRows.map(laneGuide).join("")}</g>
+
 <!-- 40 wall containers -->
 <g class="layer-walls">${wallRows.map(wall).join("")}</g>
 
 <!-- 9 platform plates + high-ground dressing -->
 <g class="layer-platform">
   <circle cx="${CX}" cy="${CY}" r="${len(1260)}" fill="url(#platformHalo)" pointer-events="none"/>
+  <rect x="${(CX - platHalf - 6).toFixed(1)}" y="${(CY - platHalf - 6).toFixed(1)}" width="${(platHalf * 2 + 12).toFixed(1)}" height="${(platHalf * 2 + 12).toFixed(1)}" rx="14" fill="#000" fill-opacity=".28" filter="url(#blur6)" pointer-events="none"/>
 ${platRows.map((r) => floorPlate(r, "platform")).join("")}
+${platformDressing}
   <g pointer-events="none">
     <rect x="${CX - platHalf}" y="${CY - platHalf}" width="${platHalf * 2}" height="${platHalf * 2}" rx="10" fill="none" stroke="#ffc857" stroke-opacity=".62" stroke-width="1.6"/>
     <rect x="${CX - platHalf + 4}" y="${CY - platHalf + 4}" width="${platHalf * 2 - 8}" height="${platHalf * 2 - 8}" rx="7" fill="none" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".8" stroke-dasharray="2 5"/>
@@ -503,21 +723,24 @@ ${rampRows.map(ramp).join("")}
 </g>
 
 <!-- 9 cover containers, 6 edge covers -->
-<g class="layer-cover">${coverRows.map((r) => cover(r, false)).join("")}</g>
-<g class="layer-edge">${edgeRows.map((r) => cover(r, true)).join("")}</g>
+<g class="layer-cover">${coverRows.map((r, i) => cover(r, false, i)).join("")}</g>
+<g class="layer-edge">${edgeRows.map((r, i) => cover(r, true, i)).join("")}</g>
 
 <!-- 3 oil-rig towers -->
 <g class="layer-towers">${towerRows.map(towerSvg).join("")}</g>
 
-<!-- 6 lane guides + route glow -->
-<g class="layer-lanes">${lanePaths}
-${laneGuideRows.map(laneGuide).join("")}
-</g>
+<!-- environment dressing: floodlights, beacons, haze -->
+${lightDressing}
+
+<!-- plan-only lane route overlay -->
+<g class="layer-route" pointer-events="none">${lanePaths}</g>
 
 <!-- 3 spawn decks + 6 pads -->
 <g class="layer-spawns">
 ${deckRows.map((r) => floorPlate(r, "deck")).join("")}
+${spawnArrows}
 ${pads.map(padSvg).join("")}
+${deckStrips}
 ${deckPill(CX, py(1900) - len(256) - 27, "DECK 90° · 2 PADS")}
 ${deckPill(px(-1645) + 20, py(-950) + 72, "DECK 210° · 2 PADS")}
 ${deckPill(px(1645) - 20, py(-950) + 72, "DECK 330° · 2 PADS")}
@@ -548,6 +771,7 @@ ${deckPill(px(1645) - 20, py(-950) + 72, "DECK 330° · 2 PADS")}
   <g transform="translate(1134 45)" text-anchor="end">
     <text x="0" y="0" class="sy-mono" font-size="10.5" letter-spacing="2" fill="#93a9cc" fill-opacity=".85">RR PLAN · BUILD 1.1</text>
     <text x="0" y="17" class="sy-mono" font-size="9.8" letter-spacing="1.4" fill="#7f93b3" fill-opacity=".85">GENERATED FROM rr_arena.verse</text>
+    <text x="0" y="31" class="sy-mono" font-size="8.8" letter-spacing="1.2" fill="#7f93b3" fill-opacity=".8">DRESSING LAYER · PLAN-ONLY ART</text>
   </g>
 
   <g transform="translate(58 1148)">

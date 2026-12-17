@@ -57,6 +57,12 @@ const mapChecks = (label, map) => {
   const legendCount = (name) => (map.match(new RegExp(`>${name}</text>\\s*<text[^>]*>([0-9]+)</text>`)) || [])[1];
   const legendExpected = { Walls: 40, Platform: 9, Ramps: 4, Cover: 9, Edge: 6, Lanes: 6, Towers: 3, Spawns: 9 };
   ok(`${label} legend counts match the table`, Object.entries(legendExpected).every(([n, v]) => legendCount(n) === String(v)));
+  const dressingCount = (cls) => (map.match(new RegExp(`class="${cls}"`, "g")) || []).length;
+  ok(`${label} has the dressing layer`, (map.match(/class="layer-dressing"/g) || []).length === 2 && map.includes("DRESSING LAYER · PLAN-ONLY ART"));
+  ok(`${label} has the floor dressing`, dressingCount("flood") === 8 && dressingCount("drain") === 8 && dressingCount("manhole") === 4 && dressingCount("puddle") === 18 && dressingCount("skid") === 4 && dressingCount("backdrop") === 4);
+  ok(`${label} has the container dressing`, (map.match(/wall-id/g) || []).length === 40 && (map.match(/cover-id/g) || []).length === 15 && dressingCount("door") === 55);
+  ok(`${label} has the beacons and deck strips`, (map.match(/platform-beacon/g) || []).length === 4 && (map.match(/tower-beacon/g) || []).length === 3 && dressingCount("deck-strip") === 3);
+  ok(`${label} has the lane route overlay`, dressingCount("layer-route") === 1);
 };
 mapChecks("site map", read("site/public/arena-map.svg"));
 mapChecks("repo map", readIf("assets/map_course.svg"));
@@ -132,6 +138,7 @@ ok(
 // 8. New docs, publish pack and smoke test
 const files = [
   "docs/ARENA_ALIGNMENT.md",
+  "docs/ENVIRONMENT_ART.md",
   "docs/PUBLISH_PACK.md",
   "docs/PLAYTEST.md",
   "docs/ONBOARDING.md",
@@ -150,6 +157,9 @@ const publish = readIf("docs/PUBLISH_PACK.md");
 ok("publish pack names Epic", /epic/i.test(publish));
 const alignment = readIf("docs/ARENA_ALIGNMENT.md");
 ok("alignment doc names the lane guides", /lane guide/i.test(alignment) || alignment.includes("LaneGuide"));
+const envArt = readIf("docs/ENVIRONMENT_ART.md");
+ok("environment art doc has the zones and UEFN plan", /Center platform/.test(envArt) && /UEFN build plan/.test(envArt) && /plan-only/i.test(envArt));
+ok("README links the environment art doc", readme.includes("docs/ENVIRONMENT_ART.md"));
 const thumb = readIf("publish/thumbnail.svg");
 ok("thumbnail is an SVG", thumb.includes("<svg"));
 
@@ -162,6 +172,8 @@ ok(
 // 9. Site content for the new state
 ok("site says 80 props", /\b80\b/.test(html) && /props/i.test(html));
 ok("site has the lane layer chip", html.includes('data-layer="lanes"'));
+ok("site has the dressing layer chip", html.includes('data-layer="dressing"'));
+ok("site has the environment pass strip", html.includes("ENVIRONMENT PASS") && html.includes("env-strip"));
 ok("site names HOT ZONE", html.includes("HOT ZONE"));
 ok("site names Solo Lab", /solo lab/i.test(html));
 ok("site says compile pending", /compile pending/i.test(html));

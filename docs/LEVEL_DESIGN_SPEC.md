@@ -2,7 +2,7 @@
 
 Shatter Yard is the arena for **Reload Rumble**, a 3-player free-for-all in UEFN. This spec is the design contract for the repo 1.1 map `ReloadRumble_Built`. It quotes the live project, the Verse source and the task board. The placement table in `Verse/ReloadRumble/rr_arena.verse` is the single source of truth for the 80 props.
 
-> **Repo 1.1 + Waves 7-9 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design, the Wave 7 HUD callouts, the Wave 8 match-flow fixes and the Wave 9 level look; the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-10 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design, the Wave 7 HUD callouts, the Wave 8 match-flow fixes, the Wave 9 level look and the Wave 10 environment art pass; the new code is not compiled or live yet. The 3-player match is still pending.
 
 Live project: `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`. Content root `fd151410-25c8-423e-8388-58c1fba598bf`. Map `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built`. Template: UEFN FirstIsland.
 
@@ -184,6 +184,8 @@ All eight `Build*` switches are true: `BuildWalls`, `BuildCenter`, `BuildRamps`,
 Art direction: the yard is a hard, industrial yard at night, lit by cool cyan spill and a warm key light on the high ground. The shipping container is the wall, the low cover and the edge cover; it reads as a solid copper-red block and gives the ring a single material. The barn roof metal floor is a solid red tile plate, so the platform and decks are visibly walkable. The lane guides reuse that plate, so in play the path reads as the same red metal as the decks and platform. The oil rig tower is the tall violet-grey sightline blocker. The floor grid uses the same family of Fortnite floor tiles, so the yard reads as one built place rather than props on a blank plane.
 
 Plan palette: copper wall ring, amber high ground, steel-blue cover, muted edge cover, violet towers, green spawn decks and teal plan lanes. Keep the sky and fog cool and the platform the only warm amber mass, so the eye goes to the high ground first. The generated top-down plan in [assets/map_course.svg](../assets/map_course.svg) uses this palette. It adds a teal route overlay to the lane guides so the path reads against the dark floor; the plates themselves are still the red floor asset in play.
+
+Environment pass: the Wave 10 dressing layer adds 8 cool wall floodlights, 4 warm platform beacons, 3 red tower beacons, 3 green deck strips, hazard aprons at the ramp mouths, a wall safety line, a cable trench with junction boxes, 8 drain grates, 4 manholes, 18 puddles, 6 oil stains, 4 tire skid pairs, painted flow and spawn arrows, container door ends, lock rods, vents, rust streaks, stencil IDs, tower guy wires and faint backdrop container stacks. The lane plates now sit under the cover containers, with the teal route overlay on top. This dressing is plan-only art: it adds no props and does not change the 80-row table. The full zone, lighting, decal and UEFN build plan is in [docs/ENVIRONMENT_ART.md](ENVIRONMENT_ART.md).
 
 Prop notes:
 
@@ -419,16 +421,18 @@ Match checks (not yet run with 3 live players):
 9. **Prop budget.** The 80 runtime props plus the 169 floor tiles are small for UEFN, but the floor grid is static level geometry. If the island budget changes, check the prop count before adding more.
 10. **Device placement.** The logic devices are at Z = -500 under the floor. Do not move them into the play space. The spawn pads are the only devices at play height.
 11. **Game-feel is HUD-only.** The 1.1 and Wave 7 passes add the low-health text, leader banner, event 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-12. **Repo 1.1 and Wave 7 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, recap/rematch, career, onboarding and the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts are in the repo but not compiled or live. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
+12. **Repo 1.1 and Waves 7-8 are compile pending.** The last live build was 74/74. The 80-prop table, lane guides, HOT ZONE, Solo Lab, recap/rematch, career, onboarding, the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts and the Wave 8 match-flow fixes are in the repo but not compiled or live. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
 13. **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. AI guard or dummy targets need a live Guard Spawner and are a next step.
 14. **Career stats are session-only.** Wins, kills and best streak reset when the island session ends.
 15. **Rematch is same-session.** It resets scores and the timer; it does not reload the island.
 16. **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
+17. **Environment dressing is plan-only.** The Wave 10 layer (floodlights, hazard paint, drains, puddles, container wear, backdrop stacks) is in the generated plan and the site. The 3D UEFN dressing waits for the editor; see [docs/ENVIRONMENT_ART.md](ENVIRONMENT_ART.md). It adds no props and does not change the 80-prop table.
 
 ## 12. Handoff links
 
 - [README](../README.md) - the project overview and quick start.
 - [docs/MAP_COURSE.md](MAP_COURSE.md) - the course walkthrough, placement table and builder fields.
+- [docs/ENVIRONMENT_ART.md](ENVIRONMENT_ART.md) - the environment art pass, zones, lighting and UEFN build plan.
 - [docs/BUILD_IN_UEFN.md](BUILD_IN_UEFN.md) - the build, device and playtest steps.
 - [HANDOFF.md](../HANDOFF.md) - the current state, commands, safety rules and card status for the next agent.
 - [assets/map_course.svg](../assets/map_course.svg) - the top-down plan of Shatter Yard.
