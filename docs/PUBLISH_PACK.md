@@ -2,7 +2,7 @@
 
 The pack for the Epic Creator Portal. The repo is **1.1.0**; the last live build is **1.0.0** (74/74 props, solo session). The 1.1 code is **not compiled** and the 3-player match is **not run**. Do not publish until the gate below passes.
 
-- Site: <https://reloadrumble-ky4zxb.freebuff.site>
+- Site: <https://reloadrumble.freebuff.site> (the legacy https://reloadrumble-ky4zxb.freebuff.site URL redirects here)
 - GitHub: <https://github.com/Bindles/ReloadRumble>
 - Island copy: [../publish/island-copy.md](../publish/island-copy.md)
 - Thumbnail: [../publish/thumbnail.png](../publish/thumbnail.png) (1920x1080 export) · [../publish/thumbnail.svg](../publish/thumbnail.svg) (source)
@@ -25,7 +25,7 @@ The pack for the Epic Creator Portal. The repo is **1.1.0**; the last live build
 | Target publish | 1.1.0 |
 | New arena total | 80 props: 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide |
 | New gameplay | HOT ZONE, Solo Lab, low-health cue, recap, rematch, session career, onboarding, leader and 5-second cues, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE callouts |
-| Wave 7 repo pass | Rumble Run simulated arcade demo in the site source (not deployed), HUD callouts, `publish/thumbnail.png`, refreshed docs, publish copy and checks |
+| Wave 7 repo pass | Rumble Run simulated arcade demo on the live site (deployed 2026-12-17), HUD callouts, `publish/thumbnail.png`, refreshed docs, publish copy and checks |
 | Compile | Pending. The UEFN MCP is offline; retried 2026-12-16 and checked again 2026-12-17 with no connection. |
 | 3-player test | Pending. No second client in the workspace. |
 
@@ -109,8 +109,8 @@ Check the current portal labels and limits; the form changes. The order below is
 - [ ] Replace `compile pending` and `3-player test pending` with the verified result.
 - [x] Commit the 1.1 tree to <https://github.com/Bindles/ReloadRumble>.
 - [x] Deploy the 2026-12-16 1.1 site preview and check it: <https://reloadrumble-ky4zxb-preview.freebuff.site>.
-- [x] Deploy the 2026-12-16 1.1 site to production and check it: <https://reloadrumble-ky4zxb.freebuff.site> (1.1 content, compile pending labels).
-- [ ] Deploy the Wave 7-10 site source (Rumble Run, illustrated plan, map frame, environment layer) after approval. Production and preview currently show the 2026-12-16 1.1 page; the updated site source is not deployed yet.
+- [x] Deploy the 2026-12-16 1.1 site to production and check it: <https://reloadrumble-ky4zxb.freebuff.site> (1.1 content, compile pending labels; this legacy URL now redirects to https://reloadrumble.freebuff.site).
+- [x] Deploy the 2026-12-17 site (Wave 7-10, performance and fun passes: Rumble Run, illustrated plan, map frame, environment layer, sound and effects) to preview and production: <https://reloadrumble-ky4zxb-preview.freebuff.site> and <https://reloadrumble.freebuff.site> (compile pending labels kept).
 
 ## Do not publish until
 
@@ -131,7 +131,7 @@ Check the current portal labels and limits; the form changes. The order below is
 - **Career is session-only.** No backend, no persistent leaderboard.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. Add a Guard Spawner manually for targets.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-- **Rumble Run, the Wave 9 plan art and the Wave 10 environment layer are in the site source and not deployed.** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. Production and preview show the 2026-12-16 1.1 page.
+- **Rumble Run, the Wave 9 plan art and the Wave 10 environment layer are on the live site (deployed 2026-12-17).** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. The site still shows the compile-pending labels.
 - **Lane guides are new.** They need the 1.1 compile and a live walk check.
 - **The thumbnail is concept art.** It is not a gameplay capture.
 - **The island code is a placeholder.** Epic assigns the real code.

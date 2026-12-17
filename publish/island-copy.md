@@ -2,7 +2,7 @@
 
 Copy for the Epic Creator Portal. Version **1.1.0-repo**. The last live build is **1.0.0** (74/74 props, solo session). The 1.1 code is **not compiled** and the 3-player match is **not run**; do not publish until [docs/PLAYTEST.md](../docs/PLAYTEST.md) passes.
 
-- Site: <https://reloadrumble-ky4zxb.freebuff.site>
+- Site: <https://reloadrumble.freebuff.site>
 - GitHub: <https://github.com/Bindles/ReloadRumble>
 - Publish checklist: [docs/PUBLISH_PACK.md](../docs/PUBLISH_PACK.md)
 - Thumbnail: [publish/thumbnail.svg](thumbnail.svg) · [publish/thumbnail.png](thumbnail.png) (1920x1080 export)

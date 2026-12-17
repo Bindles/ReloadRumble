@@ -5,7 +5,7 @@ What a new player needs in the first 30 seconds, and what the HUD must do for pl
 - Playtest: [PLAYTEST.md](PLAYTEST.md)
 - Publish pack: [PUBLISH_PACK.md](PUBLISH_PACK.md)
 - Map course: [MAP_COURSE.md](MAP_COURSE.md)
-- Site: <https://reloadrumble-ky4zxb.freebuff.site>
+- Site: <https://reloadrumble.freebuff.site>
 - GitHub: <https://github.com/Bindles/ReloadRumble>
 
 ## The three rules

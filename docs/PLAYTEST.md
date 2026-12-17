@@ -8,7 +8,7 @@ The gate to publish. The boot log, HUD, events, clock, draw and ramp checks pass
 - Map course: [MAP_COURSE.md](MAP_COURSE.md)
 - Task board: [../TASKS.md](../TASKS.md)
 - Handoff: [../HANDOFF.md](../HANDOFF.md)
-- Site: <https://reloadrumble-ky4zxb.freebuff.site>
+- Site: <https://reloadrumble.freebuff.site>
 
 ## Status
 

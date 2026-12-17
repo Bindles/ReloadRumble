@@ -133,12 +133,18 @@ describe("site source", () => {
     expect(total).toBeLessThanOrEqual(320_000);
   });
 
-  test("deploy manifest is valid", () => {
+  test("deploy manifest and live metadata are valid", () => {
     const manifest = JSON.parse(read("site/manifest.json"));
     expect(manifest.entrypoint).toBe("worker.js");
     expect(manifest.assetsDirectory).toBe("public");
     expect(manifest.modules?.[0]?.type).toBe("esm");
     expect(existsSync(join(root, "site", manifest.entrypoint))).toBe(true);
+    const site = JSON.parse(read("site/site.json"));
+    expect(site.productionUrl).toBe("https://reloadrumble.freebuff.site");
+    expect(html).toContain(`<meta property="og:url" content="${site.productionUrl}">`);
+    expect(html).toContain(`<meta property="og:image" content="${site.productionUrl}/media/hero.jpg">`);
+    expect(html).toContain(`<meta name="twitter:image" content="${site.productionUrl}/media/hero.jpg">`);
+    expect(html).not.toContain("https://reloadrumble-ky4zxb.freebuff.site");
   });
 });
 

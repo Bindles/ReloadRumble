@@ -2,11 +2,11 @@
 
 **A 3-player free-for-all for UEFN. Every kill reloads you.**
 
-[Live site](https://reloadrumble-ky4zxb.freebuff.site) · [Shatter Yard plan](assets/map_course.svg) · [Design spec](docs/LEVEL_DESIGN_SPEC.md) · [Handoff](HANDOFF.md)
+[Live site](https://reloadrumble.freebuff.site) · [Shatter Yard plan](assets/map_course.svg) · [Design spec](docs/LEVEL_DESIGN_SPEC.md) · [Handoff](HANDOFF.md)
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). A repo-only performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching and conservative five-minute static caching; a fun pass adds Rumble Run sound, a sound toggle, hit effects and an `F` or tap-the-yard fire control. The suite has 36 Bun tests; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). A repo-only performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching and conservative five-minute static caching; a fun pass adds Rumble Run sound, a sound toggle, hit effects and an `F` or tap-the-yard fire control. The suite has 36 Bun tests; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The 2026-12-17 site (Wave 7-10, performance and fun passes) is deployed to preview and production at https://reloadrumble.freebuff.site with the compile-pending labels. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new game code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 
@@ -15,7 +15,7 @@ Shatter Yard is a 51-metre octagon that builds itself at match start from one 80
 - **Every kill is a reset.** Full health, full shield and a fresh copy of your current-tier weapon. No healing items, no loot, no downtime.
 - **The ladder is the story.** A new gun every three eliminations: pistol, SMG, tactical shotgun, assault rifle, pump. At 12 kills you are one tier from the top.
 - **Hot streaks get loud.** At 3 kills in a row the banner says `ON FIRE`; at 5 it says `UNSTOPPABLE`; at 8 it says `ON A RAMPAGE`. End a player's 3+ kill streak and the kill banner starts with `SHUTDOWN` (revenge, first blood and match point keep precedence).
-- **Try the loop in your browser.** The site source includes **Rumble Run**, a simulated arcade demo of the reload loop: 45 seconds, two rivals, compressed Yard Events and a rematch. It is not gameplay footage and is not deployed yet.
+- **Try the loop in your browser.** The live site includes **Rumble Run**, a simulated arcade demo of the reload loop: 45 seconds, two rivals, compressed Yard Events and a rematch. It is not gameplay footage. Open the live site and scroll to the Rumble Run section to play.
 - **The yard changes the rules.** Golden Gun gives everyone the top gun for 20 seconds. Double Reload makes every kill count twice for 30 seconds. HOT ZONE makes platform kills count twice for 25 seconds.
 - **Three equal lanes, with a path.** Three decks at 1900 cm, exactly 120° apart. A raised center platform with four ramps. Six lane-guide plates paint a red path from the two off-axis decks to the nearest ramp, and a `RAMP AHEAD` banner points to it. Cover on a ring, edge cover near the wall, and three towers that break the sightlines.
 - **The match has a second act.** A per-player recap shows the score, best streak, revenges and max tier. With `RematchEnabled`, the same session resets and starts again after 8 seconds.
@@ -100,12 +100,12 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
 | New features | HOT ZONE, Solo Lab, low-health cue, recap/rematch, session career, onboarding, lane guides |
-| Wave 7 fun pass | Rumble Run arcade demo in the site source (not deployed), `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` HUD callouts, `publish/thumbnail.png` export |
+| Wave 7 fun pass | Rumble Run arcade demo on the live site (deployed 2026-12-17), `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` HUD callouts, `publish/thumbnail.png` export |
 | Wave 8 match flow | Late-join reset, generation-guarded event cleanup, guarded streak and leader banners (Verse, compile pending) |
-| Wave 9 level look | Illustrated plan SVG, site map frame, palette art notes (site source, not deployed) |
-| Wave 10 environment | Plan-only dressing layer (floodlights, hazard paint, drains, puddles, container wear, backdrop), site environment strip, UEFN environment art spec (site source, not deployed) |
+| Wave 9 level look | Illustrated plan SVG, site map frame, palette art notes (deployed 2026-12-17) |
+| Wave 10 environment | Plan-only dressing layer (floodlights, hazard paint, drains, puddles, container wear, backdrop), site environment strip, UEFN environment art spec (deployed 2026-12-17) |
 | Performance and tests | Lazy map load, 7 SVG symbol groups (173 `<use>`), animation-frame event batching, cached Rumble Run rows, a testable Rumble Run engine, 36 Bun tests including headless Chromium ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)) |
-| Fun pass | Arcade sound toggle, synthesized kill, reload and event sounds, hit pop-ups, sparks, screen shake, win confetti, event themes, yard feed and `F` or tap-the-yard fire controls in `site/public/rumble-fx.js` (site source, not deployed) |
+| Fun pass | Arcade sound toggle, synthesized kill, reload and event sounds, hit pop-ups, sparks, screen shake, win confetti, event themes, yard feed and `F` or tap-the-yard fire controls in `site/public/rumble-fx.js` (deployed 2026-12-17) |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16, checked again 2026-12-17 with no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -148,7 +148,7 @@ The live project is already built and wired. The repo 1.1 + Waves 7-8 code is co
 3. Click **Launch Session**. The yard builds around you.
 4. Playtest with 3 players using [docs/PLAYTEST.md](docs/PLAYTEST.md), then publish with [docs/PUBLISH_PACK.md](docs/PUBLISH_PACK.md). The older checklist in [docs/ARENA_AND_PUBLISH.md](docs/ARENA_AND_PUBLISH.md) is the fallback.
 
-To try the site locally, run `bun site/tools/serve.mjs` and open <http://127.0.0.1:4173/#play>. The Rumble Run demo is simulated, not gameplay footage; production still shows the 2026-12-16 1.1 page.
+To try the site locally, run `bun site/tools/serve.mjs` and open <http://127.0.0.1:4173/#play>. The Rumble Run demo is simulated, not gameplay footage; production and preview serve the 2026-12-17 site.
 
 To rebuild the map by hand instead, follow the fallback steps in [docs/BUILD_IN_UEFN.md](docs/BUILD_IN_UEFN.md).
 
@@ -227,7 +227,7 @@ Keep the tier values below `EliminationsToWin`. The 1.1 fields are in the repo; 
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier; a lone tester can start immediately. AI guard or dummy targets need a live Guard Spawner and are a next step.
 - **Career stats are session-only.** Wins, kills and best streak reset when the island session ends. There is no persistence.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-- **Rumble Run, the Wave 9 plan art and the Wave 10 environment layer are in the site source and not deployed.** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. Production shows the 2026-12-16 1.1 page. They do not change the compile-pending status.
+- **Rumble Run, the Wave 9 plan art and the Wave 10 environment layer are on the live site (deployed 2026-12-17).** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. They do not change the compile-pending status.
 - **Rematch is same-session.** It resets scores and the timer; it does not reload the island. With `RematchEnabled = false`, the recap shows, holds for 3.5 seconds, then the End Game device fires 3.5 seconds later (about 8.5 seconds after the win banner with the default settings).
 - **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 - **UEFN 44.00 validation warning.** The `@editable` warning is a known editor bug. The live session proves the values apply.
@@ -255,11 +255,11 @@ All ten follow-ups have repo work or a ready checklist. The UEFN compile, the 3-
 | 9 | One-command smoke test and generated map | `tools/smoke.js` and both maps; dry-run available |
 | 10 | Onboarding and accessibility | [docs/ONBOARDING.md](docs/ONBOARDING.md) and the match-start banner; compile pending |
 
-The full list is on the [1.1 site roadmap](https://reloadrumble-ky4zxb.freebuff.site/#roadmap).
+The full list is on the [1.1 site roadmap](https://reloadrumble.freebuff.site/#roadmap).
 
 ## Wave 7 fun and polish
 
-The 2026-12-17 repo pass adds the Rumble Run site demo, the `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` HUD callouts, the 1920x1080 `publish/thumbnail.png` export, refreshed docs, publish copy and checks. It also fixes the `REVENGE` check so the banner shows when you eliminate the player who last eliminated you. The compile, 3-player match and Epic publish are still pending. Production shows the 2026-12-16 1.1 page; the updated site source is not deployed yet.
+The 2026-12-17 repo pass adds the Rumble Run site demo, the `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` HUD callouts, the 1920x1080 `publish/thumbnail.png` export, refreshed docs, publish copy and checks. It also fixes the `REVENGE` check so the banner shows when you eliminate the player who last eliminated you. The compile, 3-player match and Epic publish are still pending. The updated site is deployed to preview and production (2026-12-17).
 
 ## 1.0 readiness
 
@@ -267,19 +267,19 @@ The 2026-12-17 follow-up fixes late-join and returning-player state, generation-
 
 ## Level look pass
 
-The 2026-12-17 level look pass rebuilds the generated top-down plan as a lit, poster-style design view: ribbed copper container walls, an amber high platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover, violet lattice towers, green spawn decks and pads, glowing teal lane routes, and a compass, scale bar, title block and eight-part legend. The site map card gets a richer frame and a wider map column, and the art notes record the palette. The lane chip and plan show a teal route overlay; in play the lane plates still use the red floor metal. No rules, tunables, devices or props changed (18 tunables, 80 props). The map is a design view, not gameplay footage. The UEFN MCP is still offline, so compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
+The 2026-12-17 level look pass rebuilds the generated top-down plan as a lit, poster-style design view: ribbed copper container walls, an amber high platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover, violet lattice towers, green spawn decks and pads, glowing teal lane routes, and a compass, scale bar, title block and eight-part legend. The site map card gets a richer frame and a wider map column, and the art notes record the palette. The lane chip and plan show a teal route overlay; in play the lane plates still use the red floor metal. No rules, tunables, devices or props changed (18 tunables, 80 props). The map is a design view, not gameplay footage. The site is deployed (2026-12-17). The UEFN MCP is still offline, so compile, live smoke, 3-player match and Epic publish remain pending.
 
 ## Environment pass
 
-The 2026-12-17 environment pass adds a plan-only dressing layer to the generated plan: 8 cool wall floodlights, 4 warm platform beacons, 3 red tower beacons, 3 green deck strips, hazard aprons at the ramp mouths, a wall safety line, a cable trench with junction boxes, 8 drain grates, 4 manholes, 18 puddles, 6 oil stains, 4 tire skid pairs, painted flow and spawn arrows, container door ends, lock rods, vents, rust streaks, stencil IDs, tower guy wires and faint backdrop container stacks. The site adds a Dressing layer chip and an Environment Pass strip. The new [docs/ENVIRONMENT_ART.md](docs/ENVIRONMENT_ART.md) records the zones, lighting, decals, container wear and the UEFN build steps for when the editor is back. The lane plates now sit under the cover containers, with the teal route overlay on top. The east and west ramp labels sit clear of the cover containers, the plan footer has a dressing key, and the map card notes that dressing is plan-only art. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP is still offline, so compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
+The 2026-12-17 environment pass adds a plan-only dressing layer to the generated plan: 8 cool wall floodlights, 4 warm platform beacons, 3 red tower beacons, 3 green deck strips, hazard aprons at the ramp mouths, a wall safety line, a cable trench with junction boxes, 8 drain grates, 4 manholes, 18 puddles, 6 oil stains, 4 tire skid pairs, painted flow and spawn arrows, container door ends, lock rods, vents, rust streaks, stencil IDs, tower guy wires and faint backdrop container stacks. The site adds a Dressing layer chip and an Environment Pass strip. The new [docs/ENVIRONMENT_ART.md](docs/ENVIRONMENT_ART.md) records the zones, lighting, decals, container wear and the UEFN build steps for when the editor is back. The lane plates now sit under the cover containers, with the teal route overlay on top. The east and west ramp labels sit clear of the cover containers, the plan footer has a dressing key, and the map card notes that dressing is plan-only art. No rules, tunables, devices or props changed (18 tunables, 80 props). The site is deployed (2026-12-17). The UEFN MCP is still offline, so compile, live smoke, 3-player match and Epic publish remain pending.
 
 ## Website
 
-Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 2026-12-16 1.1 site (80 props, HOT ZONE, Solo Lab, compile pending). At the last check (2026-12-16) the preview at **https://reloadrumble-ky4zxb-preview.freebuff.site** held the same 1.1 page. The **Wave 7** site source adds **Rumble Run**, an interactive simulated arcade demo of the reload loop, **Wave 9** adds the illustrated plan and map frame, and **Wave 10** adds the environment dressing layer and environment strip; all are in the repo and not deployed yet. The site is static, with a generated top-down map, a tier explorer, a simulated HUD, the Rumble Run demo, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
+Production **https://reloadrumble.freebuff.site** (the legacy URL https://reloadrumble-ky4zxb.freebuff.site redirects here) and preview **https://reloadrumble-ky4zxb-preview.freebuff.site** serve the 2026-12-17 site (deployed 2026-12-17): **Rumble Run**, the illustrated plan and map frame, the environment dressing layer and strip, and the performance and fun passes. Both show `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`; the last live game build is still 74/74. The site is static, with a generated top-down map, a tier explorer, a simulated HUD, the Rumble Run demo, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
 
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
-- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-16 1.1 site is in production and preview; the Wave 7-10 site source is not deployed yet. The game build is still compile pending.
+- Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-17 site is in production and preview; the game build is still compile pending.
 - Performance and tests: `bun test` runs 36 tests (including Rumble Run engine rules and a headless Chromium check when a browser is available); `bun tools/smoke.js --dry-run` runs them with the consistency check. The map is lazy-loaded near the viewport; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 - Arcade demo: open the Rumble Run section and press **Eliminate**, press **F**, or tap the yard to play. Use **SOUND ON/OFF** in the demo bar to mute the synthesized sounds; muting also stops sound that is already queued. The arcade layer lives in `site/public/rumble-fx.js` and respects reduced-motion settings.
 

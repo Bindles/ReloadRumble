@@ -2,15 +2,15 @@
 
 The public site for ReloadRumble and Shatter Yard. It is a static site: hand-written HTML, CSS and JavaScript, self-hosted fonts, one generated SVG map, and a small Cloudflare Worker that serves the assets.
 
-Production (2026-12-16 1.1 site; last live game build 74 props): https://reloadrumble-ky4zxb.freebuff.site
-Preview (2026-12-16 1.1 site check): https://reloadrumble-ky4zxb-preview.freebuff.site
+Production (2026-12-17 site; last live game build 74 props): https://reloadrumble.freebuff.site (the legacy https://reloadrumble-ky4zxb.freebuff.site URL redirects here)
+Preview (2026-12-17 site check): https://reloadrumble-ky4zxb-preview.freebuff.site
 Source: https://github.com/Bindles/ReloadRumble
 
 ## Status
 
 - Repo 1.1 + Waves 7-10: 80 arena props, eight part types, six lane guides, HOT ZONE, Solo Lab, recap/rematch, session career stats and onboarding. Wave 7 adds the Rumble Run arcade demo to the page and the Verse has SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE HUD callouts. Wave 8 hardens the match flow, Wave 9 rebuilds the generated plan as a lit, poster-style design view and frames the site map card, and Wave 10 adds the plan-only environment dressing layer, the Dressing chip and the Environment Pass strip.
 - Last live build: 74/74 props, solo session. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17), so the new Verse is not compiled and the 3-player match is still pending.
-- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7-10 site source adds **Rumble Run**, the illustrated plan, the map frame and the environment dressing layer and strip; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page. The 2026-12-17 performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching, conservative five-minute static caching and a 36-test Bun suite; a fun pass adds synthesized sound, a sound toggle, hit effects and `F` or tap-the-yard fire controls for Rumble Run. See [docs/PERFORMANCE.md](../docs/PERFORMANCE.md).
+- The 2026-12-17 site is deployed to preview and production. It includes Wave 7-10 (**Rumble Run**, the illustrated plan, the map frame and the environment dressing layer and strip), the performance and test pass (lazy map loading, SVG symbols, animation-frame event batching, conservative five-minute static caching, a 36-test Bun suite) and the fun pass (synthesized sound, a sound toggle, hit effects and `F` or tap-the-yard fire controls for Rumble Run). Both environments say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`; the last live game build is still 74/74. Do not change those labels until the live checks pass. See [docs/PERFORMANCE.md](../docs/PERFORMANCE.md).
 - The repo pill reads `REPO CHECKS PASS` when `bun site/tools/check.mjs` passes.
 
 ## What is here
@@ -48,6 +48,8 @@ bun site/tools/serve.mjs
 
 The server writes its PID to `site/.server.pid`. Stop it with `kill <pid>`.
 
+`wrangler dev` does not run under Bun on this machine: Miniflare cannot forward fetch requests without Node.js, and Node is not installed. Use the static server, the Worker header tests in `bun test` and the deployed preview and production checks instead.
+
 ## Rebuild the map
 
 The map is not hand-drawn. It reads the 80 rows from `Verse/ReloadRumble/rr_arena.verse` and fails if the counts are not 40 / 9 / 4 / 3 / 9 / 6 / 3 / 6.
@@ -66,7 +68,7 @@ The site is deployed with the Sites tool from `site/manifest.json`:
 - static assets in `public/`
 - no SPA fallback
 
-Deploy to preview first, check the URL, then deploy production and publish it. The 2026-12-16 1.1 site is deployed to preview at <https://reloadrumble-ky4zxb-preview.freebuff.site> and to production at <https://reloadrumble-ky4zxb.freebuff.site>, both with compile-pending labels. The Wave 7-10 site source (Rumble Run, illustrated plan, map frame, environment layer) is not deployed yet; production and preview currently show the 2026-12-16 1.1 page. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
+Deploy to preview first, check the URL, then deploy production and publish it. The 2026-12-17 site (Wave 7-10, performance and fun passes) is deployed to preview at <https://reloadrumble-ky4zxb-preview.freebuff.site> and to production at <https://reloadrumble.freebuff.site>, both with compile-pending labels. The legacy production URL <https://reloadrumble-ky4zxb.freebuff.site> redirects to the canonical production URL. The site id is in `site.json`; keep it in the workspace, not in `.freebuff/project-id`.
 
 ## Checks
 
@@ -76,10 +78,10 @@ bun site/tools/check.mjs
 bun tools/smoke.js --dry-run
 ```
 
-`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame, legend and dressing key, the environment dressing layer and full counts, the reusable symbols, the generator match, the Dressing chip and Environment Pass strip, the hero and lazy-map markers, the environment and performance docs, the deploy manifest, the Rumble Run engine, effects, sound toggle and demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `bun test` runs 36 tests in 5 files: the map, site and server suite with size, node and asset budgets, 12 pure Rumble Run engine tests in `tests/rumble-engine.test.mjs`, and a headless Chromium test in `tests/browser.test.mjs` that checks the visible-tab lazy load, chip load, tooltip, sound toggle, `F` hotkey, effects, reduced-motion path and Rumble Run timer, reload, second kill and Reset (it skips when no Chromium, Chrome or Edge is found). `smoke.js --dry-run` runs both without UEFN; the live mode waits for the UEFN MCP.
+`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame, legend and dressing key, the environment dressing layer and full counts, the reusable symbols, the generator match, the Dressing chip and Environment Pass strip, the hero and lazy-map markers, the environment and performance docs, the deploy manifest, the Rumble Run engine, effects, sound toggle and demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `bun test` runs 36 tests in 5 files: the map, site and server suite with size, node and asset budgets, 12 pure Rumble Run engine tests in `tests/rumble-engine.test.mjs`, and a headless Chromium test in `tests/browser.test.mjs` that checks the visible-tab lazy load, chip load, tooltip, sound toggle and mute gain, `F` hotkey, tap-the-yard start, effects, reset cleanup, a win during the first event and the reduced-motion path (it skips when no Chromium, Chrome or Edge is found). `smoke.js --dry-run` runs both without UEFN; the live mode waits for the UEFN MCP.
 
 ## Notes
 
 - The hero image is AI-generated concept art. The top-down map is a generated design plan, not a gameplay screenshot. The HUD card and the Rumble Run arcade demo are clearly labelled as simulations; they are not gameplay footage.
 - The site source makes no external requests at runtime. Fonts, images and the map are local. The hosting platform injects its own analytics beacon.
-- The site content is based on the last live build (74/74), the repo 1.1 tree, the Wave 7 repo pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass. The new Verse is not compiled and the Wave 7-10 site source is not deployed; see `../docs/PLAYTEST.md`, `../docs/PUBLISH_PACK.md`, `../docs/ONBOARDING.md`, `../docs/ARENA_ALIGNMENT.md` and `../docs/ENVIRONMENT_ART.md`.
+- The site content is based on the last live build (74/74), the repo 1.1 tree, the Wave 7 repo pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass. The new Verse is not compiled, while the Wave 7-10 site source and the fun pass are deployed (2026-12-17); see `../docs/PLAYTEST.md`, `../docs/PUBLISH_PACK.md`, `../docs/ONBOARDING.md`, `../docs/ARENA_ALIGNMENT.md` and `../docs/ENVIRONMENT_ART.md`.

@@ -103,7 +103,17 @@ ok("manifest entrypoint exists", existsSync(join(root, "site", manifest.entrypoi
 
 // 6. README facts
 ok("README says 80 props", /\b80\b/.test(readme) && /props/i.test(readme));
-ok("README links the live site", readme.includes("https://reloadrumble-ky4zxb.freebuff.site"));
+const canonicalUrl = "https://reloadrumble.freebuff.site";
+const siteInfo = JSON.parse(readIf("site/site.json"));
+ok("site.json production URL is canonical", siteInfo.productionUrl === canonicalUrl);
+ok("README links the live site", readme.includes(siteInfo.productionUrl));
+ok(
+  "Open Graph metadata uses the canonical live URL",
+  html.includes(`<meta property="og:url" content="${siteInfo.productionUrl}">`) &&
+    html.includes(`<meta property="og:image" content="${siteInfo.productionUrl}/media/hero.jpg">`) &&
+    html.includes(`<meta name="twitter:image" content="${siteInfo.productionUrl}/media/hero.jpg">`),
+);
+ok("site source has no legacy production URL", !html.includes("https://reloadrumble-ky4zxb.freebuff.site"));
 const stale74 = readme
   .split("\n")
   .filter(
