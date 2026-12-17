@@ -34,7 +34,7 @@ A 51 m octagon yard, cut into 3 equal lanes. One spawn deck per player, 120 degr
 | Center platform | 9 plates | Center, Z = +120 cm | 12.1 m across |
 | Ramps | 4 | One on each platform edge, at 0, 90, 180 and 270 degrees | To the platform lip |
 | Spawn decks | 3 plates | 1900 cm out, at 90, 210 and 330 degrees | One per player |
-| Lane guides | 6 plates | 3 from the SW deck to the west ramp, 3 from the NW deck to the east ramp | 512 x 512 x 16 cm, flush with the floor |
+| Lane guides | 6 plates | 3 from the SW deck to the west ramp, 3 from the NW deck to the east ramp | 512 x 512 x 16 cm, flush with the floor (teal route overlay on the plan; red plate in play) |
 | Cover | 9 containers | 1250 cm out, with the 4 ramp mouths open | Container size |
 | Edge cover | 6 containers | 2100 cm out, at the gaps between decks | Container size |
 | Towers | 3 | 1650 cm out, at 30, 150 and 270 degrees | Tall cover |

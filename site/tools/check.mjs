@@ -52,6 +52,8 @@ const mapChecks = (label, map) => {
   ok(`${label} has 6 spawn pads`, (map.match(/data-tip="Spawn pad/g) || []).length === 6);
   ok(`${label} has 6 lane guides`, (map.match(/data-tip="Lane guide/g) || []).length === 6);
   ok(`${label} says 80 props`, map.includes("80 props") || map.includes("80 PROPS"));
+  ok(`${label} has the plan frame`, map.includes('id="floorTex"') && map.includes("HOT ZONE ×2") && map.includes("PLAN SCALE"));
+  ok(`${label} has the eight-part legend`, ["Walls", "Platform", "Ramps", "Cover", "Edge", "Lanes", "Towers", "Spawns"].every((n) => map.includes(`>${n}</text>`)));
 };
 mapChecks("site map", read("site/public/arena-map.svg"));
 mapChecks("repo map", readIf("assets/map_course.svg"));

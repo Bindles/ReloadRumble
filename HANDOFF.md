@@ -4,9 +4,9 @@ ReloadRumble is a 3-player free-for-all UEFN mode. The map is **Shatter Yard**: 
 
 The task board is [TASKS.md](TASKS.md). It is the contract for ownership and status. Read it before you change anything. Working rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> **Repo 1.1 + Wave 7 + Wave 8 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass (Rumble Run site demo, SHUTDOWN/UNSTOPPABLE/ON A RAMPAGE callouts, thumbnail PNG) and the Wave 8 match-flow fixes. The UEFN MCP is offline (checked again 2026-12-17), so the new code is not compiled or live. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-9 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass (Rumble Run site demo, SHUTDOWN/UNSTOPPABLE/ON A RAMPAGE callouts, thumbnail PNG), the Wave 8 match-flow fixes and the Wave 9 level look pass. The UEFN MCP is offline (checked again 2026-12-17), so the new code is not compiled or live. The 3-player match is still pending.
 
-## State at a glance (last live build 2026-12-15; repo 1.1 + Wave 7 + Wave 8 2026-12-17)
+## State at a glance (last live build 2026-12-15; repo 1.1 + Waves 7-9 2026-12-17)
 
 | Item | Value |
 | --- | --- |
@@ -24,7 +24,7 @@ The task board is [TASKS.md](TASKS.md). It is the contract for ownership and sta
 | Arena floor | 169 `YardFloor_ix_iy` tiles, 13 x 13 grid, top surface Z = 8 |
 | Template cleanup | Mall, shooting range, target dummies, billboards, lights, template devices and template spawn pad removed (82 actors) |
 | Repo 1.1 props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| Repo 1.1 + Wave 7 + Wave 8 status | Compile pending; UEFN MCP offline. Wave 7 repo pass (site Rumble Run demo, callouts, thumbnail PNG, docs, checks) and Wave 8 match-flow fixes (late-join reset, guarded event cleanup, guarded streak and leader banners) are in the tree; site source is not deployed. |
+| Repo 1.1 + Waves 7-9 status | Compile pending; UEFN MCP offline. Wave 7 repo pass (site Rumble Run demo, callouts, thumbnail PNG, docs, checks), Wave 8 match-flow fixes (late-join reset, guarded event cleanup, guarded streak and leader banners) and Wave 9 level look pass (illustrated plan SVG, site map frame, art notes) are in the tree; site source is not deployed. |
 | GitHub | [Bindles/ReloadRumble](https://github.com/Bindles/ReloadRumble) |
 | Site | Production shows the 2026-12-16 1.1 site (compile pending labels): https://reloadrumble-ky4zxb.freebuff.site; Wave 7 Rumble Run demo is in the site source and not deployed. |
 
@@ -204,6 +204,15 @@ Wave 7 is complete in the repo. It adds the simulated **Rumble Run** arcade demo
 | 20 Docs and checks | Buffy | `docs/PLAYTEST.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/tools/check.mjs` | done in repo |
 
 Wave 8 is complete in the repo. It fixes four match-flow risks before the next compile: late and returning players now start each match with clean state, old event timers cannot clear a new match's event, delayed streak banners only show in the same match and with the same streak, and the leader banner is queued after the kill banner (and after a streak banner when one is due) so it cannot replace a kill, match-point, shutdown or revenge banner. It also corrects the End Game and event timing notes in the playtest and build docs. No rules, tunables, devices or props changed. The UEFN MCP was checked again on 2026-12-17 and is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
+
+### Wave 9 (2026-12-17, level look pass)
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 21 Plan art | Buffy | `site/tools/build_map.mjs`, `site/public/arena-map.svg`, `assets/map_course.svg` | done in repo |
+| 22 Site frame and art notes | Buffy | `site/public/styles.css`, `site/public/index.html`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/MAP_COURSE.md`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `site/tools/check.mjs` | done in repo |
+
+Wave 9 is complete in the repo. The generated top-down plan is now a lit, poster-style design view: ribbed copper wall containers, an amber high platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover and edge cover, violet lattice towers, green spawn decks and pads, glowing teal lane routes, and a title block, compass, scale bar and eight-part legend. Both SVGs still have exactly 80 placement rows, eight layers and the same hover data. The site map card has a richer frame and a wider map column, the lane chip is teal to match the plan, and the art notes record the palette and the plan-only teal lane overlay. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
 
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 

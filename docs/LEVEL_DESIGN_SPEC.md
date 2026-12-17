@@ -2,7 +2,7 @@
 
 Shatter Yard is the arena for **Reload Rumble**, a 3-player free-for-all in UEFN. This spec is the design contract for the repo 1.1 map `ReloadRumble_Built`. It quotes the live project, the Verse source and the task board. The placement table in `Verse/ReloadRumble/rr_arena.verse` is the single source of truth for the 80 props.
 
-> **Repo 1.1 + Wave 7 + Wave 8 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design, the Wave 7 HUD callouts and the Wave 8 match-flow fixes; the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-9 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design, the Wave 7 HUD callouts, the Wave 8 match-flow fixes and the Wave 9 level look; the new code is not compiled or live yet. The 3-player match is still pending.
 
 Live project: `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`. Content root `fd151410-25c8-423e-8388-58c1fba598bf`. Map `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built`. Template: UEFN FirstIsland.
 
@@ -181,7 +181,9 @@ Tuning on the live `RR_Arena`:
 
 All eight `Build*` switches are true: `BuildWalls`, `BuildCenter`, `BuildRamps`, `BuildSpawnDecks`, `BuildCover`, `BuildEdgeCover`, `BuildTowers`, `BuildLaneGuides`.
 
-Art direction: the yard is a hard, industrial yard. The shipping container is the wall, the low cover and the edge cover; it reads as a solid block and gives the ring a single material. The barn roof metal floor is a solid red tile plate, so the platform and decks are visibly walkable. The lane guides reuse that plate, so the path reads as the same red metal as the decks and platform. The oil rig tower is the tall sightline blocker. The floor grid uses the same family of Fortnite floor tiles, so the yard reads as one built place rather than props on a blank plane.
+Art direction: the yard is a hard, industrial yard at night, lit by cool cyan spill and a warm key light on the high ground. The shipping container is the wall, the low cover and the edge cover; it reads as a solid copper-red block and gives the ring a single material. The barn roof metal floor is a solid red tile plate, so the platform and decks are visibly walkable. The lane guides reuse that plate, so in play the path reads as the same red metal as the decks and platform. The oil rig tower is the tall violet-grey sightline blocker. The floor grid uses the same family of Fortnite floor tiles, so the yard reads as one built place rather than props on a blank plane.
+
+Plan palette: copper wall ring, amber high ground, steel-blue cover, muted edge cover, violet towers, green spawn decks and teal plan lanes. Keep the sky and fog cool and the platform the only warm amber mass, so the eye goes to the high ground first. The generated top-down plan in [assets/map_course.svg](../assets/map_course.svg) uses this palette. It adds a teal route overlay to the lane guides so the path reads against the dark floor; the plates themselves are still the red floor asset in play.
 
 Prop notes:
 

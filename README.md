@@ -6,7 +6,7 @@
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 + Wave 7 + Wave 8 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass and the Wave 8 match-flow fixes. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-9 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes and the Wave 9 level look pass. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 
@@ -254,9 +254,13 @@ The 2026-12-17 repo pass adds the Rumble Run site demo, the `SHUTDOWN` / `UNSTOP
 
 The 2026-12-17 follow-up fixes late-join and returning-player state, generation-guards event cleanup and delayed streak banners, queues the leader banner after the kill banner so it cannot replace it, and corrects the End Game timing notes. The UEFN MCP is still offline, so the compile, live smoke, 3-player match and Epic publish remain pending.
 
+## Level look pass
+
+The 2026-12-17 level look pass rebuilds the generated top-down plan as a lit, poster-style design view: ribbed copper container walls, an amber high platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover, violet lattice towers, green spawn decks and pads, glowing teal lane routes, and a compass, scale bar, title block and eight-part legend. The site map card gets a richer frame and a wider map column, and the art notes record the palette. The lane chip and plan show a teal route overlay; in play the lane plates still use the red floor metal. No rules, tunables, devices or props changed (18 tunables, 80 props). The map is a design view, not gameplay footage. The UEFN MCP is still offline, so compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
+
 ## Website
 
-Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 2026-12-16 1.1 site (80 props, HOT ZONE, Solo Lab, compile pending). At the last check (2026-12-16) the preview at **https://reloadrumble-ky4zxb-preview.freebuff.site** held the same 1.1 page. The **Wave 7** site source adds **Rumble Run**, an interactive simulated arcade demo of the reload loop; it is in the repo and is not deployed yet. The site is static, with a generated top-down map, a tier explorer, a simulated HUD, the Rumble Run demo, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
+Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 2026-12-16 1.1 site (80 props, HOT ZONE, Solo Lab, compile pending). At the last check (2026-12-16) the preview at **https://reloadrumble-ky4zxb-preview.freebuff.site** held the same 1.1 page. The **Wave 7** site source adds **Rumble Run**, an interactive simulated arcade demo of the reload loop, and **Wave 9** adds the illustrated plan and map frame; both are in the repo and not deployed yet. The site is static, with a generated top-down map, a tier explorer, a simulated HUD, the Rumble Run demo, the live build status and the ranked roadmap. The source is in [`site/`](site/README.md).
 
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)

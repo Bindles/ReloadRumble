@@ -19,12 +19,12 @@ This board is the contract for the work. Every card has one owner and one file s
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
 
-## Repo 1.1 + Wave 7 + Wave 8 status (2026-12-17, compile pending)
+## Repo 1.1 + Waves 7-9 status (2026-12-17, compile pending)
 
 | Item | Value |
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo; Wave 8 adds late-join reset, guarded event cleanup, and guarded streak and leader banners |
+| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo; Wave 8 adds late-join reset, guarded event cleanup, and guarded streak and leader banners; Wave 9 adds the illustrated plan art and site map frame |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16; checked again 2026-12-17, no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -328,6 +328,24 @@ The 2026-12-17 follow-up asks to keep improving toward a 1.0 release. The UEFN M
 ### Wave 8 closeout
 
 Wave 8 is complete in the repo (2026-12-17). `ResetPlayerMatchState` now initializes all per-match player state on join, so a late or returning player starts at score 0 with clean streak and revenge state. `RunRandomEvent` clears its own event only when the match generation is unchanged, and `ShowStreak` checks the generation and the current streak. `QueueLeader` and `ShowLeaderBanner` defer the leader banner until after the kill banner and any streak banner, and skip it when the match ends or a newer kill lands. The test docs now match the Verse timing. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The compile, live smoke, 3-player match, Epic publish and Wave 7 site deploy remain pending.
+
+## Wave 9 - Level look pass (repo pass, live gates still pending)
+
+The 2026-12-17 follow-up asks to make the level look much better. The UEFN MCP is still offline, so this wave changes the generated plan, the site framing and the art notes only. No arena prop, rule, tunable or device changes.
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 21 Plan art | Buffy | `site/tools/build_map.mjs`, `site/public/arena-map.svg`, `assets/map_course.svg` | done in repo |
+| 22 Site frame and art notes | Buffy | `site/public/styles.css`, `site/public/index.html`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/MAP_COURSE.md`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `site/tools/check.mjs` | done in repo |
+
+### Wave 9 contract
+
+- **Plan art (Card 21):** Rebuild both map SVGs from the 80-row table with a strong visual hierarchy: ribbed copper walls, an amber high platform with a readable plaque and HOT ZONE marker, hazard-taped ramps, steel-blue cover, violet lattice towers, green spawn decks and pads, teal lane routes, and a framed title, compass, scale and eight-part legend. Keep all eight layers, all 80 `map-part` rows and the tooltip data-tips exact. Do not change the placements table.
+- **Site frame and notes (Card 22):** Give the site map card a richer frame, fix the lane swatch to teal and add the plan palette and plan-only overlay to the art notes. Add checks for the plan frame and legend. Keep compile, 3-player, publish and undeployed-site labels accurate.
+
+### Wave 9 closeout
+
+Wave 9 is complete in the repo (2026-12-17). `build_map.mjs` now draws a lit, poster-style top-down plan: copper container walls with roof ribs, an amber platform with a `RELOAD PLATFORM` plaque and `HOT ZONE ×2` tag, hazard-taped ramps, steel-blue cover, violet lattice towers, green decks and pads, glowing teal lane paths and a full frame (title, compass, scale, legend). Both SVGs still contain 80 placement rows, eight layers and the same hover data. The site map card has a new frame, gradient top edge, vignette and wider map column; the lane swatch matches the teal plan. The art notes now describe the palette and say the teal route is a plan overlay. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP is still unreachable; compile, live smoke, 3-player match, Epic publish and site deploy remain pending.
 
 ## Rules for every card
 
