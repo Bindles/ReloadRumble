@@ -34,6 +34,7 @@ These rules come from `Verse/ReloadRumble/reload_rumble.verse` and the live `RR_
 - **Reload:** every elimination sets the killer to full health and full shield and grants a fresh weapon at the killer's current tier. The old weapon is removed first by `LoadoutRemover`.
 - **Weapon ladder:** 5 tiers. Tier 1 at 0 kills, tier 2 at 3, tier 3 at 6, tier 4 at 9, tier 5 at 12. `Tier2Kills = 3`, `Tier3Kills = 6`, `Tier4Kills = 9`, `Tier5Kills = 12`.
 - **Catch-up:** if a player is more than 6 kills behind the leader, they spawn with the gun for 6 kills behind. A short `CATCH-UP` banner shows. The score does not change. `CatchUpKills = 6`.
+- **Late join:** a player who joins mid-match, or returns in a later match, starts at score 0 with a clean streak and revenge state, then gets the catch-up gun for the current leader.
 - **Spawn protection:** 2 seconds of invulnerability after spawn. `SpawnProtectionSeconds = 2`.
 - **Respawn:** individual respawn after 3 seconds. The island setting is `RespawnTime = 3.0`, `RespawnWaveType = None` (Individual), `SpawnLimit` blank (no cap).
 - **Yard Events:** enabled. The first event starts at 45 seconds, then one every 75 seconds after the previous event ends. One of three events is chosen at random. `EventsEnabled = true`, `FirstEventSeconds = 45`, `EventGapSeconds = 75`.
@@ -42,7 +43,7 @@ These rules come from `Verse/ReloadRumble/reload_rumble.verse` and the live `RR_
   - **HOT ZONE:** kills on the center platform count 2 for 25 seconds. `HotZoneSeconds = 25`. A kill counts if the killer is on the platform (X/Y within +/-620 cm, Z > 120).
   - A `YARD EVENT INCOMING` banner shows 3 seconds before the event starts. A `5 SECONDS` banner shows before the event ends.
 - **Solo Lab:** `PracticeMode = true` turns off the timer, events and win condition, and grants `PracticeTier` (0-4) on spawn. `PracticeTier = 4` is tier 5. The board shows a practice banner with the tier and `NO TIMER`. A lone tester can start immediately; there is no lobby wait. AI targets are not included; add a Guard Spawner in UEFN for targets.
-- **Match recap and rematch:** at match end the banner shows a per-player recap (score, best streak, revenges, max tier). With `RematchEnabled = true`, the same session resets scores and the timer after `RematchDelaySeconds = 8`; the island does not reload. With it off, the End Game device fires after 3.5 seconds.
+- **Match recap and rematch:** at match end the banner shows a per-player recap (score, best streak, revenges, max tier). With `RematchEnabled = true`, the same session resets scores and the timer after `RematchDelaySeconds = 8`; the island does not reload. With it off, the recap holds for 3.5 seconds, then the End Game device fires 3.5 seconds later (about 8.5 seconds after the win banner at default settings).
 - **Career stats:** session wins, kills and best streak are tracked and shown in a `CAREER` line 6 seconds into the next match (when there is career data). They reset when the island session ends; there is no persistence.
 - **Onboarding:** the match-start banner adds `TIER UP EVERY 3 KILLS`; a `RAMP AHEAD` banner points to the lane guides 10 seconds into the match.
 - **Overtime:** if time expires with a tie, the next elimination wins. If nobody scores for 2 more minutes, the top score wins. A still-tied match is a draw.
@@ -389,10 +390,10 @@ Match checks (not yet run with 3 live players):
 4. Revenge: kill the player who last killed you; the `REVENGE` banner shows.
 5. Streak: 3 kills in a row without dying; `... IS ON FIRE 3 IN A ROW` shows after the kill banner. At 5 in a row, `UNSTOPPABLE` shows; at 8, `ON A RAMPAGE` shows.
 6. Catch-up: a player 6 or more kills behind the leader spawns with the gun for 6 kills behind, sees the catch-up banner, and keeps their own score.
-7. Events: set `FirstEventSeconds = 10` and `EventGapSeconds = 25` for the test. After 10 seconds the `YARD EVENT INCOMING` banner shows; 3 seconds later Golden Gun or Double Reload starts. Set both values back to 45 and 75.
+7. Events: set `FirstEventSeconds = 10` and `EventGapSeconds = 25` for the test. The `YARD EVENT INCOMING` banner shows at 7 seconds; at 10 seconds Golden Gun, Double Reload or HOT ZONE starts. Set both values back to 45 and 75.
 8. Timer: set `MatchLengthSeconds` and the Timer `duration` to 60 for the test. A unique leader wins at time up; a tie goes to overtime; a still-tied match is a draw. Set both back to 480.
 9. Last standing: with 2 or more players joined, have all but one leave. The remaining player wins.
-10. Win: the win banner shows the score and the match-best streak, then the End Game device fires after 3.5 seconds.
+10. Win: the win banner shows the score and the match-best streak, then the recap shows. With `RematchEnabled = false`, the End Game device fires 3.5 seconds after the recap hold (about 8.5 seconds after the win banner at default settings).
 11. HOT ZONE: set `FirstEventSeconds = 10`; wait for the HOT ZONE banner. Kill on the platform: score +2. Kill off the platform: score +1. Set `FirstEventSeconds` back to 45.
 12. Solo Lab: set `PracticeMode = true` and `PracticeTier = 4`; launch. The board shows a practice banner with tier 5 and `NO TIMER`; no timer or events; the player holds the pump. Set `PracticeMode` back to false.
 13. Recap and rematch: finish a match. The recap shows score, best streak, revenges and max tier. After 8 seconds the scores reset and the timer restarts. Set `RematchEnabled = false` to test the End Game path.

@@ -289,7 +289,7 @@ The full acceptance checklist is in [docs/PLAYTEST.md](PLAYTEST.md).
    - Kill the player who last killed you: the banner shows `REVENGE ...`.
    - Get 3 kills in a row without dying: `... IS ON FIRE 3 IN A ROW` shows after the kill banner.
 4. Set `MatchLengthSeconds` to 60 and the Timer duration to 60 to test the end:
-   - Unique leader: winner screen, then game end after 3.5 seconds.
+   - Unique leader: winner screen, recap, then the rematch after 8 seconds. With `RematchEnabled = false`, the recap holds for 3.5 seconds and the End Game device fires 3.5 seconds later.
    - Tie: `OVERTIME`, next kill wins. If nobody scores for 2 minutes, the match ends as a draw.
 5. Set `MatchLengthSeconds` and the Timer duration back to 480.
 6. Catch-up test: play until one player has 9 kills, then join with a new account. The new player should hold the tier 2 SMG, see the catch-up banner, and show 0 on the board. Their score must not change.

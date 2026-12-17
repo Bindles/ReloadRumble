@@ -311,6 +311,24 @@ The 2026-12-17 request: finish and polish ReloadRumble, then use the vendored pa
 
 Wave 7 is complete in the repo (2026-12-17). The six cards above are done in repo: the site source has the simulated Rumble Run demo, the Verse has the SHUTDOWN / UNSTOPPABLE / ON A RAMPAGE callouts, `publish/thumbnail.png` is exported at 1920x1080, and the docs, publish copy and checks are refreshed. The integrator also fixed `IsRevenge`: it now checks `LastKiller[Killer] = Victim`, so REVENGE shows when you eliminate the player who last eliminated you. The cleanup pass moved the demo to `site/public/rumble-run.js`, reads the tier ladder from the arsenal cards, shows the health/shield reload dip with reduced motion, and delays a rival's next point after an elimination so rival-15 and 45-second endings are both reachable. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The site source is not deployed; production shows the 2026-12-16 1.1 page. The compile, live smoke, 3-player match and Epic publish remain pending, and all compile-pending and 3-player-pending labels stay.
 
+## Wave 8 - 1.0 readiness (repo pass, live gates still pending)
+
+The 2026-12-17 follow-up asks to keep improving toward a 1.0 release. The UEFN MCP is still unreachable, so this wave changes the repo only. Keep every compile-pending, 3-player-pending and Epic-publish-pending label. Do not push, deploy or publish without a new request.
+
+| Card | Owner | Owns (write) | Status |
+| --- | --- | --- | --- |
+| 19 Match robustness | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done in repo |
+| 20 Docs and checks | Buffy | `docs/PLAYTEST.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/BUILD_IN_UEFN.md`, `README.md`, `HANDOFF.md`, `TASKS.md`, `site/tools/check.mjs` | done in repo |
+
+### Wave 8 contract
+
+- **Match robustness (Card 19):** Late joiners and returning players start each match clean: score 0, streak 0, last killer self, best streak 0, revenges 0 and max tier 0. Career stats are kept. Event cleanup checks the match generation so an old event timer cannot clear a new match's event. The delayed streak banner checks the match generation and that the player still has that streak. No rule, device, tunable or prop changes.
+- **Docs and checks (Card 20):** Correct the End Game timing, the event test timing and the late-join test. Add static checks for the three Verse guards.
+
+### Wave 8 closeout
+
+Wave 8 is complete in the repo (2026-12-17). `ResetPlayerMatchState` now initializes all per-match player state on join, so a late or returning player starts at score 0 with clean streak and revenge state. `RunRandomEvent` clears its own event only when the match generation is unchanged, and `ShowStreak` checks the generation and the current streak. The test docs now match the Verse timing. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The compile, live smoke, 3-player match, Epic publish and Wave 7 site deploy remain pending.
+
 ## Rules for every card
 
 - One owner per path. Do not write outside `Owns`.

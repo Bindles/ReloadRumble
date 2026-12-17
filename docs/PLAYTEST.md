@@ -254,6 +254,7 @@ A check passes only when every expected result in its section happens. A partial
 3. At the start of the new match, wait 6 seconds for the career line.
 4. Check the scores, the clock and the arena.
 5. Play the second match and check the career line again at 6 seconds.
+6. Optional end check: set `RematchEnabled = false`, finish a match, and confirm the recap holds, then the End Game device fires 3.5 seconds later (about 8.5 seconds after the win banner). Set `RematchEnabled` back to true.
 
 **Expect**
 
@@ -261,10 +262,12 @@ A check passes only when every expected result in its section happens. A partial
 - The recap shows each player's score, best streak, revenges and top tier.
 - The career line shows 6 seconds into the new match: session wins, kills and best streak.
 - The rematch starts after about 8 seconds: scores reset to 0, the clock resets to 8:00, the arena is not duplicated, and the players keep playing.
+- If an event was active when the match ended, the new match starts with no event and everyone on their tier gun.
 - Career wins, kills and best streak persist across the rematch in the same session.
 - A new session starts the career at zero.
+- With `RematchEnabled = false`, the End Game device fires after the recap and the 3.5-second end delay.
 
-**Fail if:** the recap is missing, the rematch does not start, the arena doubles, the clock does not reset, or the career resets on rematch.
+**Fail if:** the recap is missing, the rematch does not start, an old event carries into the new match, the arena doubles, the clock does not reset, the career resets on rematch, or the End Game device does not fire with rematches off.
 
 ## 10. Late join and leave
 
@@ -274,17 +277,19 @@ A check passes only when every expected result in its section happens. A partial
 2. Check the late player's score, gun and HUD.
 3. Have one player leave mid-match.
 4. Check the banner and the last-standing result.
+5. Have a player who scored in match 1 leave before the rematch, then rejoin in match 2. Check their score, streak and HUD.
 
 **Expect**
 
 - The late player joins with score 0 and the catch-up gun for the current leader.
 - The board updates to three names.
 - The late player can spawn, fight and score.
+- A returning player starts match 2 at score 0 with a clean streak and revenge state.
 - A player-left banner shows.
 - If the match drops to one player, that player wins.
 - No crash, no stuck HUD, no duplicate arena.
 
-**Fail if:** the late player starts with the leader's score, the board does not update, or the last-standing win does not fire.
+**Fail if:** the late or returning player starts with an old score, the board does not update, or the last-standing win does not fire.
 
 ## Sign-off
 

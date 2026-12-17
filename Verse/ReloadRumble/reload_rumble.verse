@@ -283,12 +283,7 @@ reload_rumble_device := class(creative_device):
         set Revenges = map{}
         set MaxTiers = map{}
         for (Player : GetPlayspace().GetPlayers()):
-            if (set Scores[Player] = 0) {}
-            if (set Streaks[Player] = 0) {}
-            if (set LastKiller[Player] = Player) {}
-            if (set BestStreaks[Player] = 0) {}
-            if (set Revenges[Player] = 0) {}
-            if (set MaxTiers[Player] = 0) {}
+            ResetPlayerMatchState(Player)
         RefreshBoard()
         if (PracticeMode?):
             EventHud.Show(PracticeStartText(PracticeTierIndex() + 1), ?DisplayTime := 6.0)
@@ -328,13 +323,21 @@ reload_rumble_device := class(creative_device):
 
     # --------------------------- players ----------------------------
 
+    # Clear one player's per-match state. Career maps are kept.
+    ResetPlayerMatchState(Player:player) : void =
+        if (set Scores[Player] = 0) {}
+        if (set Streaks[Player] = 0) {}
+        if (set LastKiller[Player] = Player) {}
+        if (set BestStreaks[Player] = 0) {}
+        if (set Revenges[Player] = 0) {}
+        if (set MaxTiers[Player] = 0) {}
+
     OnPlayerJoined(Player:player) : void =
         set PlayersJoined = PlayersJoined + 1
-        if (Scores[Player]):
-            RefreshBoard()
-        else if (set Scores[Player] = 0):
-            if (set Streaks[Player] = 0) {}
-            RefreshBoard()
+        # A late or returning player starts this match at score 0 with clean
+        # streak and revenge state. Career maps are not touched.
+        ResetPlayerMatchState(Player)
+        RefreshBoard()
         # A late player can already have a character. Give them the right gun.
         if (Player.GetFortCharacter[]):
             SetupFighter(Player)
@@ -518,31 +521,34 @@ reload_rumble_device := class(creative_device):
             Print("RELOAD RUMBLE: event GOLDEN GUN for {GoldenGunSeconds}s.")
             spawn { EventFiveWarning(Gen, "GOLDEN GUN", GoldenGunSeconds) }
             Sleep(GoldenGunSeconds)
-            set EventTier = false
-            if (MatchRunning?, Gen = MatchGeneration):
-                EventHud.Show(EventOverText, ?DisplayTime := 3.0)
-                RefreshLoadouts()
-                Print("RELOAD RUMBLE: event over.")
+            if (Gen = MatchGeneration):
+                set EventTier = false
+                if (MatchRunning?):
+                    EventHud.Show(EventOverText, ?DisplayTime := 3.0)
+                    RefreshLoadouts()
+                    Print("RELOAD RUMBLE: event over.")
         else if (Roll = 1):
             set KillValue = 2
             EventHud.Show(DoubleText, ?DisplayTime := 4.0)
             Print("RELOAD RUMBLE: event DOUBLE RELOAD for {DoubleReloadSeconds}s.")
             spawn { EventFiveWarning(Gen, "DOUBLE RELOAD", DoubleReloadSeconds) }
             Sleep(DoubleReloadSeconds)
-            set KillValue = 1
-            if (MatchRunning?, Gen = MatchGeneration):
-                EventHud.Show(EventOverText, ?DisplayTime := 3.0)
-                Print("RELOAD RUMBLE: event over.")
+            if (Gen = MatchGeneration):
+                set KillValue = 1
+                if (MatchRunning?):
+                    EventHud.Show(EventOverText, ?DisplayTime := 3.0)
+                    Print("RELOAD RUMBLE: event over.")
         else:
             set HotZoneActive = true
             EventHud.Show(HotZoneText, ?DisplayTime := 4.0)
             Print("RELOAD RUMBLE: event HOT ZONE for {HotZoneSeconds}s.")
             spawn { EventFiveWarning(Gen, "HOT ZONE", HotZoneSeconds) }
             Sleep(HotZoneSeconds)
-            set HotZoneActive = false
-            if (MatchRunning?, Gen = MatchGeneration):
-                EventHud.Show(HotZoneOverText, ?DisplayTime := 3.0)
-                Print("RELOAD RUMBLE: event over.")
+            if (Gen = MatchGeneration):
+                set HotZoneActive = false
+                if (MatchRunning?):
+                    EventHud.Show(HotZoneOverText, ?DisplayTime := 3.0)
+                    Print("RELOAD RUMBLE: event over.")
 
     EventFiveWarning(Gen:int, Name:string, Duration:float)<suspends> : void =
         if (Duration > 6.0):
@@ -608,12 +614,13 @@ reload_rumble_device := class(creative_device):
         if (set Streaks[Victim] = 0) {}
         if (set LastKiller[Victim] = Killer) {}
         if (Streak >= 3):
-            spawn { ShowStreak(Killer, Streak, Tick) }
+            spawn { ShowStreak(Killer, Streak, Tick, MatchGeneration) }
 
-    # Show the streak after the kill banner, but only if no newer kill landed.
-    ShowStreak(Agent:agent, Streak:int, Tick:int)<suspends> : void =
+    # Show the streak after the kill banner, but only in the same match, if no
+    # newer kill landed, and if the player still has that streak.
+    ShowStreak(Agent:agent, Streak:int, Tick:int, Gen:int)<suspends> : void =
         Sleep(4.5)
-        if (MatchRunning?, KillTick = Tick):
+        if (MatchRunning?, Gen = MatchGeneration, KillTick = Tick, GetStreak(Agent) = Streak):
             if (Streak >= 8):
                 EventHud.Show(RampageText(Agent, Streak), ?DisplayTime := 2.5)
             else if (Streak >= 5):

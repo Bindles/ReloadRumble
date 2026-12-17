@@ -97,6 +97,11 @@ const features = [
 const missingFeatures = features.filter((f) => !game.includes(f));
 ok("gameplay has the new features", missingFeatures.length === 0, missingFeatures.join(", "));
 ok("gameplay has the leader cue", game.includes("TAKES THE LEAD") || game.includes("LEADER"));
+const joinBlock = game.slice(game.indexOf("OnPlayerJoined(Player:player)"), game.indexOf("OnPlayerLeft(Player:player)"));
+ok("late join resets player match state", joinBlock.includes("ResetPlayerMatchState(Player)"));
+const eventBlock = game.slice(game.indexOf("RunRandomEvent(Gen:int)"), game.indexOf("EventFiveWarning(Gen:int"));
+ok("event cleanup is generation guarded", (eventBlock.match(/if \(Gen = MatchGeneration\):/g) || []).length >= 3);
+ok("streak banner checks match generation", /ShowStreak\(Agent:agent, Streak:int, Tick:int, Gen:int\)/.test(game));
 
 // 8. New docs, publish pack and smoke test
 const files = [

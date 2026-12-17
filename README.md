@@ -217,7 +217,7 @@ Keep the tier values below `EliminationsToWin`. The 1.1 fields are in the repo; 
 - **Career stats are session-only.** Wins, kills and best streak reset when the island session ends. There is no persistence.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
 - **Rumble Run is a simulated demo and is not deployed.** It is in the site source for local preview; production shows the 2026-12-16 1.1 page. It is not gameplay footage and does not change the compile-pending status.
-- **Rematch is same-session.** It resets scores and the timer; it does not reload the island. With `RematchEnabled = false`, the End Game device fires after 3.5 seconds.
+- **Rematch is same-session.** It resets scores and the timer; it does not reload the island. With `RematchEnabled = false`, the recap shows, holds for 3.5 seconds, then the End Game device fires 3.5 seconds later (about 8.5 seconds after the win banner with the default settings).
 - **Lane guides need the next compile.** The six plates are runtime props; the last live build has no lane guides.
 - **UEFN 44.00 validation warning.** The `@editable` warning is a known editor bug. The live session proves the values apply.
 - **Timer duration is a raw property.** The Timer's classic `Duration` option has no 480 s preset, so 480 is stored on the actor `duration` property. Keep it equal to `MatchLengthSeconds`.
@@ -249,6 +249,10 @@ The full list is on the [1.1 site roadmap](https://reloadrumble-ky4zxb.freebuff.
 ## Wave 7 fun and polish
 
 The 2026-12-17 repo pass adds the Rumble Run site demo, the `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` HUD callouts, the 1920x1080 `publish/thumbnail.png` export, refreshed docs, publish copy and checks. It also fixes the `REVENGE` check so the banner shows when you eliminate the player who last eliminated you. The compile, 3-player match and Epic publish are still pending. Production shows the 2026-12-16 1.1 page; the updated site source is not deployed yet.
+
+## 1.0 readiness
+
+The 2026-12-17 follow-up fixes late-join and returning-player state, generation-guards event cleanup and delayed streak banners, and corrects the End Game timing notes. The UEFN MCP is still offline, so the compile, live smoke, 3-player match and Epic publish remain pending.
 
 ## Website
 
