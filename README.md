@@ -14,7 +14,7 @@ Shatter Yard is a 51-metre octagon that builds itself at match start from one 80
 
 - **Every kill is a reset.** Full health, full shield and a fresh copy of your current-tier weapon. No healing items, no loot, no downtime.
 - **The ladder is the story.** A new gun every three eliminations: pistol, SMG, tactical shotgun, assault rifle, pump. At 12 kills you are one tier from the top.
-- **Hot streaks get loud.** At 3 kills in a row the banner says `ON FIRE`; at 5 it says `UNSTOPPABLE`; at 8 it says `ON A RAMPAGE`. End a player's 3+ kill streak and the kill banner starts with `SHUTDOWN`.
+- **Hot streaks get loud.** At 3 kills in a row the banner says `ON FIRE`; at 5 it says `UNSTOPPABLE`; at 8 it says `ON A RAMPAGE`. End a player's 3+ kill streak and the kill banner starts with `SHUTDOWN` (revenge, first blood and match point keep precedence).
 - **Try the loop in your browser.** The site source includes **Rumble Run**, a simulated arcade demo of the reload loop: 45 seconds, two rivals, compressed Yard Events and a rematch. It is not gameplay footage and is not deployed yet.
 - **The yard changes the rules.** Golden Gun gives everyone the top gun for 20 seconds. Double Reload makes every kill count twice for 30 seconds. HOT ZONE makes platform kills count twice for 25 seconds.
 - **Three equal lanes, with a path.** Three decks at 1900 cm, exactly 120° apart. A raised center platform with four ramps. Six lane-guide plates paint a red path from the two off-axis decks to the nearest ramp, and a `RAMP AHEAD` banner points to it. Cover on a ring, edge cover near the wall, and three towers that break the sightlines.

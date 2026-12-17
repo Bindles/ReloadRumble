@@ -187,14 +187,14 @@ Wave 6 is complete in the repo. The 1.1 delivery commit `d5091a5` is pushed to [
 
 | Card | Owner | Owns (write) | Status |
 | --- | --- | --- | --- |
-| 13 Site arcade | site agent | `site/public/index.html`, `site/public/app.js`, `site/public/styles.css` | done in repo |
-| 14 Gameplay juice | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done in repo |
+| 13 Site arcade | site agent | `site/public/index.html`, `site/public/app.js`, `site/public/rumble-run.js`, `site/public/styles.css` | done in repo |
+| 14 Gameplay juice | Buffy | `Verse/ReloadRumble/reload_rumble.verse` | done in repo (includes `IsRevenge` fix) |
 | 15 Docs polish | docs agent | `README.md`, `HANDOFF.md`, `TASKS.md`, `site/README.md`, `docs/LEVEL_DESIGN_SPEC.md`, `docs/ONBOARDING.md`, `docs/PUBLISH_PACK.md` | done in repo |
 | 16 Publish copy | publish agent | `publish/island-copy.md`, `publish/trailer-script.md`, `docs/PLAYTEST.md` | done in repo |
 | 17 Checks | tooling agent | `site/tools/check.mjs`, `tools/smoke.js` | done in repo |
 | 18 Publish PNG | Buffy | `publish/thumbnail.png` | done in repo |
 
-Wave 7 is complete in the repo. It adds the simulated **Rumble Run** arcade demo to the site source, the `SHUTDOWN` (end a 3+ streak), `UNSTOPPABLE` (5-7 streak) and `ON A RAMPAGE` (8+ streak) HUD callouts, `publish/thumbnail.png` at 1920x1080, refreshed docs, publish copy and checks. It also fixes `IsRevenge` so REVENGE shows when you eliminate the player who last eliminated you. It does not change the rules, devices, 18 tunables or 80 props. The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The site source is not deployed; production shows the 2026-12-16 1.1 page. The compile, live smoke, 3-player match and Epic publish remain pending.
+Wave 7 is complete in the repo. It adds the simulated **Rumble Run** arcade demo to the site source, the `SHUTDOWN` (end a 3+ streak), `UNSTOPPABLE` (5-7 streak) and `ON A RAMPAGE` (8+ streak) HUD callouts, `publish/thumbnail.png` at 1920x1080, refreshed docs, publish copy and checks. It also fixes `IsRevenge` so REVENGE shows when you eliminate the player who last eliminated you. Rumble Run lives in `site/public/rumble-run.js`, reads its tier ladder from the arsenal cards, and delays a rival's next point when you eliminate them so both the 45-second clock and a rival reaching 15 can decide the match. It does not change the rules, devices, 18 tunables or 80 props. The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The site source is not deployed; production shows the 2026-12-16 1.1 page. The compile, live smoke, 3-player match and Epic publish remain pending.
 
 [TASKS.md](TASKS.md) is authoritative if this table and the board disagree.
 

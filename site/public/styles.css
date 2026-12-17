@@ -700,23 +700,9 @@ td:nth-child(2) { font-family: var(--mono); font-size: 9px; color: var(--amber);
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .site-nav { gap: 16px; }
   .status-pill { display: none; }
-}
-@media (max-width: 900px) {
-  .rr-grid { grid-template-columns: 1fr; }
-  .rr-scoreboard { border-right: 0; border-bottom: 1px solid var(--line); }
-}
-@media (max-width: 640px) {
-  .rr-topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .rr-scoreboard, .rr-arena { padding: 18px 16px; }
-  .rr-banner-text { font-size: 9px; }
-  .rr-pitch { width: min(100%, 220px); }
-  .rr-kill { flex-basis: 100%; }
-  .rr-reset { width: 100%; }
-}
-@media (max-width: 1120px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr); gap: 36px; }
   .stats-grid { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
   .stat:nth-child(4) { border-left: 0; padding-left: 0; }
@@ -731,6 +717,8 @@ td:nth-child(2) { font-family: var(--mono); font-size: 9px; color: var(--amber);
 }
 @media (max-width: 900px) {
   .menu-btn { display: inline-flex; }
+  .rr-grid { grid-template-columns: 1fr; }
+  .rr-scoreboard { border-right: 0; border-bottom: 1px solid var(--line); }
   .site-nav {
     display: none; position: absolute; top: calc(100% + 8px); left: 16px; right: 16px;
     flex-direction: column; align-items: stretch; gap: 0; padding: 8px;
@@ -756,6 +744,12 @@ td:nth-child(2) { font-family: var(--mono); font-size: 9px; color: var(--amber);
   .cadence-line { min-width: 40px; }
 }
 @media (max-width: 640px) {
+  .rr-topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .rr-scoreboard, .rr-arena { padding: 18px 16px; }
+  .rr-banner-text { font-size: 9px; }
+  .rr-pitch { width: min(100%, 220px); }
+  .rr-kill { flex-basis: 100%; }
+  .rr-reset { width: 100%; }
   .container { width: calc(100% - 32px); }
   .header-inner { height: 66px; }
   .brand-word { font-size: 13px; }

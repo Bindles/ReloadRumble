@@ -139,12 +139,12 @@ ok("site says compile pending", /compile pending/i.test(html));
 const demoIds = ["play", "rumbleRun", "rrKill", "rrReset", "rrBanner", "rrScore", "rrTier"];
 const missingDemoIds = demoIds.filter((id) => !html.includes(`id="${id}"`));
 ok("site has the Rumble Run markers", missingDemoIds.length === 0, missingDemoIds.join(", "));
-const appJs = readIf("site/public/app.js");
-const appWired = appJs.includes("rrKill") && appJs.includes("rrReset");
+const demoJs = readIf("site/public/rumble-run.js");
+const demoWired = html.includes('src="/rumble-run.js"') && demoJs.includes("rrKill") && demoJs.includes("rrReset");
 ok(
-  "app.js wires the Rumble Run controls",
-  appWired,
-  appWired ? "" : appJs ? "missing rrKill or rrReset" : "missing site/public/app.js",
+  "rumble-run.js wires the Rumble Run controls",
+  demoWired,
+  demoWired ? "" : demoJs ? "missing script tag or rrKill/rrReset" : "missing site/public/rumble-run.js",
 );
 const wave7Callouts = ["ShutdownKillText", "UnstoppableText", "RampageText"];
 const wave7Words = ["SHUTDOWN", "UNSTOPPABLE", "ON A RAMPAGE"];

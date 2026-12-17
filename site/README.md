@@ -18,7 +18,8 @@ Source: https://github.com/Bindles/ReloadRumble
 ```
 public/index.html        the page, including the Rumble Run section
 public/styles.css        the design system, layout and Rumble Run styles
-public/app.js            HUD simulation, tier explorer, map layers, Rumble Run demo, reveal, counters
+public/app.js            HUD simulation, tier explorer, map layers, reveal, counters
+public/rumble-run.js     Rumble Run arcade demo (score, events, rival timers, recap)
 public/arena-map.svg     generated from the Verse Placements table (80 rows, 8 part types)
 public/fonts.css         self-hosted font faces
 public/fonts/            Inter, Space Grotesk, JetBrains Mono (latin subsets)

@@ -103,7 +103,7 @@ Controls are the Fortnite defaults. Building, harvesting and fall damage are off
 | Career | Session wins, kills and best streak | Repo; compile pending |
 | Onboarding | Match-start rules banner and `RAMP AHEAD` hint at 10 s | Repo; compile pending |
 | Game feel | Low-health cue, leader banner, five-second warning, ramp hint, kill banner, SHUTDOWN and streak milestone callouts | Repo; compile pending |
-| SHUTDOWN | Eliminate a player on a 3+ kill streak; the kill banner starts with SHUTDOWN | Repo; compile pending |
+| SHUTDOWN | Eliminate a player on a 3+ kill streak; the kill banner starts with SHUTDOWN (revenge, first blood and match point keep precedence) | Repo; compile pending |
 | Streak milestones | 3-4 kills: ON FIRE; 5-7: UNSTOPPABLE; 8+: ON A RAMPAGE | Repo; compile pending |
 | Lane guides | Six plates from the SW/NW decks to the nearest ramps | Repo; compile pending |
 | 80 props | 40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide | Repo; compile pending |
