@@ -53,7 +53,7 @@ The plan layer is toggled by the **Dressing** chip on the site. The SVG labels i
 
 ### Ramps
 
-- **Plan:** four amber slatted ramps with a hazard strip at the low edge, a hazard strip at the top, an extra low chevron and six rail posts per ramp.
+- **Plan:** four amber slatted ramps with a hazard strip at the low edge, a hazard strip at the top, an extra low chevron and six rail posts per ramp. The east and west ramp labels sit in the clear gap between the cover containers.
 - **UEFN:** keep the four ramp rows and `RampCenterZ = -72`. Add hazard decals at the low edge on the floor (512 x 64 cm, centered at +/-1158 cm on the axes). Add thin rail posts or side strips only if they do not narrow the 512 cm ramp mouth. Keep the ramp top flush at Z = 128.
 
 ### Cover ring and edge cover

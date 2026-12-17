@@ -332,8 +332,8 @@ const deckPill = (x, y, text) => {
 const rampLabels = [
   { x: px(0), y: py(1118) - 15, text: "RAMP 90°" },
   { x: px(0), y: py(-1118) + 24, text: "RAMP 270°" },
-  { x: px(1118) - 58, y: py(0) + 68, text: "RAMP 0°" },
-  { x: px(-1118) + 59, y: py(0) + 68, text: "RAMP 180°" },
+  { x: px(1118) + 58, y: py(0) + 4, text: "RAMP 0°" },
+  { x: px(-1118) - 58, y: py(0) + 4, text: "RAMP 180°" },
 ];
 
 const octagon = Array.from({ length: 8 }, (_, k) => {
