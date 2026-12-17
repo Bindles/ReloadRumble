@@ -1,5 +1,6 @@
 /* ReloadRumble — Rumble Run arcade demo. No dependencies.
-   Rules live in rumble-engine.js; this file owns the DOM and the 100 ms timer. */
+   Rules live in rumble-engine.js; sound and effects in rumble-fx.js;
+   this file owns the DOM and the 100 ms timer. */
 (() => {
   "use strict";
 
@@ -11,6 +12,8 @@
 
   const rrVitals = rrRoot.querySelector(".rr-vitals");
   const rrRows = $$(".rr-row", rrRoot).map((row) => ({ row, key: row.dataset.rrPlayer }));
+  const rrArena = $(".rr-arena", rrRoot);
+  const rrClock = $(".rr-clock", rrRoot);
 
   const rrKill = $("#rrKill");
   const rrReset = $("#rrReset");
@@ -34,6 +37,8 @@
   const rrPitch = $("#rrPitch");
   const rrPositionLabel = $("#rrPositionLabel");
   const rrYouMarker = $("#rrYouMarker");
+  const rrVantaMarker = $("#rrVantaMarker");
+  const rrKiloMarker = $("#rrKiloMarker");
   const rrRecap = $("#rrRecap");
   const rrRecapText = $("#rrRecapText");
   const rrRecapCareer = $("#rrRecapCareer");
@@ -41,6 +46,9 @@
   const rrFloor = $("#rrFloor");
   const rrPlatform = $("#rrPlatform");
   const rrHint = $("#rrHint");
+  const rrFeed = $("#rrFeed");
+  const rrSound = $("#rrSound");
+  const rrSoundLabel = $("#rrSoundLabel");
 
   // Read the tier ladder from the arsenal cards so the demo cannot drift.
   const RR_TIERS = $$(".tier-card")
@@ -54,9 +62,45 @@
   if (RR_TIERS.length === 0 || !window.RumbleEngine) return;
 
   const engine = window.RumbleEngine.createMatch({ tiers: RR_TIERS });
-  const { GOAL: RR_GOAL, TIME: RR_TIME, RELOAD: RR_RELOAD, pad: rrPad, clock: rrClock } = window.RumbleEngine;
+  const { GOAL: RR_GOAL, TIME: RR_TIME, RELOAD: RR_RELOAD, pad: rrPad, clock: rrClockText } = window.RumbleEngine;
   const rr = engine.state;
+
+  let soundOn = true;
+  try {
+    soundOn = window.localStorage.getItem("rr-sound") !== "off";
+  } catch {
+    // Storage can be blocked in private or embedded views; keep sound on.
+  }
+  const fx = window.RumbleFX
+    ? window.RumbleFX.create({
+        shell: rrRoot,
+        arena: rrArena,
+        pitch: rrPitch,
+        feed: rrFeed,
+        markers: { vanta: rrVantaMarker, kilo: rrKiloMarker },
+        reduceMotion,
+        soundOn,
+      })
+    : {
+        setSound: () => {},
+        confirm: () => {},
+        tap: () => {},
+        kill: () => {},
+        reload: () => {},
+        rival: () => {},
+        eventStart: () => {},
+        eventEnd: () => {},
+        warning: () => {},
+        tick: () => {},
+        end: () => {},
+        reset: () => {},
+      };
+
   let rrTimerId = null;
+  let rrLastYou = 0;
+  let rrLastVanta = 0;
+  let rrLastKilo = 0;
+  let rrLastTickSec = null;
 
   const rrText = (el, text) => {
     if (el && el.textContent !== text) el.textContent = text;
@@ -66,12 +110,31 @@
     const next = `${Math.max(0, Math.min(100, value))}%`;
     if (el.style.getPropertyValue("--v") !== next) el.style.setProperty("--v", next);
   };
+  const rrBump = (el) => {
+    if (!el || reduceMotion) return;
+    el.classList.remove("is-bumped");
+    void el.offsetWidth;
+    el.classList.add("is-bumped");
+  };
+  const rrSyncSound = () => {
+    if (rrSound) {
+      rrSound.setAttribute("aria-pressed", String(soundOn));
+      rrSound.setAttribute("aria-label", soundOn ? "Mute arcade sound" : "Turn arcade sound on");
+    }
+    rrText(rrSoundLabel, soundOn ? "SOUND ON" : "SOUND OFF");
+  };
   const rrSetBanner = (kicker, text, mode = "") => {
     rrText(rrKicker, kicker);
     rrText(rrBannerText, text);
     rrBanner?.classList.toggle("is-event", mode === "event");
     rrBanner?.classList.toggle("is-win", mode === "win");
     rrBanner?.classList.toggle("is-loss", mode === "loss");
+  };
+  const rrHandleBanner = (banner) => {
+    rrSetBanner(banner.kicker, banner.text, banner.mode);
+    if (banner.kicker === "YARD EVENT INCOMING") fx.warning();
+    else if (banner.kicker === "EVENT OVER") fx.eventEnd();
+    else if (banner.mode === "event") fx.eventStart(banner.kicker);
   };
   const rrClearTimer = () => {
     if (rrTimerId) {
@@ -92,7 +155,32 @@
   };
   const rrRender = () => {
     const remaining = Math.max(0, RR_TIME - rr.elapsed);
-    rrText(rrTimer, rrClock(remaining));
+    rrText(rrTimer, rrClockText(remaining));
+    const urgent = rr.running && !rr.ended && remaining <= 10;
+    const critical = rr.running && !rr.ended && remaining <= 5;
+    if (rrClock) {
+      rrClock.classList.toggle("is-urgent", urgent && !critical);
+      rrClock.classList.toggle("is-critical", critical);
+    }
+    if (critical) {
+      const sec = Math.ceil(remaining);
+      if (sec > 0 && sec !== rrLastTickSec) {
+        if (rrLastTickSec !== null) fx.tick();
+        rrLastTickSec = sec;
+      }
+    }
+    if (rr.score > rrLastYou) rrBump(rrScore);
+    if (rr.vanta > rrLastVanta) {
+      rrBump(rrVanta);
+      if (rr.running) fx.rival("VANTA");
+    }
+    if (rr.kilo > rrLastKilo) {
+      rrBump(rrKilo);
+      if (rr.running) fx.rival("KILO");
+    }
+    rrLastYou = rr.score;
+    rrLastVanta = rr.vanta;
+    rrLastKilo = rr.kilo;
     rrText(rrScore, rrPad(rr.score));
     rrText(rrVanta, rrPad(rr.vanta));
     rrText(rrKilo, rrPad(rr.kilo));
@@ -109,6 +197,8 @@
     rrText(rrGun, tier.name);
     const word = rr.streak >= 8 ? " · ON A RAMPAGE" : rr.streak >= 5 ? " · UNSTOPPABLE" : rr.streak >= 3 ? " · ON FIRE" : "";
     rrText(rrStreak, `STREAK ${rr.streak}${word}`);
+    rrStreak?.classList.toggle("is-fire", rr.streak >= 3 && rr.streak < 8);
+    rrStreak?.classList.toggle("is-rampage", rr.streak >= 8);
     rrText(rrCareer, `${rr.career.wins}W · ${rr.career.kills}K · BEST ${rr.career.best}`);
     const onPlatform = rr.pos === "platform";
     rrPitch?.classList.toggle("is-platform", onPlatform);
@@ -162,13 +252,22 @@
       if (rrRecapText) rrRecapText.textContent = end.recapText;
       if (rrRecapCareer) rrRecapCareer.textContent = end.recapCareer;
     }
+    fx.end(end.result);
     rrRender();
   };
   const rrResetMatch = () => {
     rrClearTimer();
     engine.reset();
+    rrLastYou = 0;
+    rrLastVanta = 0;
+    rrLastKilo = 0;
+    rrLastTickSec = null;
     rrVitals?.classList.remove("is-flash");
+    rrScore?.classList.remove("is-bumped");
+    rrVanta?.classList.remove("is-bumped");
+    rrKilo?.classList.remove("is-bumped");
     if (rrRecap) rrRecap.hidden = true;
+    fx.reset();
     rrSetBanner("READY", "Press ELIMINATE to start the 45-second sprint.");
     rrRender();
   };
@@ -179,26 +278,52 @@
       rrShowEnd(result.ended);
       return;
     }
-    if (result.banner) rrSetBanner(result.banner.kicker, result.banner.text, result.banner.mode);
+    if (result.banner) rrHandleBanner(result.banner);
     rrRender();
   };
   const rrStartMatch = () => {
     if (!engine.start(performance.now())) return;
+    rrLastYou = rr.score;
+    rrLastVanta = rr.vanta;
+    rrLastKilo = rr.kilo;
+    rrLastTickSec = null;
     rrClearTimer();
     rrTimerId = setInterval(rrTick, 100);
   };
   const rrDoKill = () => {
+    const eventId = rr.event?.id || "";
+    const platform = rr.pos === "platform";
     const result = engine.kill();
     if (!result.ok) return;
     rrFlashReload();
+    fx.kill({
+      gained: result.gained,
+      streak: rr.streak,
+      kicker: result.kicker,
+      victim: result.victim,
+      eventId,
+      platform,
+    });
     if (result.ended) {
       rrShowEnd(result.ended);
       return;
     }
+    fx.reload();
     rrSetBanner(result.kicker, result.bannerText, result.mode);
     rrRender();
   };
 
+  rrSound?.addEventListener("click", () => {
+    soundOn = !soundOn;
+    fx.setSound(soundOn);
+    try {
+      window.localStorage.setItem("rr-sound", soundOn ? "on" : "off");
+    } catch {
+      // Ignore blocked storage; the toggle still works for this session.
+    }
+    rrSyncSound();
+    if (soundOn) fx.confirm();
+  });
   rrKill?.addEventListener("click", () => {
     if (rr.ended) return;
     if (!rr.running) rrStartMatch();
@@ -207,12 +332,26 @@
   rrReset?.addEventListener("click", rrResetMatch);
   rrFloor?.addEventListener("click", () => {
     engine.setPosition("floor");
+    fx.tap();
     rrRender();
   });
   rrPlatform?.addEventListener("click", () => {
     engine.setPosition("platform");
+    fx.tap();
     rrRender();
   });
+  window.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (typeof e.key !== "string" || e.key.toLowerCase() !== "f") return;
+    const tag = e.target?.tagName?.toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
+    if (!rrKill) return;
+    const rect = rrRoot.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    e.preventDefault();
+    rrKill.click();
+  });
 
+  rrSyncSound();
   rrResetMatch();
 })();

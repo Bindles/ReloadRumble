@@ -182,9 +182,12 @@
         <div class="rr-shell glass reveal" id="rumbleRun" role="group" aria-label="Rumble Run simulated arcade demo">
           <div class="rr-topbar">
             <span class="rr-demo-tag"><i aria-hidden="true"></i> SIMULATED ARCADE DEMO · NOT GAMEPLAY FOOTAGE</span>
-            <div class="rr-clock" aria-label="Demo clock">
-              <span class="mono-label">CLOCK</span>
-              <strong id="rrTimer">0:45</strong>
+            <div class="rr-top-actions">
+              <button class="rr-sound" id="rrSound" type="button" aria-pressed="true" aria-label="Mute arcade sound"><span class="rr-sound-dot" aria-hidden="true"></span><span id="rrSoundLabel">SOUND ON</span></button>
+              <div class="rr-clock" aria-label="Demo clock">
+                <span class="mono-label">CLOCK</span>
+                <strong id="rrTimer">0:45</strong>
+              </div>
             </div>
           </div>
 
@@ -224,6 +227,7 @@
             </div>
 
             <div class="rr-arena">
+              <div class="rr-fx" id="rrFx" aria-hidden="true"></div>
               <div class="rr-pitch" id="rrPitch" aria-hidden="true">
                 <svg viewBox="0 0 240 176">
                   <polygon points="120,8 198,40 224,98 190,152 120,168 50,152 16,98 42,40" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
@@ -231,8 +235,8 @@
                   <rect class="rr-zone" x="88" y="66" width="64" height="50" rx="6" fill="rgba(56,232,255,0.08)" stroke="currentColor" stroke-width="1.2"/>
                   <text x="120" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" opacity="0.7">HOT ZONE</text>
                   <circle cx="120" cy="144" r="8" fill="currentColor" opacity="0.25"/>
-                  <circle cx="60" cy="54" r="5" fill="currentColor" opacity="0.4"/>
-                  <circle cx="180" cy="54" r="5" fill="currentColor" opacity="0.4"/>
+                  <circle id="rrVantaMarker" cx="60" cy="54" r="5" fill="currentColor" opacity="0.4"/>
+                  <circle id="rrKiloMarker" cx="180" cy="54" r="5" fill="currentColor" opacity="0.4"/>
                   <circle id="rrYouMarker" cx="120" cy="144" r="4" fill="#05070c" stroke="#eef4fc" stroke-width="1.5"/>
                 </svg>
                 <span class="rr-pitch-label" id="rrPositionLabel">YOU · FLOOR</span>
@@ -244,10 +248,12 @@
               </div>
 
               <div class="rr-reload-track" aria-hidden="true"><i id="rrReloadFill"></i></div>
+              <div class="rr-feed" id="rrFeed" aria-hidden="true">YARD FEED · READY</div>
 
               <div class="rr-controls">
                 <button class="btn btn-primary rr-kill" id="rrKill" type="button">Eliminate</button>
                 <button class="rr-reset" id="rrReset" type="button">Reset</button>
+                <span class="rr-hotkey">PRESS <kbd>F</kbd> TO FIRE</span>
               </div>
 
               <div class="rr-options">
@@ -802,6 +808,7 @@
 
   <script src="/app.js" defer></script>
   <script src="/rumble-engine.js" defer></script>
+  <script src="/rumble-fx.js" defer></script>
   <script src="/rumble-run.js" defer></script>
 </body>
 </html>

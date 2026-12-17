@@ -104,7 +104,8 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 | Wave 8 match flow | Late-join reset, generation-guarded event cleanup, guarded streak and leader banners (Verse, compile pending) |
 | Wave 9 level look | Illustrated plan SVG, site map frame, palette art notes (site source, not deployed) |
 | Wave 10 environment | Plan-only dressing layer (floodlights, hazard paint, drains, puddles, container wear, backdrop), site environment strip, UEFN environment art spec (site source, not deployed) |
-| Performance and tests | Lazy map load, 7 SVG symbol groups (173 `<use>`), animation-frame event batching, cached Rumble Run rows, a testable Rumble Run engine, 35 Bun tests including headless Chromium ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)) |
+| Performance and tests | Lazy map load, 7 SVG symbol groups (173 `<use>`), animation-frame event batching, cached Rumble Run rows, a testable Rumble Run engine, 36 Bun tests including headless Chromium ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)) |
+| Fun pass | Arcade sound toggle, synthesized kill, reload and event sounds, hit pop-ups, sparks, screen shake, win confetti, event themes, yard feed and an `F` fire key in `site/public/rumble-fx.js` (site source, not deployed) |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16, checked again 2026-12-17 with no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -279,7 +280,8 @@ Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 202
 - Local preview: `bun site/tools/serve.mjs` → `http://127.0.0.1:4173`
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
 - Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-16 1.1 site is in production and preview; the Wave 7-10 site source is not deployed yet. The game build is still compile pending.
-- Performance and tests: `bun test` runs 35 tests (including Rumble Run engine rules and a headless Chromium check when a browser is available); `bun tools/smoke.js --dry-run` runs them with the consistency check. The map is lazy-loaded near the viewport; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- Performance and tests: `bun test` runs 36 tests (including Rumble Run engine rules and a headless Chromium check when a browser is available); `bun tools/smoke.js --dry-run` runs them with the consistency check. The map is lazy-loaded near the viewport; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- Arcade demo: open the Rumble Run section and press **Eliminate** or **F** to play. Use **SOUND ON/OFF** in the demo bar to mute the synthesized sounds. The arcade layer lives in `site/public/rumble-fx.js` and respects reduced-motion settings.
 
 ## Notes
 

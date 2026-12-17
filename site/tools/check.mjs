@@ -191,6 +191,7 @@ const files = [
   "tests/rumble-engine.test.mjs",
   "tests/browser.test.mjs",
   "site/public/rumble-engine.js",
+  "site/public/rumble-fx.js",
 ];
 const missingFiles = files.filter((p) => !existsSync(join(root, p)));
 ok("new docs and files exist", missingFiles.length === 0, missingFiles.join(", "));
@@ -210,6 +211,7 @@ const perfDoc = readIf("docs/PERFORMANCE.md");
 ok("performance doc has the budgets and test commands", /budget/i.test(perfDoc) && perfDoc.includes("bun test") && /lazy/i.test(perfDoc));
 ok("performance doc names the engine and browser tests", perfDoc.includes("rumble-engine.test.mjs") && perfDoc.includes("browser.test.mjs"));
 ok("README links the performance doc", readme.includes("docs/PERFORMANCE.md"));
+ok("README and docs record the fun pass", /fun pass/i.test(readme) && readme.includes("rumble-fx.js") && /fun pass/i.test(handoffDoc) && /Fun pass \(2026-12-17\)/.test(handoffDoc) && /Fun pass closeout/.test(tasksDoc) && perfDoc.includes("rumble-fx.js"));
 const thumb = readIf("publish/thumbnail.svg");
 ok("thumbnail is an SVG", thumb.includes("<svg"));
 
@@ -247,6 +249,13 @@ ok(
   "site loads the Rumble Run engine before the demo UI",
   engineWired,
   engineWired ? "" : "missing engine script tag, order, or createMatch wiring",
+);
+const fxJs = readIf("site/public/rumble-fx.js");
+const fxWired = html.includes('src="/rumble-fx.js"') && html.indexOf('src="/rumble-fx.js"') < html.indexOf('src="/rumble-run.js"') && html.indexOf('src="/rumble-engine.js"') < html.indexOf('src="/rumble-fx.js"') && fxJs.includes("RumbleFX") && demoJs.includes("window.RumbleFX") && html.includes('id="rrSound"') && html.includes('id="rrFx"') && html.includes('id="rrFeed"');
+ok(
+  "site loads the Rumble Run effects and sound toggle",
+  fxWired,
+  fxWired ? "" : "missing fx script tag, order, or sound/fx/feed markers",
 );
 const wave7Callouts = ["ShutdownKillText", "UnstoppableText", "RampageText"];
 const wave7Words = ["SHUTDOWN", "UNSTOPPABLE", "ON A RAMPAGE"];

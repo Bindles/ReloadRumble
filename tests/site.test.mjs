@@ -8,6 +8,7 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const html = read("site/public/index.html");
 const app = read("site/public/app.js");
 const engine = read("site/public/rumble-engine.js");
+const fx = read("site/public/rumble-fx.js");
 const rumble = read("site/public/rumble-run.js");
 const css = read("site/public/styles.css");
 const fonts = read("site/public/fonts.css");
@@ -16,6 +17,7 @@ describe("site source", () => {
   test("scripts parse", () => {
     expect(() => new Function(app)).not.toThrow();
     expect(() => new Function(engine)).not.toThrow();
+    expect(() => new Function(fx)).not.toThrow();
     expect(() => new Function(rumble)).not.toThrow();
   });
 
@@ -41,12 +43,20 @@ describe("site source", () => {
     expect(html).toContain('<noscript><img src="/arena-map.svg"');
   });
 
-  test("Rumble Run loads the shared engine before its UI and guards DOM writes", () => {
+  test("Rumble Run loads engine and effects before its UI and guards DOM writes", () => {
     expect(html).toContain('<script src="/rumble-engine.js" defer></script>');
-    expect(html.indexOf("src=\"/rumble-engine.js\"")).toBeLessThan(html.indexOf("src=\"/rumble-run.js\""));
+    expect(html).toContain('<script src="/rumble-fx.js" defer></script>');
+    expect(html.indexOf("src=\"/rumble-engine.js\"")).toBeLessThan(html.indexOf("src=\"/rumble-fx.js\""));
+    expect(html.indexOf("src=\"/rumble-fx.js\"")).toBeLessThan(html.indexOf("src=\"/rumble-run.js\""));
     expect(engine).toContain("createMatch");
     expect(engine).toContain("RumbleEngine");
+    expect(fx).toContain("RumbleFX");
+    expect(fx).toContain("AudioContext");
+    expect(fx).toContain("reduceMotion");
     expect(rumble).toContain("window.RumbleEngine.createMatch");
+    expect(rumble).toContain("window.RumbleFX");
+    expect(rumble).toContain("prefers-reduced-motion");
+    expect(rumble).toContain("e.key.toLowerCase() !== \"f\"");
     expect(rumble).toContain("const rrRows =");
     expect(rumble).toContain("const rrVitals =");
     expect(rumble).toContain("engine.kill()");
@@ -54,6 +64,23 @@ describe("site source", () => {
     expect(rumble).toContain("style.getPropertyValue(\"--v\")");
     expect((rumble.match(/\$\$\("\.rr-row", rrRoot\)/g) || []).length).toBe(1);
     expect(rumble).toContain("rrRows.forEach");
+  });
+
+  test("sound toggle, effects layer and feed are wired", () => {
+    expect(html).toContain('id="rrSound"');
+    expect(html).toContain('id="rrSoundLabel"');
+    expect(html).toContain('id="rrFx"');
+    expect(html).toContain('id="rrFeed"');
+    expect(html).toContain("PRESS <kbd>F</kbd> TO FIRE");
+    expect(fx).toContain("rr-popup");
+    expect(fx).toContain("rr-confetti");
+    expect(fx).toContain("rr-spark");
+    expect(rumble).toContain("localStorage");
+    expect(rumble).toContain("fx.kill");
+    expect(rumble).toContain("fx.end");
+    expect(rumble).toContain("fx.reset");
+    expect(rumble).toContain("fx.warning");
+    expect(rumble).toContain("fx.tick");
   });
 
   test("fonts use swap and local files", () => {
@@ -69,6 +96,7 @@ describe("site source", () => {
     for (const ref of new Set(refs)) expect(existsSync(join(root, "site/public", ref))).toBe(true);
     expect(app).not.toMatch(/https?:\/\//);
     expect(engine).not.toMatch(/https?:\/\//);
+    expect(fx).not.toMatch(/https?:\/\//);
     expect(rumble).not.toMatch(/https?:\/\//);
     expect(css.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "")).not.toMatch(/https?:\/\//);
   });
@@ -78,6 +106,10 @@ describe("site source", () => {
     expect(css).toContain(".arena-map.hide-dressing .dressing");
     expect(css).toContain("prefers-reduced-motion");
     expect(css).toContain("will-change: transform");
+    expect(css).toContain('.rr-shell[data-event="GOLDEN GUN"]');
+    expect(css).toContain(".rr-popup");
+    expect(css).toContain(".rr-confetti");
+    expect(css).toContain(".rr-sound");
   });
 
   test("critical page assets stay inside the budget", () => {
@@ -87,6 +119,7 @@ describe("site source", () => {
       "site/public/fonts.css",
       "site/public/app.js",
       "site/public/rumble-engine.js",
+      "site/public/rumble-fx.js",
       "site/public/rumble-run.js",
       "site/public/media/hero-900.jpg",
       "site/public/fonts/inter.woff2",

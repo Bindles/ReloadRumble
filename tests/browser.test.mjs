@@ -190,7 +190,7 @@ const launchBrowser = async () => {
 };
 
 browserTest(
-  "headless Chromium: lazy map, chip load, tooltip, Rumble Run timer and reset",
+  "headless Chromium: lazy map, chips, tooltip, Rumble Run effects, sound, hotkey and timer",
   async () => {
     expect(browserPath).toBeTruthy();
     let server = null;
@@ -203,6 +203,8 @@ browserTest(
       await send("Page.enable");
       await send("Runtime.enable");
       await send("Log.enable");
+      // Raw headless browsers default to reduced motion; test the full effects first.
+      await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 
       const navigate = async (url, marker) => {
         await send("Page.navigate", { url });
@@ -317,7 +319,12 @@ browserTest(
         banner: document.querySelector("#rrBannerText").textContent,
         reset: document.querySelector("#rrReset").textContent,
         recapHidden: document.querySelector("#rrRecap").hidden,
-        engine: typeof window.RumbleEngine?.createMatch
+        engine: typeof window.RumbleEngine?.createMatch,
+        fx: typeof window.RumbleFX?.create,
+        sound: document.querySelector("#rrSound").getAttribute("aria-pressed"),
+        soundLabel: document.querySelector("#rrSoundLabel").textContent,
+        feed: document.querySelector("#rrFeed").textContent,
+        fxChildren: document.querySelector("#rrFx").children.length
       })`);
       expect(initial).toEqual({
         timer: "0:45",
@@ -328,7 +335,26 @@ browserTest(
         reset: "Reset",
         recapHidden: true,
         engine: "function",
+        fx: "function",
+        sound: "true",
+        soundLabel: "SOUND ON",
+        feed: "YARD FEED · READY",
+        fxChildren: 0,
       });
+
+      // Sound toggle switches, saves the choice and switches back.
+      await evaluate(`document.querySelector("#rrSound").click()`);
+      expect(await evaluate(`({
+        pressed: document.querySelector("#rrSound").getAttribute("aria-pressed"),
+        label: document.querySelector("#rrSoundLabel").textContent,
+        stored: localStorage.getItem("rr-sound")
+      })`)).toEqual({ pressed: "false", label: "SOUND OFF", stored: "off" });
+      await evaluate(`document.querySelector("#rrSound").click()`);
+      expect(await evaluate(`({
+        pressed: document.querySelector("#rrSound").getAttribute("aria-pressed"),
+        label: document.querySelector("#rrSoundLabel").textContent,
+        stored: localStorage.getItem("rr-sound")
+      })`)).toEqual({ pressed: "true", label: "SOUND ON", stored: "on" });
 
       await evaluate(`document.querySelector("#rrReset").scrollIntoView({ block: "center" })`);
       await evaluate(`document.querySelector("#rrKill").click()`);
@@ -342,7 +368,13 @@ browserTest(
         reloading: document.querySelector("#rrKill").classList.contains("is-reloading"),
         youBar: parseFloat(document.querySelector("#rrYouBar").style.getPropertyValue("--v")),
         career: document.querySelector("#rrCareer").textContent,
-        hint: document.querySelector("#rrHint").textContent
+        hint: document.querySelector("#rrHint").textContent,
+        popups: document.querySelectorAll("#rrFx .rr-popup").length,
+        sparks: document.querySelectorAll("#rrFx .rr-spark").length,
+        rings: document.querySelectorAll("#rrFx .rr-ring").length,
+        shaking: document.querySelector("#rumbleRun").classList.contains("is-shaking"),
+        feed: document.querySelector("#rrFeed").textContent,
+        vantaHit: document.querySelector("#rrVantaMarker").classList.contains("is-hit")
       })`);
       expect(first.score).toBe("01");
       expect(first.kicker).toBe("FIRST BLOOD");
@@ -354,6 +386,12 @@ browserTest(
       expect(first.youBar).toBeCloseTo(6.667, 2);
       expect(first.career).toBe("0W · 1K · BEST 1");
       expect(first.hint).toBe("Platform kills count 2 during HOT ZONE.");
+      expect(first.popups).toBe(2);
+      expect(first.sparks).toBe(9);
+      expect(first.rings).toBe(1);
+      expect(first.shaking).toBe(true);
+      expect(first.feed).toContain("YOU ➜ VANTA +1");
+      expect(first.vantaHit).toBe(true);
 
       await waitFor(`document.querySelector("#rrKill").textContent === "Eliminate" && document.querySelector("#rrTimer").textContent !== "0:45"`, 3000);
       const ready = await evaluate(`({
@@ -373,20 +411,26 @@ browserTest(
       expect(ready.vanta).toBe("00");
       expect(ready.kilo).toBe("00");
 
-      await evaluate(`document.querySelector("#rrKill").click()`);
+      // Press F (real key events) to fire the second elimination.
+      await send("Input.dispatchKeyEvent", { type: "keyDown", key: "f", code: "KeyF", windowsVirtualKeyCode: 70, nativeVirtualKeyCode: 70 });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", key: "f", code: "KeyF", windowsVirtualKeyCode: 70, nativeVirtualKeyCode: 70 });
       await sleep(80);
       const second = await evaluate(`({
         score: document.querySelector("#rrScore").textContent,
         kicker: document.querySelector("#rrKicker").textContent,
         banner: document.querySelector("#rrBannerText").textContent,
         streak: document.querySelector("#rrStreak").textContent,
-        tier: document.querySelector("#rrTier").textContent
+        tier: document.querySelector("#rrTier").textContent,
+        killoHit: document.querySelector("#rrKiloMarker").classList.contains("is-hit"),
+        feed: document.querySelector("#rrFeed").textContent
       })`);
       expect(second.score).toBe("02");
       expect(second.kicker).toBe("ELIMINATION");
       expect(second.banner).toContain("YOU ELIMINATED KILO · 2/15 +1 · TIER 1/5");
       expect(second.streak).toBe("STREAK 2");
       expect(second.tier).toBe("TIER 1 / 5");
+      expect(second.killoHit).toBe(true);
+      expect(second.feed).toContain("YOU ➜ KILO +1");
 
       await evaluate(`document.querySelector("#rrReset").click()`);
       await sleep(150);
@@ -401,7 +445,11 @@ browserTest(
         disabled: document.querySelector("#rrKill").getAttribute("aria-disabled"),
         reloading: document.querySelector("#rrKill").classList.contains("is-reloading"),
         recapHidden: document.querySelector("#rrRecap").hidden,
-        event: document.querySelector("#rrEvent").textContent
+        event: document.querySelector("#rrEvent").textContent,
+        fxChildren: document.querySelector("#rrFx").children.length,
+        shaking: document.querySelector("#rumbleRun").classList.contains("is-shaking") || document.querySelector("#rumbleRun").classList.contains("is-shaking-big"),
+        eventTheme: document.querySelector("#rumbleRun").dataset.event || "",
+        feed: document.querySelector("#rrFeed").textContent
       })`);
       expect(reset).toEqual({
         timer: "0:45",
@@ -415,6 +463,10 @@ browserTest(
         reloading: false,
         recapHidden: true,
         event: "NO EVENT · YARD QUIET",
+        fxChildren: 0,
+        shaking: false,
+        eventTheme: "",
+        feed: "YARD FEED · READY",
       });
       await sleep(500);
       const stopped = await evaluate(`({
@@ -423,6 +475,33 @@ browserTest(
         vanta: document.querySelector("#rrVanta").textContent
       })`);
       expect(stopped).toEqual({ timer: "0:45", score: "00", vanta: "00" });
+
+      // Reduced motion keeps the feedback text but skips particles, popups and shake.
+      await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+      await navigate(`${base}/?v=browser-reduce-test`, "browser-reduce-test");
+      await evaluate(`document.querySelector("#rumbleRun").scrollIntoView({ block: "center" })`);
+      await sleep(250);
+      expect(await evaluate(`({
+        sound: document.querySelector("#rrSound").getAttribute("aria-pressed"),
+        feed: document.querySelector("#rrFeed").textContent,
+        fxChildren: document.querySelector("#rrFx").children.length
+      })`)).toEqual({ sound: "true", feed: "YARD FEED · READY", fxChildren: 0 });
+      await evaluate(`document.querySelector("#rrKill").click()`);
+      await sleep(80);
+      const reduced = await evaluate(`({
+        score: document.querySelector("#rrScore").textContent,
+        kicker: document.querySelector("#rrKicker").textContent,
+        popups: document.querySelectorAll("#rrFx .rr-popup").length,
+        sparks: document.querySelectorAll("#rrFx .rr-spark").length,
+        shaking: document.querySelector("#rumbleRun").classList.contains("is-shaking") || document.querySelector("#rumbleRun").classList.contains("is-shaking-big"),
+        feed: document.querySelector("#rrFeed").textContent
+      })`);
+      expect(reduced.score).toBe("01");
+      expect(reduced.kicker).toBe("FIRST BLOOD");
+      expect(reduced.popups).toBe(0);
+      expect(reduced.sparks).toBe(0);
+      expect(reduced.shaking).toBe(false);
+      expect(reduced.feed).toContain("YOU ➜ VANTA +1");
       expect(consoleErrors).toEqual([]);
     } finally {
       if (browser) await browser.close().catch(() => {});
