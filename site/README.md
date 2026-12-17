@@ -10,7 +10,7 @@ Source: https://github.com/Bindles/ReloadRumble
 
 - Repo 1.1 + Waves 7-10: 80 arena props, eight part types, six lane guides, HOT ZONE, Solo Lab, recap/rematch, session career stats and onboarding. Wave 7 adds the Rumble Run arcade demo to the page and the Verse has SHUTDOWN, UNSTOPPABLE and ON A RAMPAGE HUD callouts. Wave 8 hardens the match flow, Wave 9 rebuilds the generated plan as a lit, poster-style design view and frames the site map card, and Wave 10 adds the plan-only environment dressing layer, the Dressing chip and the Environment Pass strip.
 - Last live build: 74/74 props, solo session. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17), so the new Verse is not compiled and the 3-player match is still pending.
-- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7-10 site source adds **Rumble Run**, the illustrated plan, the map frame and the environment dressing layer and strip; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page. The 2026-12-17 performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching, worker cache headers and a 22-test Bun suite; see [docs/PERFORMANCE.md](../docs/PERFORMANCE.md).
+- The 2026-12-16 1.1 site is deployed to preview and production. Both say `UEFN COMPILE PENDING` and `3-PLAYER TEST PENDING`. Do not change those labels until the live checks pass. The Wave 7-10 site source adds **Rumble Run**, the illustrated plan, the map frame and the environment dressing layer and strip; it is in the repo and not deployed yet, and production and preview currently show the 2026-12-16 1.1 page. The 2026-12-17 performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching, conservative five-minute static caching and a 36-test Bun suite; a fun pass adds synthesized sound, a sound toggle, hit effects and `F` or tap-the-yard fire controls for Rumble Run. See [docs/PERFORMANCE.md](../docs/PERFORMANCE.md).
 - The repo pill reads `REPO CHECKS PASS` when `bun site/tools/check.mjs` passes.
 
 ## What is here
@@ -21,7 +21,7 @@ public/styles.css        the design system, layout and Rumble Run styles
 public/app.js            HUD simulation, tier explorer, map layers, reveal, counters
 public/rumble-engine.js  Rumble Run rules (match state, events, rivals, endings); shared with Bun tests
 public/rumble-fx.js      Rumble Run sounds and effects (Web Audio, pop-ups, sparks, shake, confetti, yard feed)
-public/rumble-run.js     Rumble Run arcade demo UI (score, sound toggle, hotkey, events, rival timers, recap)
+public/rumble-run.js     Rumble Run arcade demo UI (score, sound toggle, F key, tap-the-yard fire, events, rival timers, recap)
 public/arena-map.svg     illustrated plan generated from the Verse Placements table (80 rows, 8 part types) plus a plan-only environment dressing layer
 public/fonts.css         self-hosted font faces
 public/fonts/            Inter, Space Grotesk, JetBrains Mono (latin subsets)

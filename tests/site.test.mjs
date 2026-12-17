@@ -53,10 +53,13 @@ describe("site source", () => {
     expect(fx).toContain("RumbleFX");
     expect(fx).toContain("AudioContext");
     expect(fx).toContain("reduceMotion");
+    expect(fx).toContain("MASTER_GAIN");
     expect(rumble).toContain("window.RumbleEngine.createMatch");
-    expect(rumble).toContain("window.RumbleFX");
+    expect(rumble).toContain("window.RumbleFX.create");
     expect(rumble).toContain("prefers-reduced-motion");
     expect(rumble).toContain("e.key.toLowerCase() !== \"f\"");
+    expect(rumble).toContain("rrPitch?.addEventListener(\"click\"");
+    expect(rumble).toContain('soundOn ? "ON" : "OFF"');
     expect(rumble).toContain("const rrRows =");
     expect(rumble).toContain("const rrVitals =");
     expect(rumble).toContain("engine.kill()");
@@ -67,8 +70,9 @@ describe("site source", () => {
   });
 
   test("sound toggle, effects layer and feed are wired", () => {
-    expect(html).toContain('id="rrSound"');
-    expect(html).toContain('id="rrSoundLabel"');
+    expect(html).toContain('<button class="rr-sound" id="rrSound" type="button" aria-pressed="true">');
+    expect(html).toContain('id="rrSoundLabel" aria-hidden="true"');
+    expect(html).toContain('id="rrKill" type="button" aria-keyshortcuts="F"');
     expect(html).toContain('id="rrFx"');
     expect(html).toContain('id="rrFeed"');
     expect(html).toContain("PRESS <kbd>F</kbd> TO FIRE");

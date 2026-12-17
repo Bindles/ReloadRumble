@@ -59,7 +59,7 @@
     }))
     .filter((tier) => Number.isFinite(tier.at) && Number.isFinite(tier.tier) && tier.name)
     .sort((a, b) => a.at - b.at);
-  if (RR_TIERS.length === 0 || !window.RumbleEngine) return;
+  if (RR_TIERS.length === 0 || !window.RumbleEngine || !window.RumbleFX) return;
 
   const engine = window.RumbleEngine.createMatch({ tiers: RR_TIERS });
   const { GOAL: RR_GOAL, TIME: RR_TIME, RELOAD: RR_RELOAD, pad: rrPad, clock: rrClockText } = window.RumbleEngine;
@@ -71,30 +71,15 @@
   } catch {
     // Storage can be blocked in private or embedded views; keep sound on.
   }
-  const fx = window.RumbleFX
-    ? window.RumbleFX.create({
-        shell: rrRoot,
-        arena: rrArena,
-        pitch: rrPitch,
-        feed: rrFeed,
-        markers: { vanta: rrVantaMarker, kilo: rrKiloMarker },
-        reduceMotion,
-        soundOn,
-      })
-    : {
-        setSound: () => {},
-        confirm: () => {},
-        tap: () => {},
-        kill: () => {},
-        reload: () => {},
-        rival: () => {},
-        eventStart: () => {},
-        eventEnd: () => {},
-        warning: () => {},
-        tick: () => {},
-        end: () => {},
-        reset: () => {},
-      };
+  const fx = window.RumbleFX.create({
+    shell: rrRoot,
+    arena: rrArena,
+    pitch: rrPitch,
+    feed: rrFeed,
+    markers: { vanta: rrVantaMarker, kilo: rrKiloMarker },
+    reduceMotion,
+    soundOn,
+  });
 
   let rrTimerId = null;
   let rrLastYou = 0;
@@ -117,11 +102,8 @@
     el.classList.add("is-bumped");
   };
   const rrSyncSound = () => {
-    if (rrSound) {
-      rrSound.setAttribute("aria-pressed", String(soundOn));
-      rrSound.setAttribute("aria-label", soundOn ? "Mute arcade sound" : "Turn arcade sound on");
-    }
-    rrText(rrSoundLabel, soundOn ? "SOUND ON" : "SOUND OFF");
+    rrSound?.setAttribute("aria-pressed", String(soundOn));
+    rrText(rrSoundLabel, soundOn ? "ON" : "OFF");
   };
   const rrSetBanner = (kicker, text, mode = "") => {
     rrText(rrKicker, kicker);
@@ -330,6 +312,7 @@
     rrDoKill();
   });
   rrReset?.addEventListener("click", rrResetMatch);
+  rrPitch?.addEventListener("click", () => rrKill?.click());
   rrFloor?.addEventListener("click", () => {
     engine.setPosition("floor");
     fx.tap();

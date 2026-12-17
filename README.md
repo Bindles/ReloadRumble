@@ -6,7 +6,7 @@
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). A repo-only performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching, worker cache headers and a `bun test` suite; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). A repo-only performance and test pass adds lazy map loading, SVG symbols, animation-frame event batching and conservative five-minute static caching; a fun pass adds Rumble Run sound, a sound toggle, hit effects and an `F` or tap-the-yard fire control. The suite has 36 Bun tests; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md). The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 
@@ -105,7 +105,7 @@ The three decks sit at 90°, 210° and 330°; the four ramps sit at 0°, 90°, 1
 | Wave 9 level look | Illustrated plan SVG, site map frame, palette art notes (site source, not deployed) |
 | Wave 10 environment | Plan-only dressing layer (floodlights, hazard paint, drains, puddles, container wear, backdrop), site environment strip, UEFN environment art spec (site source, not deployed) |
 | Performance and tests | Lazy map load, 7 SVG symbol groups (173 `<use>`), animation-frame event batching, cached Rumble Run rows, a testable Rumble Run engine, 36 Bun tests including headless Chromium ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)) |
-| Fun pass | Arcade sound toggle, synthesized kill, reload and event sounds, hit pop-ups, sparks, screen shake, win confetti, event themes, yard feed and an `F` fire key in `site/public/rumble-fx.js` (site source, not deployed) |
+| Fun pass | Arcade sound toggle, synthesized kill, reload and event sounds, hit pop-ups, sparks, screen shake, win confetti, event themes, yard feed and `F` or tap-the-yard fire controls in `site/public/rumble-fx.js` (site source, not deployed) |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16, checked again 2026-12-17 with no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -281,7 +281,7 @@ Production **https://reloadrumble-ky4zxb.freebuff.site** currently shows the 202
 - Rebuild the map from the Verse table: `bun site/tools/build_map.mjs` (writes `site/public/arena-map.svg` and `assets/map_course.svg`)
 - Deploy: use the Sites tool with `site/manifest.json` (preview first, then production). The 2026-12-16 1.1 site is in production and preview; the Wave 7-10 site source is not deployed yet. The game build is still compile pending.
 - Performance and tests: `bun test` runs 36 tests (including Rumble Run engine rules and a headless Chromium check when a browser is available); `bun tools/smoke.js --dry-run` runs them with the consistency check. The map is lazy-loaded near the viewport; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
-- Arcade demo: open the Rumble Run section and press **Eliminate** or **F** to play. Use **SOUND ON/OFF** in the demo bar to mute the synthesized sounds. The arcade layer lives in `site/public/rumble-fx.js` and respects reduced-motion settings.
+- Arcade demo: open the Rumble Run section and press **Eliminate**, press **F**, or tap the yard to play. Use **SOUND ON/OFF** in the demo bar to mute the synthesized sounds; muting also stops sound that is already queued. The arcade layer lives in `site/public/rumble-fx.js` and respects reduced-motion settings.
 
 ## Notes
 

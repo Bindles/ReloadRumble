@@ -251,7 +251,7 @@ ok(
   engineWired ? "" : "missing engine script tag, order, or createMatch wiring",
 );
 const fxJs = readIf("site/public/rumble-fx.js");
-const fxWired = html.includes('src="/rumble-fx.js"') && html.indexOf('src="/rumble-fx.js"') < html.indexOf('src="/rumble-run.js"') && html.indexOf('src="/rumble-engine.js"') < html.indexOf('src="/rumble-fx.js"') && fxJs.includes("RumbleFX") && demoJs.includes("window.RumbleFX") && html.includes('id="rrSound"') && html.includes('id="rrFx"') && html.includes('id="rrFeed"');
+const fxWired = html.includes('src="/rumble-fx.js"') && html.indexOf('src="/rumble-fx.js"') < html.indexOf('src="/rumble-run.js"') && html.indexOf('src="/rumble-engine.js"') < html.indexOf('src="/rumble-fx.js"') && fxJs.includes("RumbleFX") && fxJs.includes("MASTER_GAIN") && demoJs.includes("window.RumbleFX.create") && html.includes('id="rrSound"') && html.includes('id="rrFx"') && html.includes('id="rrFeed"') && html.includes('aria-keyshortcuts="F"');
 ok(
   "site loads the Rumble Run effects and sound toggle",
   fxWired,

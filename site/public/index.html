@@ -183,7 +183,7 @@
           <div class="rr-topbar">
             <span class="rr-demo-tag"><i aria-hidden="true"></i> SIMULATED ARCADE DEMO · NOT GAMEPLAY FOOTAGE</span>
             <div class="rr-top-actions">
-              <button class="rr-sound" id="rrSound" type="button" aria-pressed="true" aria-label="Mute arcade sound"><span class="rr-sound-dot" aria-hidden="true"></span><span id="rrSoundLabel">SOUND ON</span></button>
+              <button class="rr-sound" id="rrSound" type="button" aria-pressed="true"><span class="rr-sound-dot" aria-hidden="true"></span><span>SOUND <span id="rrSoundLabel" aria-hidden="true">ON</span></span></button>
               <div class="rr-clock" aria-label="Demo clock">
                 <span class="mono-label">CLOCK</span>
                 <strong id="rrTimer">0:45</strong>
@@ -228,7 +228,7 @@
 
             <div class="rr-arena">
               <div class="rr-fx" id="rrFx" aria-hidden="true"></div>
-              <div class="rr-pitch" id="rrPitch" aria-hidden="true">
+              <div class="rr-pitch" id="rrPitch" aria-hidden="true" title="Tap the yard to fire">
                 <svg viewBox="0 0 240 176">
                   <polygon points="120,8 198,40 224,98 190,152 120,168 50,152 16,98 42,40" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
                   <path d="M120 8v46M42 40l46 48M198 40l-46 48M50 152l38-56M190 152l-38-56" stroke="currentColor" stroke-width="1" opacity="0.15"/>
@@ -251,7 +251,7 @@
               <div class="rr-feed" id="rrFeed" aria-hidden="true">YARD FEED · READY</div>
 
               <div class="rr-controls">
-                <button class="btn btn-primary rr-kill" id="rrKill" type="button">Eliminate</button>
+                <button class="btn btn-primary rr-kill" id="rrKill" type="button" aria-keyshortcuts="F">Eliminate</button>
                 <button class="rr-reset" id="rrReset" type="button">Reset</button>
                 <span class="rr-hotkey">PRESS <kbd>F</kbd> TO FIRE</span>
               </div>

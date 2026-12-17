@@ -8,18 +8,9 @@
 
   const host = typeof window !== "undefined" ? window : globalThis;
   const create = ({ shell, arena, pitch, feed, markers, reduceMotion = false, soundOn = true } = {}) => {
+    const MASTER_GAIN = 0.2;
     let enabled = soundOn !== false;
-    let layer = null;
-    if (arena) {
-      layer = arena.querySelector(".rr-fx");
-      if (!layer) {
-        layer = document.createElement("div");
-        layer.className = "rr-fx";
-        layer.id = "rrFx";
-        layer.setAttribute("aria-hidden", "true");
-        arena.appendChild(layer);
-      }
-    }
+    const layer = arena ? arena.querySelector(".rr-fx") : null;
 
     const timers = [];
     const later = (fn, ms) => {
@@ -33,6 +24,12 @@
     };
     const clearTimers = () => {
       for (const id of timers.splice(0)) clearTimeout(id);
+    };
+    const mount = (el, ttl) => {
+      if (!layer) return;
+      layer.appendChild(el);
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+      later(() => el.remove(), ttl);
     };
     let shakeTimer = null;
 
@@ -62,7 +59,7 @@
       try {
         ctx = new AudioCtor();
         master = ctx.createGain();
-        master.gain.value = 0.2;
+        master.gain.value = MASTER_GAIN;
         master.connect(ctx.destination);
         const length = Math.max(1, Math.floor(ctx.sampleRate * 0.3));
         noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
@@ -148,9 +145,7 @@
       ring.style.left = `${x}px`;
       ring.style.top = `${y}px`;
       ring.style.borderColor = color;
-      layer.appendChild(ring);
-      ring.addEventListener("animationend", () => ring.remove(), { once: true });
-      later(() => ring.remove(), 620);
+      mount(ring, 620);
     };
 
     const spawnSparks = (x, y, colors) => {
@@ -168,9 +163,7 @@
         spark.style.setProperty("--dy", `${(Math.sin(angle) * dist - 8).toFixed(1)}px`);
         spark.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 300)}deg`);
         spark.style.setProperty("--dur", `${(0.42 + Math.random() * 0.22).toFixed(2)}s`);
-        layer.appendChild(spark);
-        spark.addEventListener("animationend", () => spark.remove(), { once: true });
-        later(() => spark.remove(), 800);
+        mount(spark, 800);
       }
     };
 
@@ -182,9 +175,7 @@
       el.style.left = `${x}px`;
       el.style.top = `${y + offset}px`;
       if (delay) el.style.animationDelay = `${delay}s`;
-      layer.appendChild(el);
-      el.addEventListener("animationend", () => el.remove(), { once: true });
-      later(() => el.remove(), 1100 + delay * 1000);
+      mount(el, 1100 + delay * 1000);
     };
 
     const confetti = () => {
@@ -199,9 +190,7 @@
         bit.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 720)}deg`);
         bit.style.setProperty("--delay", `${(Math.random() * 0.25).toFixed(2)}s`);
         bit.style.setProperty("--dur", `${(0.95 + Math.random() * 0.65).toFixed(2)}s`);
-        layer.appendChild(bit);
-        bit.addEventListener("animationend", () => bit.remove(), { once: true });
-        later(() => bit.remove(), 2400);
+        mount(bit, 2400);
       }
     };
 
@@ -254,9 +243,16 @@
     const setSound = (on) => {
       enabled = Boolean(on);
       if (enabled) ensureAudio();
+      // Gate the master gain so notes already queued go quiet at once.
+      if (master) {
+        try {
+          master.gain.value = enabled ? MASTER_GAIN : 0;
+        } catch {
+          // A closed context stays silent.
+        }
+      }
       return enabled;
     };
-    const isSoundOn = () => enabled;
     const confirm = () => tone({ freq: 660, to: 990, type: "sine", dur: 0.09, gain: 0.09 });
     const tap = () => tone({ freq: 520, to: 700, type: "triangle", dur: 0.05, gain: 0.05 });
 
@@ -332,6 +328,8 @@
 
     const end = (result) => {
       if (shell) {
+        // A match can end during an event; never leave the event glow on the result card.
+        delete shell.dataset.event;
         shell.classList.remove("is-celebrating");
         if (result === "win") {
           void shell.offsetWidth;
@@ -373,7 +371,6 @@
 
     return {
       setSound,
-      isSoundOn,
       confirm,
       tap,
       kill,

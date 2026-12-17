@@ -203,6 +203,21 @@ browserTest(
       await send("Page.enable");
       await send("Runtime.enable");
       await send("Log.enable");
+      // Keep a handle on each Web Audio gain node so the mute gate can be checked.
+      await send("Page.addScriptToEvaluateOnNewDocument", {
+        source: `(() => {
+          window.__rrAudio = { gains: [] };
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (Ctor && Ctor.prototype.createGain) {
+            const original = Ctor.prototype.createGain;
+            Ctor.prototype.createGain = function () {
+              const gain = original.call(this);
+              window.__rrAudio.gains.push(gain);
+              return gain;
+            };
+          }
+        })();`,
+      });
       // Raw headless browsers default to reduced motion; test the full effects first.
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 
@@ -323,6 +338,8 @@ browserTest(
         fx: typeof window.RumbleFX?.create,
         sound: document.querySelector("#rrSound").getAttribute("aria-pressed"),
         soundLabel: document.querySelector("#rrSoundLabel").textContent,
+        soundName: document.querySelector("#rrSound").getAttribute("aria-label"),
+        shortcuts: document.querySelector("#rrKill").getAttribute("aria-keyshortcuts"),
         feed: document.querySelector("#rrFeed").textContent,
         fxChildren: document.querySelector("#rrFx").children.length
       })`);
@@ -337,7 +354,9 @@ browserTest(
         engine: "function",
         fx: "function",
         sound: "true",
-        soundLabel: "SOUND ON",
+        soundLabel: "ON",
+        soundName: null,
+        shortcuts: "F",
         feed: "YARD FEED · READY",
         fxChildren: 0,
       });
@@ -348,16 +367,40 @@ browserTest(
         pressed: document.querySelector("#rrSound").getAttribute("aria-pressed"),
         label: document.querySelector("#rrSoundLabel").textContent,
         stored: localStorage.getItem("rr-sound")
-      })`)).toEqual({ pressed: "false", label: "SOUND OFF", stored: "off" });
+      })`)).toEqual({ pressed: "false", label: "OFF", stored: "off" });
       await evaluate(`document.querySelector("#rrSound").click()`);
       expect(await evaluate(`({
         pressed: document.querySelector("#rrSound").getAttribute("aria-pressed"),
         label: document.querySelector("#rrSoundLabel").textContent,
         stored: localStorage.getItem("rr-sound")
-      })`)).toEqual({ pressed: "true", label: "SOUND ON", stored: "on" });
+      })`)).toEqual({ pressed: "true", label: "ON", stored: "on" });
+      const audio = await evaluate(`({
+        gains: window.__rrAudio?.gains.length || 0,
+        master: Math.round((window.__rrAudio?.gains[0]?.gain.value ?? -1) * 100) / 100
+      })`);
+      expect(audio.gains).toBeGreaterThanOrEqual(1);
+      expect(audio.master).toBe(0.2);
 
       await evaluate(`document.querySelector("#rrReset").scrollIntoView({ block: "center" })`);
-      await evaluate(`document.querySelector("#rrKill").click()`);
+      const firstFx = await evaluate(`(() => {
+        document.querySelector("#rrKill").click();
+        return {
+          score: document.querySelector("#rrScore").textContent,
+          popups: document.querySelectorAll("#rrFx .rr-popup").length,
+          sparks: document.querySelectorAll("#rrFx .rr-spark").length,
+          rings: document.querySelectorAll("#rrFx .rr-ring").length,
+          shaking: document.querySelector("#rumbleRun").classList.contains("is-shaking"),
+          feed: document.querySelector("#rrFeed").textContent,
+          vantaHit: document.querySelector("#rrVantaMarker").classList.contains("is-hit")
+        };
+      })()`);
+      expect(firstFx.score).toBe("01");
+      expect(firstFx.popups).toBe(2);
+      expect(firstFx.sparks).toBe(9);
+      expect(firstFx.rings).toBe(1);
+      expect(firstFx.shaking).toBe(true);
+      expect(firstFx.feed).toContain("YOU ➜ VANTA +1");
+      expect(firstFx.vantaHit).toBe(true);
       await sleep(80);
       const first = await evaluate(`({
         score: document.querySelector("#rrScore").textContent,
@@ -368,13 +411,7 @@ browserTest(
         reloading: document.querySelector("#rrKill").classList.contains("is-reloading"),
         youBar: parseFloat(document.querySelector("#rrYouBar").style.getPropertyValue("--v")),
         career: document.querySelector("#rrCareer").textContent,
-        hint: document.querySelector("#rrHint").textContent,
-        popups: document.querySelectorAll("#rrFx .rr-popup").length,
-        sparks: document.querySelectorAll("#rrFx .rr-spark").length,
-        rings: document.querySelectorAll("#rrFx .rr-ring").length,
-        shaking: document.querySelector("#rumbleRun").classList.contains("is-shaking"),
-        feed: document.querySelector("#rrFeed").textContent,
-        vantaHit: document.querySelector("#rrVantaMarker").classList.contains("is-hit")
+        hint: document.querySelector("#rrHint").textContent
       })`);
       expect(first.score).toBe("01");
       expect(first.kicker).toBe("FIRST BLOOD");
@@ -386,12 +423,6 @@ browserTest(
       expect(first.youBar).toBeCloseTo(6.667, 2);
       expect(first.career).toBe("0W · 1K · BEST 1");
       expect(first.hint).toBe("Platform kills count 2 during HOT ZONE.");
-      expect(first.popups).toBe(2);
-      expect(first.sparks).toBe(9);
-      expect(first.rings).toBe(1);
-      expect(first.shaking).toBe(true);
-      expect(first.feed).toContain("YOU ➜ VANTA +1");
-      expect(first.vantaHit).toBe(true);
 
       await waitFor(`document.querySelector("#rrKill").textContent === "Eliminate" && document.querySelector("#rrTimer").textContent !== "0:45"`, 3000);
       const ready = await evaluate(`({
@@ -476,6 +507,55 @@ browserTest(
       })`);
       expect(stopped).toEqual({ timer: "0:45", score: "00", vanta: "00" });
 
+      // Tap the pitch to start, then click to 15. The win lands during the first event,
+      // so the event theme must clear and the win fanfare must use confetti.
+      let sawEvent = false;
+      let win = null;
+      for (let shot = 0; shot < 15; shot++) {
+        await waitFor(`document.querySelector("#rrKill").textContent === "Eliminate"`, 3000);
+        const themeBefore = await evaluate(`document.querySelector("#rumbleRun").dataset.event || ""`);
+        if (shot === 0) await evaluate(`document.querySelector("#rrPitch").click()`);
+        else await evaluate(`document.querySelector("#rrKill").click()`);
+        await sleep(70);
+        const state = await evaluate(`({
+          score: document.querySelector("#rrScore").textContent,
+          ended: document.querySelector("#rrReset").textContent === "Rematch",
+          event: document.querySelector("#rumbleRun").dataset.event || "",
+          confetti: document.querySelectorAll("#rrFx .rr-confetti").length,
+          recapHidden: document.querySelector("#rrRecap").hidden,
+          killText: document.querySelector("#rrKill").textContent,
+          feed: document.querySelector("#rrFeed").textContent
+        })`);
+        if (state.event) sawEvent = true;
+        if (state.ended) {
+          win = { ...state, themeBefore };
+          break;
+        }
+      }
+      expect(sawEvent).toBe(true);
+      expect(win).not.toBeNull();
+      expect(win.score).toBe("15");
+      expect(win.killText).toBe("Match over");
+      expect(win.recapHidden).toBe(false);
+      expect(win.themeBefore).not.toBe("");
+      expect(win.event).toBe("");
+      expect(win.confetti).toBeGreaterThan(0);
+      expect(win.feed).toContain("YOU WIN");
+
+      // Muting during the win fanfare gates the master gain; unmuting restores it.
+      await evaluate(`document.querySelector("#rrSound").click()`);
+      expect(await evaluate(`({
+        pressed: document.querySelector("#rrSound").getAttribute("aria-pressed"),
+        label: document.querySelector("#rrSoundLabel").textContent,
+        gain: window.__rrAudio?.gains[0]?.gain.value ?? -1
+      })`)).toEqual({ pressed: "false", label: "OFF", gain: 0 });
+      await evaluate(`document.querySelector("#rrSound").click()`);
+      expect(await evaluate(`({
+        pressed: document.querySelector("#rrSound").getAttribute("aria-pressed"),
+        label: document.querySelector("#rrSoundLabel").textContent,
+        gain: Math.round((window.__rrAudio?.gains[0]?.gain.value ?? -1) * 100) / 100
+      })`)).toEqual({ pressed: "true", label: "ON", gain: 0.2 });
+
       // Reduced motion keeps the feedback text but skips particles, popups and shake.
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
       await navigate(`${base}/?v=browser-reduce-test`, "browser-reduce-test");
@@ -512,5 +592,5 @@ browserTest(
       }
     }
   },
-  60_000,
+  75_000,
 );
