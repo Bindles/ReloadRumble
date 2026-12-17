@@ -441,7 +441,7 @@ reload_rumble_device := class(creative_device):
                 if (set MaxTiers[Killer] = MaxInt(GetMaxTier(Killer), TierIndexForScore(NewScore) + 1)) {}
                 if (set CareerKills[Killer] = GetCareerKills(Killer) + 1) {}
                 if (set CareerBestStreak[Killer] = MaxInt(GetCareerBestStreak(Killer), GetStreak(Killer))) {}
-                UpdateLeader()
+                QueueLeader(KillTick, GetStreak(Killer) >= 3)
                 RefreshBoard()
                 if (not PracticeMode?):
                     if (NewScore >= EliminationsToWin):
@@ -872,12 +872,24 @@ reload_rumble_device := class(creative_device):
         else:
             B
 
-    UpdateLeader() : void =
+    # Queue the leader banner for after the kill banner. When the same kill also
+    # earns a streak banner, the leader banner waits for that too.
+    QueueLeader(Tick:int, AfterStreak:logic) : void =
         Top := GetTopScore()
         if (Top > LastTopScore):
             set LastTopScore = Top
-            if (NewLeader := FindPlayerWithScore(Top)?):
-                EventHud.Show(LeaderText(NewLeader), ?DisplayTime := 2.5)
+            if (AfterStreak?):
+                spawn { ShowLeaderBanner(Tick, MatchGeneration, 7.2) }
+            else:
+                spawn { ShowLeaderBanner(Tick, MatchGeneration, 4.5) }
+
+    # Show the leader only if the same match is running and no newer kill landed.
+    ShowLeaderBanner(Tick:int, Gen:int, Delay:float)<suspends> : void =
+        Sleep(Delay)
+        if (MatchRunning?, Gen = MatchGeneration, KillTick = Tick):
+            Top := GetTopScore()
+            if (Top > 0, Leader := FindPlayerWithScore(Top)?):
+                EventHud.Show(LeaderText(Leader), ?DisplayTime := 2.5)
 
     # ----------------------------- finish ------------------------------
 

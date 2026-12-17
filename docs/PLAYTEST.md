@@ -129,7 +129,8 @@ A check passes only when every expected result in its section happens. A partial
 - A's score goes from 0 to 1.
 - A has full health and full shield.
 - The old gun is removed and a fresh tier-1 pistol is equipped.
-- The banner shows `A ELIMINATED B 1/15 TIER 1/5 PISTOL RELOADED`.
+- The first kill of a match shows `FIRST BLOOD   A ELIMINATED B 1/15   TIER 1/5 PISTOL   RELOADED`; later normal kills show `A ELIMINATED B ...` with the score, tier, gun and reload tag.
+- The kill banner stays for its full time; the leader banner (`A TAKES THE LEAD`) follows it, not over it.
 - The board updates to `A 1`.
 - The new gun fires and reloads normally.
 
@@ -199,6 +200,7 @@ A check passes only when every expected result in its section happens. A partial
 - A's eighth consecutive kill shows `A IS ON A RAMPAGE 8 IN A ROW` after the kill banner; the streak banner reads `UNSTOPPABLE` at 5-7 kills.
 - The win banner shows the match-best streak.
 - The streak banner does not show for a kill that lands after a newer kill (the tick guard).
+- When a kill both extends the lead and earns a streak banner, the leader banner follows the streak banner. A newer kill cancels the pending leader banner.
 
 **Fail if:** revenge does not show, the streak counts across deaths, the `ON FIRE`, `UNSTOPPABLE` or `ON A RAMPAGE` milestone is missing or wrong, `SHUTDOWN` is missing when a 3+ streak is ended, or the win banner shows the wrong best streak.
 

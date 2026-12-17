@@ -6,7 +6,7 @@
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 + Wave 7 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features and the Wave 7 fun pass. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Wave 7 + Wave 8 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass and the Wave 8 match-flow fixes. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 
@@ -252,7 +252,7 @@ The 2026-12-17 repo pass adds the Rumble Run site demo, the `SHUTDOWN` / `UNSTOP
 
 ## 1.0 readiness
 
-The 2026-12-17 follow-up fixes late-join and returning-player state, generation-guards event cleanup and delayed streak banners, and corrects the End Game timing notes. The UEFN MCP is still offline, so the compile, live smoke, 3-player match and Epic publish remain pending.
+The 2026-12-17 follow-up fixes late-join and returning-player state, generation-guards event cleanup and delayed streak banners, queues the leader banner after the kill banner so it cannot replace it, and corrects the End Game timing notes. The UEFN MCP is still offline, so the compile, live smoke, 3-player match and Epic publish remain pending.
 
 ## Website
 

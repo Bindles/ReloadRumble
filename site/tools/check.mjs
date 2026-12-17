@@ -98,10 +98,30 @@ const missingFeatures = features.filter((f) => !game.includes(f));
 ok("gameplay has the new features", missingFeatures.length === 0, missingFeatures.join(", "));
 ok("gameplay has the leader cue", game.includes("TAKES THE LEAD") || game.includes("LEADER"));
 const joinBlock = game.slice(game.indexOf("OnPlayerJoined(Player:player)"), game.indexOf("OnPlayerLeft(Player:player)"));
-ok("late join resets player match state", joinBlock.includes("ResetPlayerMatchState(Player)"));
+const resetBlock = game.slice(game.indexOf("ResetPlayerMatchState(Player:player)"), game.indexOf("OnPlayerJoined(Player:player)"));
+ok(
+  "late join resets player match state",
+  joinBlock.includes("ResetPlayerMatchState(Player)") &&
+    ["set Scores", "set Streaks", "set LastKiller", "set BestStreaks", "set Revenges", "set MaxTiers"].every((s) => resetBlock.includes(s)),
+);
 const eventBlock = game.slice(game.indexOf("RunRandomEvent(Gen:int)"), game.indexOf("EventFiveWarning(Gen:int"));
-ok("event cleanup is generation guarded", (eventBlock.match(/if \(Gen = MatchGeneration\):/g) || []).length >= 3);
-ok("streak banner checks match generation", /ShowStreak\(Agent:agent, Streak:int, Tick:int, Gen:int\)/.test(game));
+const eventGuards = (eventBlock.match(/Sleep\([A-Za-z]+Seconds\)\s*\n\s*if \(Gen = MatchGeneration\):/g) || []).length;
+ok("event cleanup is generation guarded", eventGuards === 3, `${eventGuards} of 3`);
+const streakBlock = game.slice(game.indexOf("ShowStreak(Agent:agent, Streak:int, Tick:int, Gen:int)"), game.indexOf("ShowKillBanner(Killer:agent"));
+ok(
+  "streak banner checks match generation",
+  /if \(MatchRunning\?, Gen = MatchGeneration, KillTick = Tick, GetStreak\(Agent\) = Streak\):/.test(streakBlock),
+);
+const scoreBlock = game.slice(game.indexOf("ScoreElimination(Killer:agent, Victim:agent)"), game.indexOf("NextScore(OldScore:int"));
+ok(
+  "leader banner is queued after the kill banner",
+  scoreBlock.includes("QueueLeader(KillTick, GetStreak(Killer) >= 3)") && !scoreBlock.includes("EventHud.Show(LeaderText"),
+);
+const leaderBlock = game.slice(game.indexOf("QueueLeader(Tick:int"), game.indexOf("# ----------------------------- finish"));
+ok(
+  "leader banner checks match generation",
+  leaderBlock.includes("Sleep(Delay)") && /if \(MatchRunning\?, Gen = MatchGeneration, KillTick = Tick\):/.test(leaderBlock),
+);
 
 // 8. New docs, publish pack and smoke test
 const files = [

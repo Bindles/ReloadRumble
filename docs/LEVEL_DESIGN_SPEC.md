@@ -2,7 +2,7 @@
 
 Shatter Yard is the arena for **Reload Rumble**, a 3-player free-for-all in UEFN. This spec is the design contract for the repo 1.1 map `ReloadRumble_Built`. It quotes the live project, the Verse source and the task board. The placement table in `Verse/ReloadRumble/rr_arena.verse` is the single source of truth for the 80 props.
 
-> **Repo 1.1 + Wave 7 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design and the Wave 7 HUD callouts; the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Wave 7 + Wave 8 status (2026-12-17): compile pending.** The last live build (2026-12-15) was 74/74. This spec describes the 80-prop repo 1.1 design, the Wave 7 HUD callouts and the Wave 8 match-flow fixes; the new code is not compiled or live yet. The 3-player match is still pending.
 
 Live project: `ReloadRumble_Built` at `C:/Users/B1NDL/OneDrive/Documents/ChatGPT/Rapid 1v1 ZB Endless/ReloadRumble_Built`. Content root `fd151410-25c8-423e-8388-58c1fba598bf`. Map `/fd151410-25c8-423e-8388-58c1fba598bf/ReloadRumble_Built`. Template: UEFN FirstIsland.
 
@@ -48,7 +48,7 @@ These rules come from `Verse/ReloadRumble/reload_rumble.verse` and the live `RR_
 - **Onboarding:** the match-start banner adds `TIER UP EVERY 3 KILLS`; a `RAMP AHEAD` banner points to the lane guides 10 seconds into the match.
 - **Overtime:** if time expires with a tie, the next elimination wins. If nobody scores for 2 more minutes, the top score wins. A still-tied match is a draw.
 - **Last standing:** if a match that had 2 or more players drops to 1 player, that player wins.
-- **Callouts:** first blood, match point, revenge, kill streak (`ON FIRE` at 3-4, `UNSTOPPABLE` at 5-7, `ON A RAMPAGE` at 8+), `SHUTDOWN` when ending a victim's 3+ streak, 60/30/10 second warnings, player-left banner, win banner with the match-best streak, leader banner, event 5-second warning, low-health cue, ramp hint, recap and career lines. The Wave 7 callouts are HUD-only and add no devices or tunables.
+- **Callouts:** first blood, match point, revenge, kill streak (`ON FIRE` at 3-4, `UNSTOPPABLE` at 5-7, `ON A RAMPAGE` at 8+), `SHUTDOWN` when ending a victim's 3+ streak, 60/30/10 second warnings, player-left banner, win banner with the match-best streak, leader banner (after the kill banner), event 5-second warning, low-health cue, ramp hint, recap and career lines. The Wave 7 callouts are HUD-only and add no devices or tunables.
 - **Respawn safety net:** if the island does not bring a player back, Verse force-spawns them after 6 seconds.
 
 ## 3. Map geometry and dimensions
@@ -337,6 +337,7 @@ Feedback rules:
 
 - The board uses `DisplayTime = 3.0` on the device, but Verse sets the display time on every `Show` call. The board is shown with `DisplayTime := 0.0` so it stays until the next refresh.
 - The banner display times from `reload_rumble.verse`: 6.0 for match start and the practice start; 4.0 for first blood, Golden Gun and Double Reload; 3.5 for revenge; 3.0 for kill (including SHUTDOWN) and match point, join, leave, catch-up, the 60/30/10 second warnings, event over and the ramp hint; 2.5 for inbound event warning, victim down, streak, leader and event 5-second warning; 1.5 for the low-health cue; 5.0 for overtime; and 0.0 for the win/draw banner, recap, career, rematch and practice board.
+- The leader banner is queued after the kill banner: it shows 4.5 seconds after a kill, or 7.2 seconds when a streak banner for the same kill is due. It shows only if the same match is running and no newer kill landed, and it names the top player at that time. A winning kill ends the match and skips it.
 - The board has no sound. The banner uses the default `Message - Important` cue; kill banners use the same HUD cue, so there is no dedicated kill-confirm sound.
 - The two devices must stay on different layers. If they share a layer, the board and the banner replace each other.
 - The 1.1 banners use short display times; the recap stays until the rematch or the end. Check `reload_rumble.verse` for the exact values after the next compile.
@@ -400,7 +401,7 @@ Match checks (not yet run with 3 live players):
 14. Career: 6 seconds into the next match, the `CAREER` line shows the session wins, kills and best streak.
 15. Lane guides: walk from the south-west and north-west decks. The red path leads to the west and east ramps.
 16. Onboarding: the match-start banner includes `TIER UP EVERY 3 KILLS`; the `RAMP AHEAD` banner shows at 10 seconds.
-17. Game feel: take damage below 30% health; `LOW HEALTH FIND COVER` shows once per spawn. The leader banner shows when the top score moves.
+17. Game feel: take damage below 30% health; `LOW HEALTH FIND COVER` shows once per spawn. The leader banner shows after the kill banner when the top score moves, not over it.
 18. Shutdown: end a player who has a 3+ kill streak; the kill banner starts `SHUTDOWN ...`. First blood and match point keep precedence.
 
 ## 11. Known limits and risks

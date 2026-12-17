@@ -19,12 +19,12 @@ This board is the contract for the work. Every card has one owner and one file s
 
 The old `ReloadRumble` folder is the first attempt and fails local validation. The `ReloadRumble_old` folder is kept. Do not use either as the live project. RapidHub is off limits.
 
-## Repo 1.1 + Wave 7 status (2026-12-17, compile pending)
+## Repo 1.1 + Wave 7 + Wave 8 status (2026-12-17, compile pending)
 
 | Item | Value |
 | --- | --- |
 | Props | 80 (40 wall, 9 platform, 4 ramp, 3 deck, 9 cover, 6 edge, 3 tower, 6 lane guide) |
-| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo |
+| New features | HOT ZONE, Solo Lab, recap/rematch, session career, onboarding, lane guides; Wave 7 adds SHUTDOWN, UNSTOPPABLE, ON A RAMPAGE and the Rumble Run site demo; Wave 8 adds late-join reset, guarded event cleanup, and guarded streak and leader banners |
 | UEFN MCP | Offline; compile and live smoke retried 2026-12-16; checked again 2026-12-17, no connection |
 | Last live build | 74/74 (2026-12-15) |
 | 3-player match | Pending |
@@ -322,12 +322,12 @@ The 2026-12-17 follow-up asks to keep improving toward a 1.0 release. The UEFN M
 
 ### Wave 8 contract
 
-- **Match robustness (Card 19):** Late joiners and returning players start each match clean: score 0, streak 0, last killer self, best streak 0, revenges 0 and max tier 0. Career stats are kept. Event cleanup checks the match generation so an old event timer cannot clear a new match's event. The delayed streak banner checks the match generation and that the player still has that streak. No rule, device, tunable or prop changes.
+- **Match robustness (Card 19):** Late joiners and returning players start each match clean: score 0, streak 0, last killer self, best streak 0, revenges 0 and max tier 0. Career stats are kept. Event cleanup checks the match generation so an old event timer cannot clear a new match's event. The delayed streak banner checks the match generation and that the player still has that streak. The leader banner waits for the kill banner (and any streak banner for the same kill), then checks the match generation and kill tick before it shows. No rule, device, tunable or prop changes.
 - **Docs and checks (Card 20):** Correct the End Game timing, the event test timing and the late-join test. Add static checks for the three Verse guards.
 
 ### Wave 8 closeout
 
-Wave 8 is complete in the repo (2026-12-17). `ResetPlayerMatchState` now initializes all per-match player state on join, so a late or returning player starts at score 0 with clean streak and revenge state. `RunRandomEvent` clears its own event only when the match generation is unchanged, and `ShowStreak` checks the generation and the current streak. The test docs now match the Verse timing. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The compile, live smoke, 3-player match, Epic publish and Wave 7 site deploy remain pending.
+Wave 8 is complete in the repo (2026-12-17). `ResetPlayerMatchState` now initializes all per-match player state on join, so a late or returning player starts at score 0 with clean streak and revenge state. `RunRandomEvent` clears its own event only when the match generation is unchanged, and `ShowStreak` checks the generation and the current streak. `QueueLeader` and `ShowLeaderBanner` defer the leader banner until after the kill banner and any streak banner, and skip it when the match ends or a newer kill lands. The test docs now match the Verse timing. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The compile, live smoke, 3-player match, Epic publish and Wave 7 site deploy remain pending.
 
 ## Rules for every card
 
