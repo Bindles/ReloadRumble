@@ -91,9 +91,9 @@ The plan layer is toggled by the **Dressing** chip on the site. The SVG labels i
 | Cable trench | 1 | Octagon at 2440 cm | Dark trench, 8 junction boxes at corners |
 | Drain grates | 8 | 2320 cm, angles 22.5 + 45k | About 184 x 81 cm, slatted |
 | Manhole covers | 4 | 1750 cm, angles 45, 135, 225, 315 | About 162 cm across |
-| Puddles | 18 | Outer band and mid ring | 10 to 28 px on the plan; dark blue with a cool highlight |
+| Puddles | 18 | Outer band and mid ring | 10 to 30 px on the plan; dark blue with a cool highlight |
 | Oil stains | 6 | 1450 cm, angles 0, 40, 100, 180, 280, 320 | Dark brown-black, low opacity |
-| Tire skid pairs | 4 | 2258 and 2290 cm, angles 45, 135, 225, 315 | Two arcs per pair, +/-7 degrees |
+| Tire skid pairs | 4 | 2258 and 2290 cm, angles 45, 135, 225, 315 | Two arcs per pair, +/-7 and +/-6 degrees |
 | Flow arrows | 4 | 2180 cm, angles 45, 135, 225, 315 | Small yellow chevrons, clockwise |
 | Spawn arrows | 3 | 1700 cm, deck angles 90, 210, 330 | Green chevrons pointing to the center |
 | Deck edge strips | 3 | 2156 cm, deck angles 90, 210, 330 | Green light strip, 92 px long on the plan |
@@ -145,7 +145,8 @@ Keep the sky and fog cool. Do not add a second warm key light in the outer band;
 
 ## 10. Acceptance checks
 
-- [ ] The plan SVG has 86 `map-part` nodes, 8 gameplay layers, 2 `layer-dressing` groups and the same 80-row counts.
+- [ ] The plan SVG has 86 `map-part` nodes, 8 gameplay layers, 2 `layer-dressing` groups, the dressing key and the same 80-row counts.
+- [ ] The committed SVGs match `bun site/tools/build_map.mjs --check`.
 - [ ] The site Dressing chip hides and shows the dressing layer; Show all restores it.
 - [ ] The plan labels the dressing layer as plan-only art and hides decorative dressing from screen readers.
 - [ ] The UEFN log still shows `RR ARENA: 80/80 props placed. Course ready.` and the four table lines.

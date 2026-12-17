@@ -1,5 +1,6 @@
 // Small repo/site consistency check. Run from the repo root:
 //   bun site/tools/check.mjs
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,12 +76,23 @@ const mapChecks = (label, map) => {
   ok(`${label} has the floor dressing`, dressingCount("flood") === 8 && dressingCount("drain") === 8 && dressingCount("manhole") === 4 && dressingCount("puddle") === 18 && dressingCount("skid") === 4 && dressingCount("backdrop") === 4);
   ok(`${label} has the container dressing`, (map.match(/wall-id/g) || []).length === 40 && (map.match(/cover-id/g) || []).length === 15 && dressingCount("door") === 55);
   ok(`${label} has the beacons and deck strips`, (map.match(/platform-beacon/g) || []).length === 4 && (map.match(/tower-beacon/g) || []).length === 3 && dressingCount("deck-strip") === 3);
+  ok(`${label} has the full dressing set`, dressingCount("platform-grate") === 4 && dressingCount("platform-hazard") === 4 && dressingCount("tower-ring") === 3 && dressingCount("guy") === 3 && dressingCount("hazard-apron") === 4 && dressingCount("platform-corner") === 4 && dressingCount("wall-line") === 1 && dressingCount("cable-trench") === 1 && dressingCount("flow-arrow") === 4 && dressingCount("ramp-hazard") === 4 && dressingCount("ramp-posts") === 4 && dressingCount("vent") === 19 && dressingCount("rust") === 28 && dressingCount("oil") === 6 && dressingCount("spawn-arrow") === 3);
+  ok(`${label} has the dressing key`, map.includes('class="dressing-key"') && ["DRESSING", "Floodlight", "Beacon", "Drain", "Puddle", "Wear", "Backdrop"].every((n) => map.includes(`>${n}</text>`)));
   ok(`${label} has the lane route overlay`, dressingCount("layer-route") === 1);
   ok(`${label} hides decorative dressing from screen readers`, (map.match(/class="dressing" aria-hidden="true"/g) || []).length === 63 && (map.match(/class="layer-dressing" aria-hidden="true"/g) || []).length === 2 && (map.match(/class="layer-route" aria-hidden="true"/g) || []).length === 1);
 };
 mapChecks("site map", read("site/public/arena-map.svg"));
 mapChecks("repo map", readIf("assets/map_course.svg"));
 ok("site and repo maps match", read("site/public/arena-map.svg") === readIf("assets/map_course.svg"));
+let mapFresh = true;
+let mapFreshDetail = "";
+try {
+  execFileSync(process.execPath, [join(root, "site/tools/build_map.mjs"), "--check"], { cwd: root, encoding: "utf8" });
+} catch (e) {
+  mapFresh = false;
+  mapFreshDetail = String(e.stderr || e.message || "").trim().split("\n").pop();
+}
+ok("committed maps match the generator output", mapFresh, mapFreshDetail);
 
 // 5. Deploy manifest
 const manifest = JSON.parse(read("site/manifest.json"));
@@ -109,6 +121,13 @@ const onboardingDoc = readIf("docs/ONBOARDING.md");
 ok("onboarding names the Wave 8 fixes", /Wave 8/.test(onboardingDoc));
 const siteReadme = readIf("site/README.md");
 ok("site README has no stale production claim", siteReadme.length > 0 && !staleProduction.test(siteReadme));
+const handoffDoc = readIf("HANDOFF.md");
+const tasksDoc = readIf("TASKS.md");
+const specDoc = readIf("docs/LEVEL_DESIGN_SPEC.md");
+ok("HANDOFF status names Waves 7-10", /Waves 7-10/.test(handoffDoc) && !/Waves 7-9/.test(handoffDoc));
+ok("TASKS status names Waves 7-10", /Waves 7-10/.test(tasksDoc) && !/Waves 7-9/.test(tasksDoc));
+ok("site README status names Waves 7-10", /Waves 7-10/.test(siteReadme) && !/Waves 7-9/.test(siteReadme));
+ok("spec status names Waves 7-10", /Waves 7-10/.test(specDoc) && !/Waves 7-9/.test(specDoc));
 
 // 7. New feature names and tuning in the gameplay file
 const game = readIf("Verse/ReloadRumble/reload_rumble.verse");

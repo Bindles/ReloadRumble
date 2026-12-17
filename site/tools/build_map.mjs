@@ -2,7 +2,7 @@
 // Placements table in Verse/ReloadRumble/rr_arena.verse. One source of truth:
 // the map cannot drift from the code. Run from the repo root:
 //   bun site/tools/build_map.mjs
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -330,8 +330,8 @@ const deckPill = (x, y, text) => {
 
 // Ramp labels sit in the free floor pockets; row Y is the ramp low edge.
 const rampLabels = [
-  { x: px(0), y: py(1118) - 15, text: "RAMP 90°" },
-  { x: px(0), y: py(-1118) + 24, text: "RAMP 270°" },
+  { x: px(0), y: py(1118) - 19, text: "RAMP 90°" },
+  { x: px(0), y: py(-1118) + 28, text: "RAMP 270°" },
   { x: px(1118) + 58, y: py(0) + 4, text: "RAMP 0°" },
   { x: px(-1118) - 58, y: py(0) + 4, text: "RAMP 180°" },
 ];
@@ -775,6 +775,34 @@ ${deckPill(px(1645) - 20, py(-950) + 72, "DECK 330° · 2 PADS")}
 
 ${legendSvg}
 
+  <g class="dressing-key" transform="translate(282 1172)">
+    <text x="0" y="0" class="sy-mono" font-size="8.6" font-weight="600" letter-spacing="1.2" fill="#7f93b3">DRESSING</text>
+    <g transform="translate(60 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#7fdcff"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Floodlight</text>
+    </g>
+    <g transform="translate(142 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#ffc857"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Beacon</text>
+    </g>
+    <g transform="translate(201 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#7fa6ff"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Drain</text>
+    </g>
+    <g transform="translate(254 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#1c4058" stroke="#5b9dff" stroke-opacity=".6" stroke-width=".6"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Puddle</text>
+    </g>
+    <g transform="translate(313 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#ffd9c4"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Wear</text>
+    </g>
+    <g transform="translate(361 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".5" stroke-width=".6"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Backdrop</text>
+    </g>
+  </g>
+
   <g transform="translate(1142 1148)" text-anchor="end">
     <text x="0" y="0" class="sy-mono" font-size="10" letter-spacing="1.5" fill="#93a9cc" fill-opacity=".75">ONE PLACEMENT TABLE</text>
     <text x="0" y="17" class="sy-mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="#dbe8fa" fill-opacity=".92">80 PROPS · 51 M ACROSS</text>
@@ -784,9 +812,20 @@ ${legendSvg}
 
 const siteOut = join(repo, "site", "public", "arena-map.svg");
 const assetOut = join(repo, "assets", "map_course.svg");
-mkdirSync(join(repo, "assets"), { recursive: true });
-writeFileSync(siteOut, svg);
-writeFileSync(assetOut, svg);
-console.log(`wrote ${siteOut}`);
-console.log(`wrote ${assetOut}`);
-console.log(`rows ${rows.length}: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+if (process.argv.includes("--check")) {
+  const norm = (s) => s.replace(/\r\n/g, "\n");
+  const siteNow = norm(existsSync(siteOut) ? readFileSync(siteOut, "utf8") : "");
+  const assetNow = norm(existsSync(assetOut) ? readFileSync(assetOut, "utf8") : "");
+  if (siteNow !== svg || assetNow !== svg) {
+    console.error("map check failed: committed SVGs do not match the generator output");
+    process.exit(1);
+  }
+  console.log("map check passed: both SVGs match the generator output");
+} else {
+  mkdirSync(join(repo, "assets"), { recursive: true });
+  writeFileSync(siteOut, svg);
+  writeFileSync(assetOut, svg);
+  console.log(`wrote ${siteOut}`);
+  console.log(`wrote ${assetOut}`);
+  console.log(`rows ${rows.length}: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+}

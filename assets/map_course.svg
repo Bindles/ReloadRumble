@@ -1733,7 +1733,7 @@
       </g>
     </g>
   </g>
-  <text x="600" y="378.17" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 90°</text><text x="600" y="830.83" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 270°</text><text x="864.83" y="604" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 0°</text><text x="335.17" y="604" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 180°</text>
+  <text x="600" y="374.17" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 90°</text><text x="600" y="834.83" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 270°</text><text x="864.83" y="604" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 0°</text><text x="335.17" y="604" text-anchor="middle" class="sy-mono sy-tag" font-size="11.8" font-weight="600" letter-spacing="1.1" fill="#ffd98a" fill-opacity=".94" pointer-events="none">RAMP 180°</text>
 </g>
 
 <!-- 9 cover containers, 6 edge covers -->
@@ -2529,6 +2529,34 @@
       <text x="14" y="2.2" class="sy-mono" font-size="10.4" letter-spacing=".65" fill="#b3c6e0">Spawns</text>
       <text x="14" y="2.2" class="sy-mono" font-size="10.4" font-weight="500" letter-spacing=".65" fill="#86a0c4" dx="46.5">9</text>
     </g>
+
+  <g class="dressing-key" transform="translate(282 1172)">
+    <text x="0" y="0" class="sy-mono" font-size="8.6" font-weight="600" letter-spacing="1.2" fill="#7f93b3">DRESSING</text>
+    <g transform="translate(60 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#7fdcff"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Floodlight</text>
+    </g>
+    <g transform="translate(142 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#ffc857"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Beacon</text>
+    </g>
+    <g transform="translate(201 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#7fa6ff"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Drain</text>
+    </g>
+    <g transform="translate(254 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#1c4058" stroke="#5b9dff" stroke-opacity=".6" stroke-width=".6"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Puddle</text>
+    </g>
+    <g transform="translate(313 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#ffd9c4"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Wear</text>
+    </g>
+    <g transform="translate(361 0)">
+      <rect x="0" y="-6.5" width="7" height="7" rx="1.5" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".5" stroke-width=".6"/>
+      <text x="11" y="0" class="sy-mono" font-size="8.6" letter-spacing=".5" fill="#86a0c4">Backdrop</text>
+    </g>
+  </g>
 
   <g transform="translate(1142 1148)" text-anchor="end">
     <text x="0" y="0" class="sy-mono" font-size="10" letter-spacing="1.5" fill="#93a9cc" fill-opacity=".75">ONE PLACEMENT TABLE</text>
