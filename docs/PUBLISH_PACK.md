@@ -110,7 +110,7 @@ Check the current portal labels and limits; the form changes. The order below is
 - [x] Commit the 1.1 tree to <https://github.com/Bindles/ReloadRumble>.
 - [x] Deploy the 2026-12-16 1.1 site preview and check it: <https://reloadrumble-ky4zxb-preview.freebuff.site>.
 - [x] Deploy the 2026-12-16 1.1 site to production and check it: <https://reloadrumble-ky4zxb.freebuff.site> (1.1 content, compile pending labels).
-- [ ] Deploy the Wave 7 site source (Rumble Run) after approval. Production and preview currently show the 2026-12-16 1.1 page; the demo is not deployed yet.
+- [ ] Deploy the Wave 7-10 site source (Rumble Run, illustrated plan, map frame, environment layer) after approval. Production and preview currently show the 2026-12-16 1.1 page; the updated site source is not deployed yet.
 
 ## Do not publish until
 
@@ -126,12 +126,12 @@ Check the current portal labels and limits; the form changes. The order below is
 
 ## Known limits
 
-- **Compile pending.** The 1.1 and Wave 7 Verse has not been compiled. The last live build is 1.0.0 at 74/74. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17).
+- **Compile pending.** The 1.1 and Waves 7-8 Verse has not been compiled. The last live build is 1.0.0 at 74/74. The UEFN MCP is still offline (retried 2026-12-16; checked again 2026-12-17). The Wave 9 plan art and Wave 10 environment layer are plan-only and do not change the Verse.
 - **3-player test pending.** The core loop has not been observed with three players.
 - **Career is session-only.** No backend, no persistent leaderboard.
 - **Solo Lab has no AI targets.** It is a no-timer, no-events warm-up with a chosen tier. Add a Guard Spawner manually for targets.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks; the HUD event sound covers the kill banner.
-- **Rumble Run is a simulated site demo and is not deployed.** It is in the site source and local preview; production and preview show the 2026-12-16 1.1 page. It is not gameplay footage.
+- **Rumble Run, the Wave 9 plan art and the Wave 10 environment layer are in the site source and not deployed.** Rumble Run is a simulated demo and the plan is a generated design view; neither is gameplay footage. Production and preview show the 2026-12-16 1.1 page.
 - **Lane guides are new.** They need the 1.1 compile and a live walk check.
 - **The thumbnail is concept art.** It is not a gameplay capture.
 - **The island code is a placeholder.** Epic assigns the real code.

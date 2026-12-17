@@ -72,7 +72,7 @@ bun site/tools/check.mjs
 bun tools/smoke.js --dry-run
 ```
 
-`check.mjs` checks the README links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame and legend, the environment dressing layer and counts, the Dressing chip and Environment Pass strip, the environment art doc, the deploy manifest, the Rumble Run demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `smoke.js --dry-run` checks the repo without UEFN; the live mode waits for the UEFN MCP.
+`check.mjs` checks the local doc links, the site anchors and asset paths, the 80-row placement table, the generated map layers, the plan frame and legend, the environment dressing layer and counts, the Dressing chip and Environment Pass strip, the environment art doc, the deploy manifest, the Rumble Run demo markers, the Wave 7 Verse callouts and the exported thumbnail PNG. `smoke.js --dry-run` checks the repo without UEFN; the live mode waits for the UEFN MCP.
 
 ## Notes
 

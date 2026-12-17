@@ -1,6 +1,6 @@
 // Small repo/site consistency check. Run from the repo root:
 //   bun site/tools/check.mjs
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +19,19 @@ const mdLinks = [...readme.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((m) => m[1]);
 const localMd = mdLinks.filter((l) => !/^(https?:|mailto:|#)/.test(l));
 const missingMd = localMd.filter((l) => !existsSync(resolve(root, l.split("#")[0])));
 ok("README local links resolve", missingMd.length === 0, missingMd.join(", "));
+
+// 1b. All local doc links
+const docFiles = ["README.md", "HANDOFF.md", "TASKS.md", "site/README.md", ...readdirSync(join(root, "docs")).filter((f) => f.endsWith(".md")).map((f) => `docs/${f}`)];
+const brokenDocLinks = [];
+for (const f of docFiles) {
+  const text = read(f);
+  for (const m of text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    const target = m[1].split("#")[0];
+    if (!target || /^(https?:|mailto:|#)/.test(target)) continue;
+    if (!existsSync(resolve(root, dirname(f), target))) brokenDocLinks.push(`${f} -> ${m[1]}`);
+  }
+}
+ok("doc local links resolve", brokenDocLinks.length === 0, brokenDocLinks.join(", "));
 
 // 2. Site local assets and anchors
 const html = read("site/public/index.html");
@@ -63,6 +76,7 @@ const mapChecks = (label, map) => {
   ok(`${label} has the container dressing`, (map.match(/wall-id/g) || []).length === 40 && (map.match(/cover-id/g) || []).length === 15 && dressingCount("door") === 55);
   ok(`${label} has the beacons and deck strips`, (map.match(/platform-beacon/g) || []).length === 4 && (map.match(/tower-beacon/g) || []).length === 3 && dressingCount("deck-strip") === 3);
   ok(`${label} has the lane route overlay`, dressingCount("layer-route") === 1);
+  ok(`${label} hides decorative dressing from screen readers`, (map.match(/class="dressing" aria-hidden="true"/g) || []).length === 63 && (map.match(/class="layer-dressing" aria-hidden="true"/g) || []).length === 2 && (map.match(/class="layer-route" aria-hidden="true"/g) || []).length === 1);
 };
 mapChecks("site map", read("site/public/arena-map.svg"));
 mapChecks("repo map", readIf("assets/map_course.svg"));
@@ -88,6 +102,11 @@ ok("README has no stale 74 claim", stale74.length === 0, stale74.join(" | "));
 ok("README has no stale catwalk claim", !/catwalk/i.test(readme));
 const staleProduction = /production (waits|still serves)|production deploy is pending/i;
 ok("README has no stale production claim", !staleProduction.test(readme));
+ok("README status names Waves 7-10", /Waves 7-10/.test(readme) && !/Waves 7-9 status/.test(readme));
+const publishPack = readIf("docs/PUBLISH_PACK.md");
+ok("publish pack names the Wave 7-10 site source", /Wave 7-10/.test(publishPack) && !/Wave 7 site source/.test(publishPack) && !/1\.1 and Wave 7 Verse/.test(publishPack));
+const onboardingDoc = readIf("docs/ONBOARDING.md");
+ok("onboarding names the Wave 8 fixes", /Wave 8/.test(onboardingDoc));
 const siteReadme = readIf("site/README.md");
 ok("site README has no stale production claim", siteReadme.length > 0 && !staleProduction.test(siteReadme));
 

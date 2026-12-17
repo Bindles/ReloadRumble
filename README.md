@@ -6,7 +6,7 @@
 
 Shatter Yard is a 51-metre octagon that builds itself at match start from one 80-row table in Verse. Five weapon tiers. Three yard events. One winner. A recap and a rematch keep the session moving.
 
-> **Repo 1.1 + Waves 7-9 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes and the Wave 9 level look pass. The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
+> **Repo 1.1 + Waves 7-10 status: compile pending.** The last live build (2026-12-15) was 74/74. The repo now has 80 props, the 1.1 features, the Wave 7 fun pass, the Wave 8 match-flow fixes, the Wave 9 level look pass and the Wave 10 environment art pass (plan-only dressing layer, site environment strip, environment art spec). The UEFN MCP is still offline (compile and live smoke retried 2026-12-16; checked again 2026-12-17), so the new code is not compiled or live yet. The 3-player match is still pending.
 
 ![Top-down plan of Shatter Yard](assets/map_course.svg)
 

@@ -116,7 +116,7 @@ Solo Lab is the practice mode:
 
 ## Known limits
 
-- **Compile pending.** The 1.1 onboarding banner, the lane guides and the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts are in the repo, not in a compiled build. The last live build is 1.0.0 at 74/74. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
+- **Compile pending.** The 1.1 onboarding banner, the lane guides, the Wave 7 `SHUTDOWN` / `UNSTOPPABLE` / `ON A RAMPAGE` callouts and the Wave 8 match-flow fixes are in the repo, not in a compiled build. The last live build is 1.0.0 at 74/74. The UEFN MCP was checked again on 2026-12-17 and is still unreachable.
 - **3-player test pending.** The onboarding has not been read by three new players in a live match.
 - **Career is session-only.** The career line resets with a new session.
 - **Game-feel is HUD-only.** Low-health text, leader banner, 5-second warning, ramp hint, kill banner, `SHUTDOWN`, `UNSTOPPABLE` and `ON A RAMPAGE`. A leader crown/aura, HOT ZONE platform glow and a dedicated kill-confirm sound are art/audio tasks.

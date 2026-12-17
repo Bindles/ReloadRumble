@@ -78,6 +78,22 @@ const arcPath = (r, a0, a1) => {
   return `M ${p0.x} ${p0.y} A ${len(r)} ${len(r)} 0 0 0 ${p1.x} ${p1.y}`;
 };
 
+// Shared door, lock-rod, vent, rust and stencil detail for every container.
+const containerDressing = ({ light, id, idClass, vent, rust, ventOpacity, rustOpacity, idOpacity = ".55" }) => `
+      <g class="dressing" aria-hidden="true" pointer-events="none">
+        <g class="door">
+          <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="${light}" fill-opacity=".05" stroke="${light}" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".42"/>
+          <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".42"/>
+          <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="${light}" fill-opacity=".5"/>
+        </g>
+${vent ? `<g class="vent"><rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="${light}" stroke-opacity="${ventOpacity}" stroke-width=".6"/><path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" stroke="${light}" stroke-opacity="${ventOpacity}" stroke-width=".6"/></g>` : ""}
+${rust ? `<g class="rust"><path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" stroke="${light}" stroke-opacity="${rustOpacity}" stroke-width="1.3" stroke-linecap="round"/></g>` : ""}
+        <text x="${-hw + 9}" y="${-hh + 13}" class="sy-mono ${idClass}" font-size="6.2" font-weight="600" letter-spacing=".35" fill="${light}" fill-opacity="${idOpacity}">${id}</text>
+      </g>`;
+
 // ---------- wall ring: corrugated copper containers ----------
 const wall = (r, i) => {
   const ribs = ribsPath(-hw + 10, hw - 10, -hh + 6, hh - 6);
@@ -97,19 +113,7 @@ const wall = (r, i) => {
         <rect x="${-hw + 3}" y="${hh - 6}" width="3" height="3"/>
         <rect x="${hw - 6}" y="${hh - 6}" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
-        <g class="door">
-          <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
-          <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
-          <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
-          <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
-          <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
-          <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
-        </g>
-${i % 3 === 0 ? `<g class="vent"><rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>` : ""}
-${i % 2 === 0 ? `<g class="rust"><path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>` : ""}
-        <text x="${-hw + 9}" y="${-hh + 13}" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-${String(i + 1).padStart(2, "0")}</text>
-      </g>
+${containerDressing({ light: "#ffd9c4", id: `W-${String(i + 1).padStart(2, "0")}`, idClass: "wall-id", vent: i % 3 === 0, rust: i % 2 === 0, ventOpacity: ".22", rustOpacity: ".18" })}
     </g>
   </g>`;
 };
@@ -164,7 +168,7 @@ const ramp = (r) => {
       <path d="M ${-w + 3.5} 0 V ${-d + 5} M ${w - 3.5} 0 V ${-d + 5}" fill="none" stroke="#ffe4aa" stroke-opacity=".38" stroke-width="1"/>
       ${chevrons}
       <line x1="${-w + 4}" y1="${-d + 2.6}" x2="${w - 4}" y2="${-d + 2.6}" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.8"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <rect class="ramp-hazard" x="${-w + 10}" y="1.2" width="${w * 2 - 20}" height="3" rx="1" fill="url(#hazard)" fill-opacity=".5"/>
         <path d="M ${-w * 0.3} ${(-d * 0.12 + 7).toFixed(1)} L 0 ${(-d * 0.12).toFixed(1)} L ${w * 0.3} ${(-d * 0.12 + 7).toFixed(1)}" fill="none" stroke="#fff0c9" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="ramp-posts" fill="#ffe4aa" fill-opacity=".55">
@@ -202,19 +206,7 @@ const cover = (r, edge, i) => {
         <rect x="${-hw + 3}" y="${hh - 6}" width="3" height="3"/>
         <rect x="${hw - 6}" y="${hh - 6}" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
-        <g class="door">
-          <rect x="${hw - 23}" y="${-hh + 3}" width="20" height="${wallH - 6}" fill="${light}" fill-opacity=".05" stroke="${light}" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="${hw - 17}" y1="${-hh + 6}" x2="${hw - 17}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="${hw - 9}" y1="${-hh + 6}" x2="${hw - 9}" y2="${hh - 6}" stroke="${light}" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="${hw - 19}" y="${-hh + 8}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".38"/>
-          <rect x="${hw - 19}" y="${hh - 10.4}" width="4" height="2.4" rx=".6" fill="${light}" fill-opacity=".38"/>
-          <rect x="${hw - 14}" y="-2" width="3.2" height="4" rx=".8" fill="${light}" fill-opacity=".45"/>
-        </g>
-${i % 3 === 0 ? `<g class="vent"><rect x="${-hw + 22}" y="${-hh + 8}" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="${light}" stroke-opacity=".2" stroke-width=".6"/><path d="M ${-hw + 25} ${-hh + 10} H ${-hw + 34} M ${-hw + 25} ${-hh + 12.4} H ${-hw + 34}" stroke="${light}" stroke-opacity=".28" stroke-width=".6"/></g>` : ""}
-${i % 2 === 0 ? `<g class="rust"><path d="M ${-hw + 30} ${hh - 15} V ${hh - 4} M ${-hw + 37} ${hh - 12} V ${hh - 3}" stroke="${light}" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>` : ""}
-        <text x="${-hw + 9}" y="${-hh + 13}" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="${light}" fill-opacity=".5">${id}</text>
-      </g>
+${containerDressing({ light, id, idClass: "cover-id", vent: i % 3 === 0, rust: i % 2 === 0, ventOpacity: ".2", rustOpacity: ".13", idOpacity: ".5" })}
     </g>
   </g>`;
 };
@@ -227,7 +219,7 @@ const towerSvg = (r) => {
   <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
     <g transform="translate(${px(r.x)} ${py(r.y)})">
       <circle r="${tower * 0.92}" fill="url(#towerHalo)" pointer-events="none"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="guy">
           <path d="M ${-half * 0.7} ${-half * 0.7} L ${-tower * 0.95} ${-tower * 0.95} M ${half * 0.7} ${-half * 0.7} L ${tower * 0.95} ${-tower * 0.95} M ${-half * 0.7} ${half * 0.7} L ${-tower * 0.95} ${tower * 0.95} M ${half * 0.7} ${half * 0.7} L ${tower * 0.95} ${tower * 0.95}" stroke="#c9baff" stroke-opacity=".16" stroke-width=".8"/>
           <g fill="#c9baff" fill-opacity=".35"><circle cx="${-tower * 0.95}" cy="${-tower * 0.95}" r="1.8"/><circle cx="${tower * 0.95}" cy="${-tower * 0.95}" r="1.8"/><circle cx="${-tower * 0.95}" cy="${tower * 0.95}" r="1.8"/><circle cx="${tower * 0.95}" cy="${tower * 0.95}" r="1.8"/></g>
@@ -367,7 +359,7 @@ const platHalf = len(606);
 
 // ---------- environment dressing (plan-only art, not in the 80-prop table) ----------
 const floorDressing = `
-<g class="layer-dressing" pointer-events="none">
+<g class="layer-dressing" aria-hidden="true" pointer-events="none">
   ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
     const x = CX + sx * 450;
     const y = CY + sy * 370;
@@ -405,7 +397,7 @@ const floorDressing = `
     const p = pt(2320, deg);
     return `<g class="drain" transform="translate(${p.x} ${p.y}) rotate(${-(deg + 90)})"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g>`;
   }).join("")}
-  ${[0, 90, 180, 270].map((deg) => {
+  ${[45, 135, 225, 315].map((deg) => {
     const p = pt(1750, deg);
     return `<g class="manhole" transform="translate(${p.x} ${p.y})"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g>`;
   }).join("")}
@@ -433,7 +425,7 @@ const floorDressing = `
 </g>`;
 
 const platformDressing = `
-  <g class="dressing" pointer-events="none">
+  <g class="dressing" aria-hidden="true" pointer-events="none">
     ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<g class="platform-grate" transform="translate(${(CX + sx * len(430)).toFixed(1)} ${(CY + sy * len(430)).toFixed(1)})"><rect x="-9" y="-5.5" width="18" height="11" rx="1.6" fill="#0a0f18" fill-opacity=".7" stroke="#ffc857" stroke-opacity=".28" stroke-width=".7"/><path d="M -6 -3 H 6 M -6 0 H 6 M -6 3 H 6" stroke="#ffd98a" stroke-opacity=".3" stroke-width=".7"/></g>`).join("")}
     ${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<rect class="platform-hazard" x="${(CX + sx * (platHalf - 11) - 7).toFixed(1)}" y="${(CY + sy * (platHalf - 11) - 7).toFixed(1)}" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".32" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/>`).join("")}
   </g>`;
@@ -467,7 +459,7 @@ const platformBeacons = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
 }).join("");
 const towerBeacons = towerRows.map((r) => `<g class="beacon tower-beacon" transform="translate(${px(r.x)} ${py(r.y)})"><circle r="15" fill="url(#redGlow)"/><circle r="3.4" fill="#ff8a7a"/><circle r="6.8" fill="none" stroke="#ff5a4d" stroke-opacity=".45" stroke-width=".9"/></g>`).join("");
 const lightDressing = `
-<g class="layer-dressing" pointer-events="none">
+<g class="layer-dressing" aria-hidden="true" pointer-events="none">
   <ellipse cx="${px(-1700)}" cy="${py(1300)}" rx="150" ry="110" fill="#5b9dff" fill-opacity=".04" filter="url(#blur6)"/>
   <ellipse cx="${px(1700)}" cy="${py(-1300)}" rx="150" ry="110" fill="#5b9dff" fill-opacity=".04" filter="url(#blur6)"/>
   <circle cx="${CX}" cy="${CY}" r="190" fill="#ffb454" fill-opacity=".05" filter="url(#blur6)"/>
@@ -733,7 +725,7 @@ ${rampRows.map(ramp).join("")}
 ${lightDressing}
 
 <!-- plan-only lane route overlay -->
-<g class="layer-route" pointer-events="none">${lanePaths}</g>
+<g class="layer-route" aria-hidden="true" pointer-events="none">${lanePaths}</g>
 
 <!-- 3 spawn decks + 6 pads -->
 <g class="layer-spawns">

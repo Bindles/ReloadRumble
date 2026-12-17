@@ -171,7 +171,7 @@
 
 <!-- environment dressing: floor paint, drains, puddles, backdrop stacks -->
 
-<g class="layer-dressing" pointer-events="none">
+<g class="layer-dressing" aria-hidden="true" pointer-events="none">
   <g class="backdrop" transform="translate(150 230) rotate(45)" opacity=".55">
       <rect x="-46" y="-17" width="92" height="34" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".16" stroke-width="1"/>
       <rect x="-38" y="-29" width="76" height="24" rx="3" fill="#0a1424" stroke="#7fa6ff" stroke-opacity=".12" stroke-width="1"/>
@@ -203,7 +203,7 @@
     <g transform="translate(1017.04 427.26) rotate(-112.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(772.74 182.96) rotate(-157.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(427.26 182.96) rotate(-202.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(182.96 427.26) rotate(-247.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(182.96 772.74) rotate(-292.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(427.26 1017.04) rotate(-337.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(772.74 1017.04) rotate(-382.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g><g transform="translate(1017.04 772.74) rotate(-427.5)"><rect x="-6" y="-3.6" width="12" height="7.2" rx="1.4" fill="#0b1422" stroke="#7fa6ff" stroke-opacity=".35" stroke-width=".7"/><circle cx="3.4" cy="0" r="1.1" fill="#ffc857" fill-opacity=".8"/></g>
   </g>
   <g class="drain" transform="translate(996.53 435.75) rotate(-112.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(764.25 203.47) rotate(-157.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(435.75 203.47) rotate(-202.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(203.47 435.75) rotate(-247.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(203.47 764.25) rotate(-292.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(435.75 996.53) rotate(-337.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(764.25 996.53) rotate(-382.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g><g class="drain" transform="translate(996.53 764.25) rotate(-427.5)"><rect x="-17" y="-7.5" width="34" height="15" rx="2.4" fill="#050a12" stroke="#7fa6ff" stroke-opacity=".38" stroke-width=".9"/><path d="M -12 -4 H 12 M -12 -1.3 H 12 M -12 1.3 H 12 M -12 4 H 12" stroke="#9fbdf2" stroke-opacity=".28" stroke-width=".8"/><circle cx="-14" cy="-5" r=".9" fill="#9fbdf2" fill-opacity=".4"/><circle cx="14" cy="5" r=".9" fill="#9fbdf2" fill-opacity=".4"/></g>
-  <g class="manhole" transform="translate(923.75 600)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g><g class="manhole" transform="translate(600 276.25)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g><g class="manhole" transform="translate(276.25 600)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g><g class="manhole" transform="translate(600 923.75)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g>
+  <g class="manhole" transform="translate(828.93 371.07)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g><g class="manhole" transform="translate(371.07 371.07)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g><g class="manhole" transform="translate(371.07 828.93)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g><g class="manhole" transform="translate(828.93 828.93)"><circle r="15" fill="#0a1220" stroke="#7fa6ff" stroke-opacity=".34" stroke-width="1.2"/><circle r="11" fill="none" stroke="#7fa6ff" stroke-opacity=".2" stroke-width=".8"/><path d="M -8 0 H 8 M 0 -8 V 8" stroke="#7fa6ff" stroke-opacity=".22" stroke-width=".8"/><circle r="2.2" fill="#7fa6ff" fill-opacity=".28"/><circle cx="-10" cy="-10" r=".9" fill="#9fbdf2" fill-opacity=".35"/><circle cx="10" cy="10" r=".9" fill="#9fbdf2" fill-opacity=".35"/></g>
   <g class="puddle" transform="translate(202.25 452) rotate(25)"><ellipse rx="26.1" ry="14.2" fill="url(#puddle)"/><ellipse cx="7.3" cy="-3.1" rx="14.4" ry="6.0" fill="#9fe8ff" fill-opacity=".07"/><path d="M -14.4 -5.0 Q 0 -10.6 13.1 -4.3" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(997.75 452) rotate(-20)"><ellipse rx="20.5" ry="10.7" fill="url(#puddle)"/><ellipse cx="5.7" cy="-2.4" rx="11.3" ry="4.5" fill="#9fe8ff" fill-opacity=".07"/><path d="M -11.3 -3.7 Q 0 -8.0 10.3 -3.2" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(202.25 748) rotate(15)"><ellipse rx="23.8" ry="13" fill="url(#puddle)"/><ellipse cx="6.7" cy="-2.9" rx="13.1" ry="5.5" fill="#9fe8ff" fill-opacity=".07"/><path d="M -13.1 -4.5 Q 0 -9.8 11.9 -3.9" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(997.75 748) rotate(-30)"><ellipse rx="25.9" ry="13.5" fill="url(#puddle)"/><ellipse cx="7.3" cy="-3.0" rx="14.2" ry="5.7" fill="#9fe8ff" fill-opacity=".07"/><path d="M -14.2 -4.7 Q 0 -10.1 12.9 -4.0" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(877.5 322.5) rotate(40)"><ellipse rx="24.8" ry="12.9" fill="url(#puddle)"/><ellipse cx="6.9" cy="-2.8" rx="13.6" ry="5.4" fill="#9fe8ff" fill-opacity=".07"/><path d="M -13.6 -4.5 Q 0 -9.7 12.4 -3.9" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(322.5 322.5) rotate(-35)"><ellipse rx="21.4" ry="11.2" fill="url(#puddle)"/><ellipse cx="6.0" cy="-2.5" rx="11.8" ry="4.7" fill="#9fe8ff" fill-opacity=".07"/><path d="M -11.8 -3.9 Q 0 -8.4 10.7 -3.4" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(877.5 877.5) rotate(30)"><ellipse rx="27.2" ry="14.8" fill="url(#puddle)"/><ellipse cx="7.6" cy="-3.3" rx="15.0" ry="6.2" fill="#9fe8ff" fill-opacity=".07"/><path d="M -15.0 -5.2 Q 0 -11.1 13.6 -4.4" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(322.5 877.5) rotate(-25)"><ellipse rx="24.6" ry="12.3" fill="url(#puddle)"/><ellipse cx="6.9" cy="-2.7" rx="13.5" ry="5.2" fill="#9fe8ff" fill-opacity=".07"/><path d="M -13.5 -4.3 Q 0 -9.2 12.3 -3.7" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(600 174.5) rotate(5)"><ellipse rx="28.3" ry="13.1" fill="url(#puddle)"/><ellipse cx="7.9" cy="-2.9" rx="15.6" ry="5.5" fill="#9fe8ff" fill-opacity=".07"/><path d="M -15.6 -4.6 Q 0 -9.8 14.2 -3.9" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(600 1025.5) rotate(-5)"><ellipse rx="29.3" ry="13.5" fill="url(#puddle)"/><ellipse cx="8.2" cy="-3.0" rx="16.1" ry="5.7" fill="#9fe8ff" fill-opacity=".07"/><path d="M -16.1 -4.7 Q 0 -10.1 14.7 -4.0" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(710.08 188.93) rotate(20)"><ellipse rx="23.5" ry="11.8" fill="url(#puddle)"/><ellipse cx="6.6" cy="-2.6" rx="12.9" ry="5.0" fill="#9fe8ff" fill-opacity=".07"/><path d="M -12.9 -4.1 Q 0 -8.9 11.8 -3.5" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(188.93 489.93) rotate(15)"><ellipse rx="12.5" ry="22.9" fill="url(#puddle)"/><ellipse cx="3.5" cy="-5.0" rx="6.9" ry="9.6" fill="#9fe8ff" fill-opacity=".07"/><path d="M -6.9 -8.0 Q 0 -17.2 6.3 -6.9" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(489.93 1011.07) rotate(-20)"><ellipse rx="20.2" ry="10.1" fill="url(#puddle)"/><ellipse cx="5.7" cy="-2.2" rx="11.1" ry="4.2" fill="#9fe8ff" fill-opacity=".07"/><path d="M -11.1 -3.5 Q 0 -7.6 10.1 -3.0" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(1011.07 710.08) rotate(-15)"><ellipse rx="13.5" ry="24.7" fill="url(#puddle)"/><ellipse cx="3.8" cy="-5.4" rx="7.4" ry="10.4" fill="#9fe8ff" fill-opacity=".07"/><path d="M -7.4 -8.6 Q 0 -18.5 6.8 -7.4" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(729.5 470.5) rotate(35)"><ellipse rx="16.1" ry="8.9" fill="url(#puddle)"/><ellipse cx="4.5" cy="-2.0" rx="8.9" ry="3.7" fill="#9fe8ff" fill-opacity=".07"/><path d="M -8.9 -3.1 Q 0 -6.7 8.1 -2.7" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(470.5 470.5) rotate(-30)"><ellipse rx="18.6" ry="9.8" fill="url(#puddle)"/><ellipse cx="5.2" cy="-2.2" rx="10.2" ry="4.1" fill="#9fe8ff" fill-opacity=".07"/><path d="M -10.2 -3.4 Q 0 -7.4 9.3 -2.9" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(729.5 729.5) rotate(25)"><ellipse rx="17.3" ry="9.1" fill="url(#puddle)"/><ellipse cx="4.8" cy="-2.0" rx="9.5" ry="3.8" fill="#9fe8ff" fill-opacity=".07"/><path d="M -9.5 -3.2 Q 0 -6.8 8.7 -2.7" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g><g class="puddle" transform="translate(470.5 729.5) rotate(-20)"><ellipse rx="15.8" ry="7.9" fill="url(#puddle)"/><ellipse cx="4.4" cy="-1.7" rx="8.7" ry="3.3" fill="#9fe8ff" fill-opacity=".07"/><path d="M -8.7 -2.8 Q 0 -5.9 7.9 -2.4" fill="none" stroke="#b8f0ff" stroke-opacity=".16" stroke-width=".9" stroke-linecap="round"/></g>
   <g class="oil" transform="translate(805.49 427.57) rotate(130)"><ellipse rx="16" ry="8" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g><g class="oil" transform="translate(553.42 335.83) rotate(190)"><ellipse rx="19" ry="10" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g><g class="oil" transform="translate(331.75 600) rotate(270)"><ellipse rx="22" ry="8" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g><g class="oil" transform="translate(646.58 864.17) rotate(370)"><ellipse rx="16" ry="10" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g><g class="oil" transform="translate(805.49 772.43) rotate(410)"><ellipse rx="19" ry="8" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g><g class="oil" transform="translate(868.25 600) rotate(90)"><ellipse rx="22" ry="10" fill="url(#oil)"/><ellipse cx="4" cy="-2" rx="7" ry="3" fill="#3a2a18" fill-opacity=".18"/></g>
   <g class="skid" fill="none" stroke-linecap="round"><path d="M 933.84 339.18 A 423.65 423.65 0 0 0 860.82 266.16" stroke="#04070c" stroke-opacity=".55" stroke-width="2.4"/><path d="M 924.64 337.11 A 417.73 417.73 0 0 0 862.89 275.36" stroke="#04070c" stroke-opacity=".45" stroke-width="2.2"/><path d="M 933.84 339.18 A 423.65 423.65 0 0 0 860.82 266.16" stroke="#9fbdf2" stroke-opacity=".07" stroke-width=".8"/></g><g class="skid" fill="none" stroke-linecap="round"><path d="M 339.18 266.16 A 423.65 423.65 0 0 0 266.16 339.18" stroke="#04070c" stroke-opacity=".55" stroke-width="2.4"/><path d="M 337.11 275.36 A 417.73 417.73 0 0 0 275.36 337.11" stroke="#04070c" stroke-opacity=".45" stroke-width="2.2"/><path d="M 339.18 266.16 A 423.65 423.65 0 0 0 266.16 339.18" stroke="#9fbdf2" stroke-opacity=".07" stroke-width=".8"/></g><g class="skid" fill="none" stroke-linecap="round"><path d="M 266.16 860.82 A 423.65 423.65 0 0 0 339.18 933.84" stroke="#04070c" stroke-opacity=".55" stroke-width="2.4"/><path d="M 275.36 862.89 A 417.73 417.73 0 0 0 337.11 924.64" stroke="#04070c" stroke-opacity=".45" stroke-width="2.2"/><path d="M 266.16 860.82 A 423.65 423.65 0 0 0 339.18 933.84" stroke="#9fbdf2" stroke-opacity=".07" stroke-width=".8"/></g><g class="skid" fill="none" stroke-linecap="round"><path d="M 860.82 933.84 A 423.65 423.65 0 0 0 933.84 860.82" stroke="#04070c" stroke-opacity=".55" stroke-width="2.4"/><path d="M 862.89 924.64 A 417.73 417.73 0 0 0 924.64 862.89" stroke="#04070c" stroke-opacity=".45" stroke-width="2.2"/><path d="M 860.82 933.84 A 423.65 423.65 0 0 0 933.84 860.82" stroke="#9fbdf2" stroke-opacity=".07" stroke-width=".8"/></g>
@@ -301,7 +301,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -310,8 +311,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-01</text>
       </g>
     </g>
@@ -330,7 +331,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -359,7 +361,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -369,7 +372,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-03</text>
       </g>
     </g>
@@ -388,7 +391,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -397,7 +401,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-04</text>
       </g>
@@ -417,7 +421,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -427,7 +432,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-05</text>
       </g>
     </g>
@@ -446,7 +451,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -475,7 +481,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -484,8 +491,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-07</text>
       </g>
     </g>
@@ -504,7 +511,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -533,7 +541,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -543,7 +552,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-09</text>
       </g>
     </g>
@@ -562,7 +571,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -571,7 +581,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-10</text>
       </g>
@@ -591,7 +601,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -601,7 +612,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-11</text>
       </g>
     </g>
@@ -620,7 +631,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -649,7 +661,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -658,8 +671,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-13</text>
       </g>
     </g>
@@ -678,7 +691,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -707,7 +721,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -717,7 +732,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-15</text>
       </g>
     </g>
@@ -736,7 +751,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -745,7 +761,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-16</text>
       </g>
@@ -765,7 +781,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -775,7 +792,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-17</text>
       </g>
     </g>
@@ -794,7 +811,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -823,7 +841,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -832,8 +851,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-19</text>
       </g>
     </g>
@@ -852,7 +871,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -881,7 +901,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -891,7 +912,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-21</text>
       </g>
     </g>
@@ -910,7 +931,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -919,7 +941,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-22</text>
       </g>
@@ -939,7 +961,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -949,7 +972,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-23</text>
       </g>
     </g>
@@ -968,7 +991,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -997,7 +1021,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1006,8 +1031,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-25</text>
       </g>
     </g>
@@ -1026,7 +1051,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1055,7 +1081,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1065,7 +1092,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-27</text>
       </g>
     </g>
@@ -1084,7 +1111,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1093,7 +1121,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-28</text>
       </g>
@@ -1113,7 +1141,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1123,7 +1152,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-29</text>
       </g>
     </g>
@@ -1142,7 +1171,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1171,7 +1201,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1180,8 +1211,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-31</text>
       </g>
     </g>
@@ -1200,7 +1231,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1229,7 +1261,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1239,7 +1272,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-33</text>
       </g>
     </g>
@@ -1258,7 +1291,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1267,7 +1301,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-34</text>
       </g>
@@ -1287,7 +1321,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1297,7 +1332,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-35</text>
       </g>
     </g>
@@ -1316,7 +1351,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1345,7 +1381,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1354,8 +1391,8 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-37</text>
       </g>
     </g>
@@ -1374,7 +1411,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1403,7 +1441,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1413,7 +1452,7 @@
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
 
-<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffb693" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
+<g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#ffd9c4" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-39</text>
       </g>
     </g>
@@ -1432,7 +1471,8 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
           <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#ffd9c4" fill-opacity=".05" stroke="#ffd9c4" stroke-opacity=".14" stroke-width=".6"/>
           <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#ffd9c4" stroke-opacity=".38" stroke-width="1.1"/>
@@ -1441,7 +1481,7 @@
           <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#ffd9c4" fill-opacity=".42"/>
           <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#ffd9c4" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".3" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#ffd9c4" stroke-opacity=".22" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono wall-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#ffd9c4" fill-opacity=".55">W-40</text>
       </g>
@@ -1589,7 +1629,7 @@
     </g>
   </g>
 
-  <g class="dressing" pointer-events="none">
+  <g class="dressing" aria-hidden="true" pointer-events="none">
     <g class="platform-grate" transform="translate(520.5 520.5)"><rect x="-9" y="-5.5" width="18" height="11" rx="1.6" fill="#0a0f18" fill-opacity=".7" stroke="#ffc857" stroke-opacity=".28" stroke-width=".7"/><path d="M -6 -3 H 6 M -6 0 H 6 M -6 3 H 6" stroke="#ffd98a" stroke-opacity=".3" stroke-width=".7"/></g><g class="platform-grate" transform="translate(679.5 520.5)"><rect x="-9" y="-5.5" width="18" height="11" rx="1.6" fill="#0a0f18" fill-opacity=".7" stroke="#ffc857" stroke-opacity=".28" stroke-width=".7"/><path d="M -6 -3 H 6 M -6 0 H 6 M -6 3 H 6" stroke="#ffd98a" stroke-opacity=".3" stroke-width=".7"/></g><g class="platform-grate" transform="translate(520.5 679.5)"><rect x="-9" y="-5.5" width="18" height="11" rx="1.6" fill="#0a0f18" fill-opacity=".7" stroke="#ffc857" stroke-opacity=".28" stroke-width=".7"/><path d="M -6 -3 H 6 M -6 0 H 6 M -6 3 H 6" stroke="#ffd98a" stroke-opacity=".3" stroke-width=".7"/></g><g class="platform-grate" transform="translate(679.5 679.5)"><rect x="-9" y="-5.5" width="18" height="11" rx="1.6" fill="#0a0f18" fill-opacity=".7" stroke="#ffc857" stroke-opacity=".28" stroke-width=".7"/><path d="M -6 -3 H 6 M -6 0 H 6 M -6 3 H 6" stroke="#ffd98a" stroke-opacity=".3" stroke-width=".7"/></g>
     <rect class="platform-hazard" x="491.9" y="491.9" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".32" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/><rect class="platform-hazard" x="694.1" y="491.9" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".32" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/><rect class="platform-hazard" x="491.9" y="694.1" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".32" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/><rect class="platform-hazard" x="694.1" y="694.1" width="14" height="14" rx="2" fill="url(#hazard)" fill-opacity=".32" stroke="#ffe4ae" stroke-opacity=".2" stroke-width=".6"/>
   </g>
@@ -1626,7 +1666,7 @@
       <path d="M -43.86 0 V -89.72 M 43.86 0 V -89.72" fill="none" stroke="#ffe4aa" stroke-opacity=".38" stroke-width="1"/>
       <path d="M -17.049599999999998 -22.3 L 0 -31.3 L 17.049599999999998 -22.3" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -45.9 L 0 -54.9 L 17.049599999999998 -45.9" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -68.7 L 0 -77.7 L 17.049599999999998 -68.7" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="-43.36" y1="-92.12" x2="43.36" y2="-92.12" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.8"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <rect class="ramp-hazard" x="-37.36" y="1.2" width="74.72" height="3" rx="1" fill="url(#hazard)" fill-opacity=".5"/>
         <path d="M -14.208 -4.4 L 0 -11.4 L 14.208 -4.4" fill="none" stroke="#fff0c9" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="ramp-posts" fill="#ffe4aa" fill-opacity=".55">
@@ -1645,7 +1685,7 @@
       <path d="M -43.86 0 V -89.72 M 43.86 0 V -89.72" fill="none" stroke="#ffe4aa" stroke-opacity=".38" stroke-width="1"/>
       <path d="M -17.049599999999998 -22.3 L 0 -31.3 L 17.049599999999998 -22.3" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -45.9 L 0 -54.9 L 17.049599999999998 -45.9" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -68.7 L 0 -77.7 L 17.049599999999998 -68.7" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="-43.36" y1="-92.12" x2="43.36" y2="-92.12" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.8"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <rect class="ramp-hazard" x="-37.36" y="1.2" width="74.72" height="3" rx="1" fill="url(#hazard)" fill-opacity=".5"/>
         <path d="M -14.208 -4.4 L 0 -11.4 L 14.208 -4.4" fill="none" stroke="#fff0c9" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="ramp-posts" fill="#ffe4aa" fill-opacity=".55">
@@ -1664,7 +1704,7 @@
       <path d="M -43.86 0 V -89.72 M 43.86 0 V -89.72" fill="none" stroke="#ffe4aa" stroke-opacity=".38" stroke-width="1"/>
       <path d="M -17.049599999999998 -22.3 L 0 -31.3 L 17.049599999999998 -22.3" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -45.9 L 0 -54.9 L 17.049599999999998 -45.9" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -68.7 L 0 -77.7 L 17.049599999999998 -68.7" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="-43.36" y1="-92.12" x2="43.36" y2="-92.12" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.8"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <rect class="ramp-hazard" x="-37.36" y="1.2" width="74.72" height="3" rx="1" fill="url(#hazard)" fill-opacity=".5"/>
         <path d="M -14.208 -4.4 L 0 -11.4 L 14.208 -4.4" fill="none" stroke="#fff0c9" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="ramp-posts" fill="#ffe4aa" fill-opacity=".55">
@@ -1683,7 +1723,7 @@
       <path d="M -43.86 0 V -89.72 M 43.86 0 V -89.72" fill="none" stroke="#ffe4aa" stroke-opacity=".38" stroke-width="1"/>
       <path d="M -17.049599999999998 -22.3 L 0 -31.3 L 17.049599999999998 -22.3" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -45.9 L 0 -54.9 L 17.049599999999998 -45.9" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -17.049599999999998 -68.7 L 0 -77.7 L 17.049599999999998 -68.7" fill="none" stroke="#fff0c9" stroke-opacity=".82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="-43.36" y1="-92.12" x2="43.36" y2="-92.12" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.8"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <rect class="ramp-hazard" x="-37.36" y="1.2" width="74.72" height="3" rx="1" fill="url(#hazard)" fill-opacity=".5"/>
         <path d="M -14.208 -4.4 L 0 -11.4 L 14.208 -4.4" fill="none" stroke="#fff0c9" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="ramp-posts" fill="#ffe4aa" fill-opacity=".55">
@@ -1713,16 +1753,17 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#dbe9ff" stroke-opacity=".28" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/></g>
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#dbe9ff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#dbe9ff" fill-opacity=".5">C-1</text>
       </g>
@@ -1743,14 +1784,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
 
 
@@ -1773,14 +1815,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
 
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#dbe9ff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
@@ -1803,16 +1846,17 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#dbe9ff" stroke-opacity=".28" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#dbe9ff" fill-opacity=".5">C-4</text>
       </g>
@@ -1833,14 +1877,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
 
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#dbe9ff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
@@ -1863,14 +1908,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
 
 
@@ -1893,16 +1939,17 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#dbe9ff" stroke-opacity=".28" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#dbe9ff" stroke-opacity=".2" stroke-width=".6"/></g>
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#dbe9ff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#dbe9ff" fill-opacity=".5">C-7</text>
       </g>
@@ -1923,14 +1970,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
 
 
@@ -1953,14 +2001,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#dbe9ff" fill-opacity=".05" stroke="#dbe9ff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#dbe9ff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#dbe9ff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#dbe9ff" fill-opacity=".5"/>
         </g>
 
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#dbe9ff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
@@ -1984,16 +2033,17 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#c6dcff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#c6dcff" stroke-opacity=".28" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#c6dcff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#c6dcff" stroke-opacity=".2" stroke-width=".6"/></g>
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#c6dcff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
         <text x="-46.085" y="-9.43" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#c6dcff" fill-opacity=".5">E-1</text>
       </g>
@@ -2014,14 +2064,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".5"/>
         </g>
 
 
@@ -2044,14 +2095,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".5"/>
         </g>
 
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#c6dcff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
@@ -2074,16 +2126,17 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".5"/>
         </g>
-<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#c6dcff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#c6dcff" stroke-opacity=".28" stroke-width=".6"/></g>
+<g class="vent"><rect x="-33.085" y="-14.43" width="15" height="6.4" rx="1.2" fill="#05080e" fill-opacity=".6" stroke="#c6dcff" stroke-opacity=".2" stroke-width=".6"/><path d="M -30.085 -12.43 H -21.085 M -30.085 -10.03 H -21.085" stroke="#c6dcff" stroke-opacity=".2" stroke-width=".6"/></g>
 
         <text x="-46.085" y="-9.43" class="sy-mono cover-id" font-size="6.2" font-weight="600" letter-spacing=".35" fill="#c6dcff" fill-opacity=".5">E-4</text>
       </g>
@@ -2104,14 +2157,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".5"/>
         </g>
 
 <g class="rust"><path d="M -25.085 7.43 V 18.43 M -18.085 10.43 V 19.43" stroke="#c6dcff" stroke-opacity=".13" stroke-width="1.3" stroke-linecap="round"/></g>
@@ -2134,14 +2188,15 @@
         <rect x="-52.085" y="16.43" width="3" height="3"/>
         <rect x="49.085" y="16.43" width="3" height="3"/>
       </g>
-      <g class="dressing" pointer-events="none">
+
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="door">
-          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".12" stroke-width=".6"/>
-          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".34" stroke-width="1.1"/>
-          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".38"/>
-          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".45"/>
+          <rect x="32.085" y="-19.43" width="20" height="38.86" fill="#c6dcff" fill-opacity=".05" stroke="#c6dcff" stroke-opacity=".14" stroke-width=".6"/>
+          <line x1="38.085" y1="-16.43" x2="38.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <line x1="46.085" y1="-16.43" x2="46.085" y2="16.43" stroke="#c6dcff" stroke-opacity=".38" stroke-width="1.1"/>
+          <rect x="36.085" y="-14.43" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="36.085" y="12.03" width="4" height="2.4" rx=".6" fill="#c6dcff" fill-opacity=".42"/>
+          <rect x="41.085" y="-2" width="3.2" height="4" rx=".8" fill="#c6dcff" fill-opacity=".5"/>
         </g>
 
 
@@ -2155,7 +2210,7 @@
   <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
     <g transform="translate(864.37 447.38)">
       <circle r="95.0544" fill="url(#towerHalo)" pointer-events="none"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="guy">
           <path d="M -36.16199999999999 -36.16199999999999 L -98.15399999999998 -98.15399999999998 M 36.16199999999999 -36.16199999999999 L 98.15399999999998 -98.15399999999998 M -36.16199999999999 36.16199999999999 L -98.15399999999998 98.15399999999998 M 36.16199999999999 36.16199999999999 L 98.15399999999998 98.15399999999998" stroke="#c9baff" stroke-opacity=".16" stroke-width=".8"/>
           <g fill="#c9baff" fill-opacity=".35"><circle cx="-98.15399999999998" cy="-98.15399999999998" r="1.8"/><circle cx="98.15399999999998" cy="-98.15399999999998" r="1.8"/><circle cx="-98.15399999999998" cy="98.15399999999998" r="1.8"/><circle cx="98.15399999999998" cy="98.15399999999998" r="1.8"/></g>
@@ -2179,7 +2234,7 @@
   <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
     <g transform="translate(335.63 447.38)">
       <circle r="95.0544" fill="url(#towerHalo)" pointer-events="none"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="guy">
           <path d="M -36.16199999999999 -36.16199999999999 L -98.15399999999998 -98.15399999999998 M 36.16199999999999 -36.16199999999999 L 98.15399999999998 -98.15399999999998 M -36.16199999999999 36.16199999999999 L -98.15399999999998 98.15399999999998 M 36.16199999999999 36.16199999999999 L 98.15399999999998 98.15399999999998" stroke="#c9baff" stroke-opacity=".16" stroke-width=".8"/>
           <g fill="#c9baff" fill-opacity=".35"><circle cx="-98.15399999999998" cy="-98.15399999999998" r="1.8"/><circle cx="98.15399999999998" cy="-98.15399999999998" r="1.8"/><circle cx="-98.15399999999998" cy="98.15399999999998" r="1.8"/><circle cx="98.15399999999998" cy="98.15399999999998" r="1.8"/></g>
@@ -2203,7 +2258,7 @@
   <g class="map-part" data-tip="Oil-rig tower · 7.71 m tall · sightline blocker">
     <g transform="translate(600 905.25)">
       <circle r="95.0544" fill="url(#towerHalo)" pointer-events="none"/>
-      <g class="dressing" pointer-events="none">
+      <g class="dressing" aria-hidden="true" pointer-events="none">
         <g class="guy">
           <path d="M -36.16199999999999 -36.16199999999999 L -98.15399999999998 -98.15399999999998 M 36.16199999999999 -36.16199999999999 L 98.15399999999998 -98.15399999999998 M -36.16199999999999 36.16199999999999 L -98.15399999999998 98.15399999999998 M 36.16199999999999 36.16199999999999 L 98.15399999999998 98.15399999999998" stroke="#c9baff" stroke-opacity=".16" stroke-width=".8"/>
           <g fill="#c9baff" fill-opacity=".35"><circle cx="-98.15399999999998" cy="-98.15399999999998" r="1.8"/><circle cx="98.15399999999998" cy="-98.15399999999998" r="1.8"/><circle cx="-98.15399999999998" cy="98.15399999999998" r="1.8"/><circle cx="98.15399999999998" cy="98.15399999999998" r="1.8"/></g>
@@ -2227,7 +2282,7 @@
 
 <!-- environment dressing: floodlights, beacons, haze -->
 
-<g class="layer-dressing" pointer-events="none">
+<g class="layer-dressing" aria-hidden="true" pointer-events="none">
   <ellipse cx="285.5" cy="359.5" rx="150" ry="110" fill="#5b9dff" fill-opacity=".04" filter="url(#blur6)"/>
   <ellipse cx="914.5" cy="840.5" rx="150" ry="110" fill="#5b9dff" fill-opacity=".04" filter="url(#blur6)"/>
   <circle cx="600" cy="600" r="190" fill="#ffb454" fill-opacity=".05" filter="url(#blur6)"/>
@@ -2237,7 +2292,7 @@
 </g>
 
 <!-- plan-only lane route overlay -->
-<g class="layer-route" pointer-events="none">
+<g class="layer-route" aria-hidden="true" pointer-events="none">
     <path d="M 295.68 775.75 L 320.1 731.72 L 344.51 687.88 L 368.75 643.85 L 393.17 600" fill="none" stroke="#38e8ff" stroke-opacity=".16" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" pointer-events="none"/>
     <path d="M 295.68 775.75 L 320.1 731.72 L 344.51 687.88 L 368.75 643.85 L 393.17 600" fill="none" stroke="#9dfff2" stroke-opacity=".55" stroke-width="1.7" stroke-dasharray="4 7" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
     <g transform="translate(393.17 600) rotate(-60.886631019463856)" pointer-events="none">

@@ -327,7 +327,7 @@ The 2026-12-17 follow-up asks to keep improving toward a 1.0 release. The UEFN M
 
 ### Wave 8 closeout
 
-Wave 8 is complete in the repo (2026-12-17). `ResetPlayerMatchState` now initializes all per-match player state on join, so a late or returning player starts at score 0 with clean streak and revenge state. `RunRandomEvent` clears its own event only when the match generation is unchanged, and `ShowStreak` checks the generation and the current streak. `QueueLeader` and `ShowLeaderBanner` defer the leader banner until after the kill banner and any streak banner, and skip it when the match ends or a newer kill lands. The test docs now match the Verse timing. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The compile, live smoke, 3-player match, Epic publish and Wave 7 site deploy remain pending.
+Wave 8 is complete in the repo (2026-12-17). `ResetPlayerMatchState` now initializes all per-match player state on join, so a late or returning player starts at score 0 with clean streak and revenge state. `RunRandomEvent` clears its own event only when the match generation is unchanged, and `ShowStreak` checks the generation and the current streak. `QueueLeader` and `ShowLeaderBanner` defer the leader banner until after the kill banner and any streak banner, and skip it when the match ends or a newer kill lands. The test docs now match the Verse timing. No rules, tunables, devices or props changed (18 tunables, 80 props). The UEFN MCP was checked again on 2026-12-17 and is still unreachable. The compile, live smoke, 3-player match, Epic publish and Wave 7-10 site deploy remain pending.
 
 ## Wave 9 - Level look pass (repo pass, live gates still pending)
 

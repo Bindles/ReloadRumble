@@ -90,7 +90,7 @@ The plan layer is toggled by the **Dressing** chip on the site. The SVG labels i
 | Wall safety line | 1 | Octagon at 2420 cm | Dashed yellow line, 12 / 7 dash |
 | Cable trench | 1 | Octagon at 2440 cm | Dark trench, 8 junction boxes at corners |
 | Drain grates | 8 | 2320 cm, angles 22.5 + 45k | About 184 x 81 cm, slatted |
-| Manhole covers | 4 | 1750 cm, angles 0, 90, 180, 270 | About 162 cm across |
+| Manhole covers | 4 | 1750 cm, angles 45, 135, 225, 315 | About 162 cm across |
 | Puddles | 18 | Outer band and mid ring | 10 to 28 px on the plan; dark blue with a cool highlight |
 | Oil stains | 6 | 1450 cm, angles 0, 40, 100, 180, 280, 320 | Dark brown-black, low opacity |
 | Tire skid pairs | 4 | 2258 and 2290 cm, angles 45, 135, 225, 315 | Two arcs per pair, +/-7 degrees |
@@ -147,7 +147,7 @@ Keep the sky and fog cool. Do not add a second warm key light in the outer band;
 
 - [ ] The plan SVG has 86 `map-part` nodes, 8 gameplay layers, 2 `layer-dressing` groups and the same 80-row counts.
 - [ ] The site Dressing chip hides and shows the dressing layer; Show all restores it.
-- [ ] The plan labels the dressing layer as plan-only art.
+- [ ] The plan labels the dressing layer as plan-only art and hides decorative dressing from screen readers.
 - [ ] The UEFN log still shows `RR ARENA: 80/80 props placed. Course ready.` and the four table lines.
 - [ ] The floor top is Z = 8 across the yard; the platform top is Z = 128; the deck top is Z = 10.
 - [ ] No dressing blocks a lane, ramp mouth, spawn pad or tower sightline.
